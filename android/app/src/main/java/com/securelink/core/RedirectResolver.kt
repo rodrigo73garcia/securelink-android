@@ -56,7 +56,7 @@ object RedirectResolver {
 
         if (current.length > MAX_URL_LENGTH) {
             hops.add(analyzeHop(current).copy(note = "URL muito longa — análise local aplicada"))
-            return hops
+            return@withContext hops
         }
 
         var first = true
@@ -206,7 +206,7 @@ object RedirectResolver {
     }
 
     private fun isIpLiteral(s: String): Boolean =
-        s.contains(':') || s.split('.').size == 4 && s.split('.').all { it.toIntOrNull() in 0..255 }
+        s.contains(':') || (s.split('.').size == 4 && s.split('.').all { (it.toIntOrNull() ?: -1) in 0..255 })
 
     private fun isBlockedAddress(a: InetAddress): Boolean =
         a.isAnyLocalAddress || a.isLoopbackAddress || a.isLinkLocalAddress ||

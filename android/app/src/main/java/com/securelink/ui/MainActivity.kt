@@ -36,7 +36,7 @@ import kotlinx.coroutines.withContext
  *  - Escolher o navegador de destino dos links (salvo só internamente)
  *  - Testador manual de link, com opção de seguir redirecionamentos (opt-in, SSRF-safe)
  *  - QR Shield: escanear QR pela câmera ou escolher imagem da galeria/compartilhamento
- *  - Recebe ACTION_SEND text/plain (link em texto) e image/* (QR em imagem)
+ *  - Recebe ACTION_SEND de texto (link em texto) e de imagens (QR em imagem compartilhada)
  */
 class MainActivity : AppCompatActivity() {
 

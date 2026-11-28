@@ -24,13 +24,12 @@ object QrDecoder {
 
     private const val MAX_DIM = 2048
 
-    private fun reader(): MultiFormatReader {
-        val hints = mapOf(
-            DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE),
-            DecodeHintType.TRY_HARDER to java.lang.Boolean.TRUE
-        )
-        return MultiFormatReader().apply { setHints(hints) }
-    }
+    private fun hints(): Map<DecodeHintType, Any> = mapOf(
+        DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE),
+        DecodeHintType.TRY_HARDER to java.lang.Boolean.TRUE
+    )
+
+    private fun reader(): MultiFormatReader = MultiFormatReader().apply { setHints(hints()) }
 
     private fun luminance(bitmap: Bitmap): RGBLuminanceSource {
         val w = bitmap.width
@@ -48,7 +47,7 @@ object QrDecoder {
             val bin = BinaryBitmap(HybridBinarizer(src))
             // tenta múltiplos primeiro, cai para único
             try {
-                val results = GenericMultipleBarcodeReader(reader()).decodeMultiple(bin, reader().hints)
+                val results = GenericMultipleBarcodeReader(reader()).decodeMultiple(bin, hints())
                 results.map { it.text }.filter { it.isNotBlank() }
             } catch (_: ReaderException) {
                 try {
