@@ -39,26 +39,33 @@ Link clicado → SecureLink (navegador padrão) → Análise offline + RDAP → 
 
 | Camada | O que detecta | Tempo |
 |--------|--------------|-------|
-| **Bloom Filter** | 1M+ domínios de phishing/malware (OISD, HaGeZi, URLhaus, PhishStats) | < 1ms |
+| **Blocklist local** | Domínios de phishing/malware (atualizada a cada 24h via WorkManager) | < 1ms |
 | **Homógrafos** | Cirílico, grego, mistura de alfabetos, Punycode (`xn--`) | < 1ms |
-| **Typosquatting** | Distância de edição vs 400+ marcas (foco Brasil) | < 2ms |
+| **Typosquatting** | Distância de edição vs **142 marcas** (foco Brasil) | < 2ms |
 | **Combosquatting** | Marca + palavras suspeitas (`promo`, `login`, `pix`, `urgente`) | < 2ms |
 | **Subdomain trick** | Marca no subdomínio, domínio real diferente | < 1ms |
-| **Idade do domínio** | RDAP: domínios < 7 dias = crítico, < 30 dias = alerta | ~100ms |
+| **QR Shield** | Decodifica QR offline (ZXing) e classifica: URL, Wi-Fi, PIX (EMV+CRC16), OTP, SMS, tel, e-mail, texto | < 100ms |
+| **Redirect Shield (opt-in)** | Segue redirecionamentos manualmente com proteção SSRF (bloqueia IPs privados), TLS intacto, sem cookies, máx. 8 hops | ~1-3s |
 | **Heurísticas URL** | Encurtadores, TLDs abusados, IP como host, paths profundos | < 1ms |
-| **VirusTotal** | (Opcional) Chave própria do usuário | ~2s |
+
+> Sem VirusTotal, sem API paga, sem chave do usuário: toda a análise é **local/offline**.
 
 ---
 
 ## 📱 Como funciona no Android
 
-1. **Instala o app** (F-Droid, GitHub Releases, ou Play Store)
-2. **Define como navegador padrão** (Configurações → Apps → Navegador padrão → SecureLink)
-3. **Pronto!** Todo link clicado no WhatsApp, Telegram, SMS, Email, Chrome passa pelo SecureLink primeiro
+1. **Instala o app** (GitHub Releases — APK assinado com a release key do projeto)
+2. **Abre o app e toca em "Ativar proteção (1 toque)"** → dá OK no diálogo do Android (RoleManager)
+3. **Pronto!** Todo link clicado no WhatsApp, Telegram, SMS, e-mail passa pelo SecureLink primeiro:
+   - link **seguro** → abre direto no seu navegador (Firefox/Chrome/Brave), sem mostrar nada
+   - link **suspeito/bloqueado** → pop-up com "Abrir site oficial", "Abrir mesmo assim" ou "Cancelar"
+4. **QR Shield**: escaneie QR pela câmera ou escolha uma imagem — nada abre sozinho; QR de URL passa pelo mesmo motor; QR de PIX/Wi-Fi/OTP só mostra a informação com aviso
+5. Se outro app virar o navegador padrão, o SecureLink avisa por notificação e pergunta se você quer continuar protegido
 
-### 🔄 Para links em WebViews internas (Instagram, Facebook, TikTok)
-- Use **Compartilhar → SecureLink** ou adicione o atalho na tela inicial
-- Futuro: VPN local opcional (estilo RethinkDNS) para cobrir 100%
+### ⚠️ Limites reais da cobertura (Android)
+- Links abertos **dentro de WebViews** de outros apps (Instagram, Facebook, TikTok), links **digitados direto no navegador** e **App Links verificados** não passam pelo SecureLink — é limitação da plataforma. Nesses casos, use **Compartilhar → SecureLink**.
+- A VPN local (estilo RethinkDNS) está no roadmap para cobrir parte disso.
+- Nenhuma ferramenta detecta 100% dos golpes: ausência de sinal **não** significa que o site é seguro.
 
 ---
 
@@ -161,16 +168,17 @@ cargo test --test homograph_cyrillic
 
 ## 📊 Marcas monitoradas (Brasil + Global)
 
-O arquivo [`android/app/src/main/assets/brands/br.json`](android/app/src/main/assets/brands/br.json) contém **60+ marcas** com prioridade:
+O arquivo [`android/app/src/main/assets/brands/br.json`](android/app/src/main/assets/brands/br.json) contém **142 marcas** com prioridade (contadas do arquivo em 2026-11-28; o [Global Trust Registry](trust-registry/registry.br.json) é gerado a partir dele via `python3 tools/build_registry.py`):
 
-**Bancos/Pagamentos**: Nubank, Itaú, BB, Bradesco, Santander, Caixa, Inter, C6, Next, PicPay, Mercado Pago, PagSeguro, PayPal
-**E-commerce**: Mercado Livre, Magalu, Amazon, Americanas, Shopee, Shein, AliExpress
-**Governo**: Gov.br, Receita Federal, INSS, Correios, Detran
-**Tech/Redes**: Google, Microsoft, Apple, WhatsApp, Telegram, Instagram, Facebook, Twitter/X, Discord, LinkedIn, TikTok
+**Bancos/Pagamentos**: Nubank, Itaú, BB, Bradesco, Santander, Caixa, Inter, C6, Next, Banrisul, BRB, Sicredi, Sicoob, Banco Pan, Safra, PicPay, Mercado Pago, PagSeguro, PayPal, Stripe, Stone, Cielo, GetNet, Banco Central/PIX, Chase, Wells Fargo, Citi, Bank of America, N26, Revolut, Coinbase, Binance, Kraken, Robinhood
+**E-commerce**: Mercado Livre, Magalu, Amazon, Americanas, Casas Bahia/Ponto, Shopee, Shein, AliExpress, OLX, Enjoei
+**Governo**: Gov.br, Receita Federal, INSS, Correios, Detran, TSE, ANATEL, ANEEL
+**Utilidades/Telecom/Energia**: Sabesp, Cemig, Enel, Neoenergia, CPFL, Petrobras, Vale, Vivo, Claro, TIM, Oi, Sky
+**Tech/Redes**: Google, Microsoft, Apple, Gmail, Outlook/365, WhatsApp, Telegram, Instagram, Facebook, Twitter/X, YouTube, Discord, LinkedIn, TikTok, Snapchat, Pinterest, Reddit, Twitch
 **Streaming**: Netflix, Spotify, Disney+, HBO Max, Prime Video, Globoplay
-**Jogos**: Steam, Epic Games, PlayStation, Xbox, Battle.net
-**Dev/Cloud**: GitHub, GitLab, AWS, GCP, Azure, Cloudflare, Vercel, Netlify
-**Viagens**: Decolar, Gol, LATAM, Azul, Booking, Airbnb, 123Milhas
+**Jogos**: Steam, Epic Games, PlayStation, Xbox, Battle.net, Riot, Nintendo
+**Dev/Cloud**: GitHub, GitLab, AWS, GCP, Azure, Cloudflare, Vercel, Netlify, DigitalOcean, Docker Hub, Bitbucket, Stack Overflow
+**Viagens/Transporte**: Decolar, Gol, LATAM, Azul, Booking, Airbnb, 123Milhas, Localiza, Movida, Uber, 99, iFood, Rappi
 
 > **Comunitário**: Adicione marcas via PR no `brands/br.json`
 

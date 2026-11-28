@@ -18,7 +18,7 @@ val versionCodeValue: Int =
 val versionNameValue: String =
     (project.findProperty("versionName") as String?)
         ?: System.getenv("VERSION_NAME")
-        ?: "0.3.2"
+        ?: "0.4.0"
 
 // ---------------------------------------------------------------------------
 // Keystore de release: lida de variáveis de ambiente (CI/GitHub Secrets)
@@ -118,6 +118,10 @@ dependencies {
 
     // WorkManager (atualização blocklist + check de navegador padrão)
     implementation("androidx.work:work-runtime-ktx:2.9.0")
+
+    // QR Shield: ZXing (Apache-2.0) — scanner de câmera + decode offline de imagens
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.5.3")
 
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.0.0")

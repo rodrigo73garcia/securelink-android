@@ -1,0 +1,132 @@
+# Fontes de dados de inteligência de Ameaças e de Identidades
+# Cada entrada: url, licenca, redistribuicao permitida, status no projeto.
+# Regra: se licenca/termos/proveniencia forem incertos -> NAO redistribuir (status: blocked).
+
+data_sources:
+  - name: hagezi-dns-blocklists
+    url: https://github.com/hagezi/dns-blocklists
+    license: MIT
+    redistribution: allowed (MIT)
+    type: domain-blocklist
+    status: candidate
+    note: Avaliar integracao no blocklist-builder; nao copiar sem atribicao.
+
+  - name: OISD
+    url: https://oisd.nl/
+    license: CC BY-SA 4.0 (verificar termos atuais)
+    redistribution: verificar termos antes de redistribuir
+    type: domain-blocklist
+    status: candidate
+
+  - name: URLhaus (abuse.ch)
+    url: https://urlhaus.abuse.ch/
+    license: CC0 (dados) — verificar termos
+    redistribution: verificar termos e limites de download
+    type: url-malware
+    status: candidate
+
+  - name: PhishTank
+    url: https://phishtank.org/
+    license: termos proprios; exige conta para API completa
+    redistribution: nao redistribuir sem autorizacao
+    type: url-phishing
+    status: blocked-para-redistribuicao (pode ser consultado, nao republicado)
+
+  - name: OpenPhish Community
+    url: https://openphish.com/
+    license: uso comunitario; verificar termos
+    redistribution: verificar
+    type: url-phishing
+    status: candidate
+
+  - name: ThreatFox (abuse.ch)
+    url: https://threatfox.abuse.ch/
+    license: CC0 (dados) — verificar termos
+    redistribution: verificar termos
+    type: ioc
+    status: candidate
+
+  - name: Phishing.Database (mitchellkrogza)
+    url: https://github.com/mitchellkrogza/Phishing.Database
+    license: MIT
+    redistribution: allowed (MIT)
+    type: url-phishing
+    status: candidate
+
+  - name: CERT.br
+    url: https://www.cert.br/
+    license: conteudo publico educacional
+    redistribution: nao republicar feeds; referenciar
+    type: csirt-nacional
+    status: reference
+
+  - name: CISA
+    url: https://www.cisa.gov/
+    license: dominio publico (EUA)
+    redistribution: permitido com fonte
+    type: advisory
+    status: reference
+
+  - name: MISP Project
+    url: https://www.misp-project.org/
+    license: feeds comunitaria; verificar cada feed
+    redistribution: por feed
+    type: ioc-exchange
+    status: blocked-para-redistribuicao-automatica
+
+  - name: IANA RDAP bootstrap
+    url: https://data.iana.org/rdap/dns.json
+    license: dominio publico
+    redistribution: allowed
+    type: rdap-bootstrap
+    status: used (motor consulta RDAP opcional)
+
+  - name: Public Suffix List
+    url: https://publicsuffix.org/
+    license: MPL-2.0
+    redistribution: allowed (MPL-2.0)
+    type: psl
+    status: planned (versao embarcada no core)
+
+  - name: Wikidata P856 (official website)
+    url: https://www.wikidata.org/
+    license: CC0
+    redistribution: allowed (CC0)
+    type: entity-official-domain-candidate
+    status: candidate (candidato, nao prova)
+
+  - name: GLEIF (LEI)
+    url: https://www.gleif.org/
+    license: termos proprios, dados abertos
+    redistribution: verificar termos da API
+    type: legal-entity-id
+    status: candidate
+
+  - name: SEC EDGAR
+    url: https://www.sec.gov/edgar
+    license: dominio publico (EUA), requer User-Agent identificavel
+    redistribution: permitido com fonte
+    type: filings
+    status: candidate
+
+  - name: Certificate Transparency
+    url: https://certificate.transparency.dev/
+    license: dados publicos
+    redistribution: permitido
+    type: ct-logs
+    status: reference (candidato, nao prova de titularidade)
+
+  - name: Marcas BR curadas (br.json)
+    url: android/app/src/main/assets/brands/br.json
+    license: CC0 (dados curados pelo projeto)
+    redistribution: allowed
+    type: brand-official-domain
+    status: used (142 marcas, status provisional)
+
+blocklist_runtime:
+  - name: blocklists/domains.txt (repo, gerado por CI a partir de fontes permitidas)
+    url: https://raw.githubusercontent.com/rodrigo73garcia/securelink-android/master/blocklists/domains.txt
+    license: agregacao de fontes publicas
+    redistribution: permitido
+    type: domain-blocklist
+    status: used (atualizado por WorkManager a cada 24h; assinatura TUF pendente — ver docs/acceptance-matrix.md)

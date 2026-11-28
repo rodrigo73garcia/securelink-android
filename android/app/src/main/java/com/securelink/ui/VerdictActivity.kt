@@ -3,18 +3,16 @@ package com.securelink.ui
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.text.format.Formatter
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.card.MaterialCardView
 import com.securelink.R
 import com.securelink.core.BrowserHelper
 
 /**
- * Tela de alerta (pop-up) exibida SOMENTE quando o link é suspeito ou bloqueado.
+ * Tela de alerta (pop-up) exibida SOMENTE quando o link é suspeito ou bloqueado
+ * (veio de link clicado ou de QR code).
  * Opções: abrir site oficial, abrir mesmo assim no navegador real, ou cancelar.
  */
 class VerdictActivity : AppCompatActivity() {
@@ -32,17 +30,17 @@ class VerdictActivity : AppCompatActivity() {
         val originalUrl = intent.getStringExtra("extra_original_url")
             ?: result?.originalUrl
             ?: ""
+        val source = intent.getStringExtra(LinkInterceptorActivity.EXTRA_SOURCE) ?: "link"
 
         if (result == null) {
             finish()
             return
         }
 
-        setupUI(result, originalUrl)
+        setupUI(result, originalUrl, source)
     }
 
-    private fun setupUI(result: SerializableAnalysisResult, originalUrl: String) {
-        val isBlocked = result.verdict == "BLOCKED"
+    private fun setupUI(result: SerializableAnalysisResult, originalUrl: String, source: String) {
         val color = when (result.verdict) {
             "BLOCKED" -> 0xFFC62828.toInt()
             "SUSPICIOUS" -> 0xFFF9A825.toInt()
@@ -54,9 +52,9 @@ class VerdictActivity : AppCompatActivity() {
             else -> "✅"
         }
         val label = when (result.verdict) {
-            "BLOCKED" -> "LINK BLOQUEADO — PERIGO!"
-            "SUSPICIOUS" -> "LINK SUSPEITO"
-            else -> "LINK SEGURO"
+            "BLOCKED" -> getString(R.string.verdict_blocked)
+            "SUSPICIOUS" -> getString(R.string.verdict_suspicious)
+            else -> getString(R.string.verdict_safe)
         }
 
         val cardHeader = findViewById<View>(R.id.verdictHeader)
@@ -68,11 +66,13 @@ class VerdictActivity : AppCompatActivity() {
         val btnOpenAnyway = findViewById<Button>(R.id.btnOpenAnyway)
         val btnCancel = findViewById<Button>(R.id.btnCancel)
         val tvBrandWarning = findViewById<TextView>(R.id.tvBrandWarning)
+        val tvSource = findViewById<TextView>(R.id.tvSource)
 
         cardHeader.setBackgroundColor(color)
         tvVerdict.text = "$emoji $label"
+        tvSource.text = if (source == "qr") getString(R.string.verdict_source_qr) else getString(R.string.verdict_source_link)
         tvUrl.text = originalUrl
-        tvScore.text = "Nível de risco: ${result.riskScore}/100"
+        tvScore.text = getString(R.string.verdict_risk, result.riskScore)
 
         val reasonsText = result.reasons.joinToString("\n") { line ->
             val parts = line.split("|", limit = 3)
@@ -85,9 +85,9 @@ class VerdictActivity : AppCompatActivity() {
         val officialDomain = result.officialDomain
         if (result.impersonatedBrand != null && !officialDomain.isNullOrBlank()) {
             tvBrandWarning.visibility = View.VISIBLE
-            tvBrandWarning.text = "Este link parece imitar: ${result.impersonatedBrand}"
+            tvBrandWarning.text = getString(R.string.verdict_brand_warning_fmt, result.impersonatedBrand)
             btnOfficial.visibility = View.VISIBLE
-            btnOfficial.text = "Abrir site oficial (${officialDomain})"
+            btnOfficial.text = getString(R.string.verdict_open_official_fmt, officialDomain)
             btnOfficial.setOnClickListener {
                 BrowserHelper.openInTargetBrowser(applicationContext, "https://$officialDomain")
                 finish()
@@ -97,11 +97,13 @@ class VerdictActivity : AppCompatActivity() {
             tvBrandWarning.visibility = View.GONE
         }
 
+        btnOpenAnyway.text = getString(R.string.verdict_open_anyway)
         btnOpenAnyway.setOnClickListener {
             BrowserHelper.openInTargetBrowser(applicationContext, originalUrl)
             finish()
         }
 
+        btnCancel.text = getString(R.string.verdict_cancel)
         btnCancel.setOnClickListener {
             finish()
         }

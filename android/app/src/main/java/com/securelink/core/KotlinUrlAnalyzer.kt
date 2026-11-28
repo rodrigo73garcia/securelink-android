@@ -8,7 +8,7 @@ import java.net.URI
 
 /**
  * Motor de análise de URLs 100% em Kotlin.
- * Implementa: homógrafos IDN, typosquatting, combosquatting, blocklist local e 96 marcas BR.
+ * Implementa: homógrafos IDN, typosquatting, combosquatting, blocklist local e marcas oficiais (ver assets/brands/br.json).
  */
 object KotlinUrlAnalyzer {
 
@@ -232,7 +232,7 @@ object KotlinUrlAnalyzer {
             }
 
         } catch (e: Exception) {
-            Log.e(TAG, "Erro na análise de '$url': ${e.message}")
+            Log.e(TAG, "Erro na análise de ${Redact.url(url)}: ${e.message}")
             riskScore += 40
             reasons.add(Reason("parse_error", "Não foi possível validar o formato da URL", Severity.WARNING))
         }

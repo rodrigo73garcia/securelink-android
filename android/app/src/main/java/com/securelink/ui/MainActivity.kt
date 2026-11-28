@@ -4,18 +4,24 @@ import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.google.zxing.integration.android.IntentIntegrator
 import com.securelink.R
 import com.securelink.core.BrowserHelper
 import com.securelink.core.NotificationHelper
+import com.securelink.core.QrDecoder
+import com.securelink.core.QrPayloadParser
+import com.securelink.core.RedirectResolver
 import com.securelink.core.SecureLinkEngine
 import com.securelink.core.Verdict
 import kotlinx.coroutines.Dispatchers
@@ -23,14 +29,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Tela inicial do app (aberta pelo ícone ou pela notificação de alerta).
+ * Tela inicial do app (aberta pelo ícone, pela notificação de alerta ou por share).
  *
- * Fluxo de "continuar usando":
- *  - Se o SecureLink deixou de ser o navegador padrão (ex.: instalou Brave e o definiu como padrão),
- *    o app pergunta: "Quer continuar usando o SecureLink como verificador de links?"
- *  - Se SIM: pergunta qual navegador deve abrir os links (salva só nas configs internas do app,
- *    sem mudar o padrão do Android) e oferece reativar o SecureLink como padrão com 1 toque.
- *  - Se NÃO: registra a recusa por 7 dias para não perguntar de novo.
+ * Recursos:
+ *  - Ativar/reativar o SecureLink como navegador padrão (1 toque, RoleManager)
+ *  - Escolher o navegador de destino dos links (salvo só internamente)
+ *  - Testador manual de link, com opção de seguir redirecionamentos (opt-in, SSRF-safe)
+ *  - QR Shield: escanear QR pela câmera ou escolher imagem da galeria/compartilhamento
+ *  - Recebe ACTION_SEND text/plain (link em texto) e image/* (QR em imagem)
  */
 class MainActivity : AppCompatActivity() {
 
@@ -45,6 +51,11 @@ class MainActivity : AppCompatActivity() {
 
     private val requestNotifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ -> }
+
+    private val pickImage =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) decodeQrFromUri(uri)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,8 +81,16 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnTestLink).setOnClickListener {
             val input = findViewById<EditText>(R.id.etTestUrl).text.toString().trim()
             if (input.isNotEmpty()) {
-                testLink(input)
+                testLink(input, findViewById<CheckBox>(R.id.cbRedirects).isChecked)
             }
+        }
+
+        findViewById<Button>(R.id.btnScanQr).setOnClickListener {
+            startQrScanner()
+        }
+
+        findViewById<Button>(R.id.btnQrGallery).setOnClickListener {
+            pickImage.launch("image/*")
         }
 
         refreshStatus()
@@ -79,12 +98,14 @@ class MainActivity : AppCompatActivity() {
         // Veio da notificação de alerta?
         val fromNotification = intent?.getBooleanExtra(EXTRA_REPROMPT, false) == true
         maybeShowRepromptDialog(fromNotification)
+
+        // Veio por share (texto ou imagem)?
+        handleIncomingShare(intent)
     }
 
     override fun onResume() {
         super.onResume()
         refreshStatus()
-        // Throttling: só mostra de novo se passou o intervalo mínimo
         if (BrowserHelper.shouldShowRepromptDialog(this)) {
             maybeShowRepromptDialog(false)
         }
@@ -96,8 +117,133 @@ class MainActivity : AppCompatActivity() {
         if (intent.getBooleanExtra(EXTRA_REPROMPT, false)) {
             maybeShowRepromptDialog(true)
         }
+        handleIncomingShare(intent)
     }
 
+    // ------------------------------------------------------------------
+    // Share recebido (ACTION_SEND)
+    // ------------------------------------------------------------------
+    private fun handleIncomingShare(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_SEND) return
+        val type = intent.type ?: return
+        when {
+            type.startsWith("text/") -> {
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
+                findViewById<EditText>(R.id.etTestUrl).setText(text.trim())
+            }
+            type.startsWith("image/") -> {
+                val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                }
+                if (uri != null) decodeQrFromUri(uri)
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // QR Shield
+    // ------------------------------------------------------------------
+    private fun startQrScanner() {
+        val integrator = IntentIntegrator(this)
+        integrator.setPrompt(getString(R.string.qr_prompt))
+        integrator.setBeepEnabled(true)
+        integrator.setOrientationLocked(false)
+        integrator.setDesiredBarcodeFormats(IntentIntegrator.QR_CODE)
+        integrator.initiateScan()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val scanResult = IntentIntegrator.parseActivityResult(requestCode, resultCode, data)
+        if (scanResult != null && !scanResult.contents.isNullOrBlank()) {
+            handleQrContent(scanResult.contents)
+            return
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    private fun decodeQrFromUri(uri: Uri) {
+        lifecycleScope.launch {
+            val tv = findViewById<TextView>(R.id.tvTestResult)
+            tv.text = getString(R.string.test_analyzing)
+            val codes = withContext(Dispatchers.Default) { QrDecoder.decodeUri(applicationContext, uri) }
+            if (codes.isEmpty()) {
+                tv.text = getString(R.string.qr_none_found)
+            } else {
+                if (codes.size > 1) {
+                    tv.text = getString(R.string.qr_multiple, codes.size)
+                }
+                handleQrContent(codes.first())
+            }
+        }
+    }
+
+    /** Analisa o conteúdo do QR. NUNCA abre nada automaticamente: URL segura exige confirmação. */
+    private fun handleQrContent(raw: String) {
+        val payload = QrPayloadParser.parse(raw)
+        when (payload.type) {
+            com.securelink.core.QrPayload.Type.URL -> handleQrUrl(payload)
+            else -> showQrInfoDialog(payload)
+        }
+    }
+
+    private fun handleQrUrl(payload: com.securelink.core.QrPayload) {
+        val url = payload.url ?: return
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(url) }
+            if (result.verdict == Verdict.SAFE) {
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle(getString(R.string.qr_result_title))
+                    .setMessage(getString(R.string.qr_safe_open_q) + "\n\n" + url)
+                    .setPositiveButton(getString(R.string.qr_open_browser)) { d, _ ->
+                        d.dismiss()
+                        BrowserHelper.openInTargetBrowser(applicationContext, url)
+                    }
+                    .setNegativeButton(getString(R.string.qr_close), null)
+                    .show()
+            } else {
+                val intent = Intent(this@MainActivity, VerdictActivity::class.java).apply {
+                    putExtra(LinkInterceptorActivity.EXTRA_RESULT, toSerializable(result))
+                    putExtra("extra_original_url", url)
+                    putExtra(LinkInterceptorActivity.EXTRA_SOURCE, "qr")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(intent)
+            }
+        }
+    }
+
+    private fun showQrInfoDialog(payload: com.securelink.core.QrPayload) {
+        val sb = StringBuilder()
+        sb.append(payload.title).append("\n\n")
+        payload.details.forEach { (k, v) -> sb.append("$k: $v\n") }
+        if (!payload.warning.isNullOrBlank()) sb.append("\n⚠️ ").append(payload.warning)
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.qr_result_title))
+            .setMessage(sb.toString())
+            .setPositiveButton(getString(R.string.dialog_ok), null)
+            .show()
+    }
+
+    private fun toSerializable(r: com.securelink.core.AnalysisResult): SerializableAnalysisResult {
+        return SerializableAnalysisResult(
+            originalUrl = r.originalUrl,
+            finalUrl = r.finalUrl,
+            riskScore = r.riskScore,
+            verdict = r.verdict.name,
+            reasons = r.reasons.map { "${it.code}|${it.severity.name}|${it.messagePt}" },
+            impersonatedBrand = r.impersonatedBrand,
+            officialDomain = r.officialDomain,
+            hasHomograph = r.hasHomograph
+        )
+    }
+
+    // ------------------------------------------------------------------
+    // Permissões / status / diálogos (iguais ao fluxo anterior, com i18n)
+    // ------------------------------------------------------------------
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -109,10 +255,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Se o SecureLink não é mais o navegador padrão e o usuário já usou o app antes,
-     * mostra o diálogo perguntando se quer continuar usando como verificador de links.
-     */
     private fun maybeShowRepromptDialog(fromNotification: Boolean) {
         val isDefault = BrowserHelper.isSecureLinkDefaultBrowser(this)
         val usedBefore = BrowserHelper.hasPromptedOnce(this)
@@ -125,22 +267,14 @@ class MainActivity : AppCompatActivity() {
         NotificationHelper.cancelNotDefaultNotification(this)
 
         AlertDialog.Builder(this)
-            .setTitle("🛡️ Continuar usando o SecureLink?")
-            .setMessage(
-                "Outro aplicativo assumiu como navegador padrão e seus links não estão mais passando " +
-                    "pela verificação de golpes do SecureLink.\n\n" +
-                    "Quer continuar usando o SecureLink como verificador de segurança dos links?"
-            )
-            .setPositiveButton("Sim, continuar protegendo") { dialog, _ ->
+            .setTitle(getString(R.string.dialog_continue_title))
+            .setMessage(getString(R.string.dialog_continue_msg))
+            .setPositiveButton(getString(R.string.dialog_yes)) { dialog, _ ->
                 dialog.dismiss()
                 BrowserHelper.clearDeclined(this)
-                // 1) Pergunta qual navegador deve abrir os links (só salva internamente)
-                showBrowserPicker(afterPick = {
-                    // 2) Depois oferece reativar o SecureLink como padrão com 1 toque
-                    promptSetAsDefault()
-                })
+                showBrowserPicker(afterPick = { promptSetAsDefault() })
             }
-            .setNegativeButton("Agora não") { dialog, _ ->
+            .setNegativeButton(getString(R.string.dialog_not_now)) { dialog, _ ->
                 dialog.dismiss()
                 BrowserHelper.markDeclined(this)
                 refreshStatus()
@@ -157,25 +291,24 @@ class MainActivity : AppCompatActivity() {
 
         if (isDefault) {
             NotificationHelper.cancelNotDefaultNotification(this)
-            tvStatus.text = "🛡️ Proteção ATIVA\nTodo link que você clicar (WhatsApp, Telegram, SMS, e-mail) passa pela verificação do SecureLink antes de abrir no seu navegador."
-            btnSetDefault.text = "✅ SecureLink já é o navegador padrão"
+            tvStatus.text = getString(R.string.status_active)
+            btnSetDefault.text = getString(R.string.btn_already_default)
             btnSetDefault.isEnabled = false
         } else {
-            tvStatus.text = "⚠️ Proteção INATIVA\nOutro app está como navegador padrão. Toque no botão abaixo para reativar o SecureLink com 1 toque."
-            btnSetDefault.text = "🔒 Reativar proteção (1 toque)"
+            tvStatus.text = getString(R.string.status_inactive)
+            btnSetDefault.text = getString(R.string.btn_reactivate)
             btnSetDefault.isEnabled = true
         }
 
         val target = BrowserHelper.getSavedTargetBrowser(this)
         findViewById<TextView>(R.id.tvTargetBrowser).text =
-            if (target != null) "🌐 Seus links abrem no: ${target.label}" else "🌐 Nenhum navegador de destino definido"
+            if (target != null) getString(R.string.target_browser_fmt, target.label)
+            else getString(R.string.target_none)
 
-        findViewById<TextView>(R.id.tvStats).text =
-            "📊 Links verificados: $checked  •  Golpes bloqueados: $blocked"
+        findViewById<TextView>(R.id.tvStats).text = getString(R.string.stats_fmt, checked, blocked)
     }
 
     private fun promptSetAsDefault() {
-        // Salva o navegador anterior antes de pedir para mudar o padrão
         BrowserHelper.detectAndSavePreviousDefaultBrowser(this)
         BrowserHelper.markPromptedOnce(this)
         try {
@@ -192,9 +325,9 @@ class MainActivity : AppCompatActivity() {
         val browsers = BrowserHelper.getInstalledBrowsers(this)
         if (browsers.isEmpty()) {
             AlertDialog.Builder(this)
-                .setTitle("Nenhum navegador encontrado")
-                .setMessage("Instale um navegador (Chrome, Firefox, Brave, etc.) para que o SecureLink possa abrir os links nele.")
-                .setPositiveButton("OK", null)
+                .setTitle(getString(R.string.dialog_no_browser_title))
+                .setMessage(getString(R.string.dialog_no_browser_msg))
+                .setPositiveButton(getString(R.string.dialog_ok), null)
                 .show()
             return
         }
@@ -204,8 +337,8 @@ class MainActivity : AppCompatActivity() {
         val checkedItem = browsers.indexOfFirst { it.packageName == current?.packageName }.coerceAtLeast(0)
 
         AlertDialog.Builder(this)
-            .setTitle("Para qual navegador os links devem abrir?")
-            .setMessage("Essa escolha fica só dentro do SecureLink — não muda o navegador padrão do Android. Os links verificados serão abertos neste app.")
+            .setTitle(getString(R.string.dialog_pick_browser_title))
+            .setMessage(getString(R.string.dialog_pick_browser_msg))
             .setSingleChoiceItems(names, checkedItem) { dialog, which ->
                 BrowserHelper.saveTargetBrowser(
                     this,
@@ -216,24 +349,36 @@ class MainActivity : AppCompatActivity() {
                 dialog.dismiss()
                 afterPick?.invoke()
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(getString(R.string.dialog_cancel), null)
             .show()
     }
 
-    private fun testLink(url: String) {
-        val etResult = findViewById<TextView>(R.id.tvTestResult)
-        etResult.text = "Analisando..."
+    // ------------------------------------------------------------------
+    // Testador manual (+ redirect shield opt-in)
+    // ------------------------------------------------------------------
+    private fun testLink(url: String, followRedirects: Boolean) {
+        val tvResult = findViewById<TextView>(R.id.tvTestResult)
+        tvResult.text = getString(R.string.test_analyzing)
         lifecycleScope.launch {
-            val result = withContext(Dispatchers.Default) {
-                SecureLinkEngine.analyze(url)
-            }
+            val result = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(url) }
             val (emoji, label) = when (result.verdict) {
-                Verdict.SAFE -> "✅" to "SEGURO (${result.riskScore}/100)"
-                Verdict.SUSPICIOUS -> "⚠️" to "SUSPEITO (${result.riskScore}/100)"
-                Verdict.BLOCKED -> "🚫" to "BLOQUEADO (${result.riskScore}/100)"
+                Verdict.SAFE -> "✅" to getString(R.string.test_safe, result.riskScore)
+                Verdict.SUSPICIOUS -> "⚠️" to getString(R.string.test_suspicious, result.riskScore)
+                Verdict.BLOCKED -> "🚫" to getString(R.string.test_blocked, result.riskScore)
             }
             val reasons = result.reasons.joinToString("\n") { "• ${it.messagePt}" }
-            etResult.text = "$emoji $label\n\n$reasons"
+            var text = "$emoji $label\n\n$reasons"
+
+            if (followRedirects) {
+                text += "\n\n${getString(R.string.test_redirect_header)}\n"
+                val hops = withContext(Dispatchers.IO) { RedirectResolver.resolve(url) }
+                hops.forEachIndexed { i, hop ->
+                    val st = if (hop.status >= 0) "HTTP ${hop.status}" else "—"
+                    val note = hop.note?.let { "  ⚠ $it" } ?: ""
+                    text += "${i + 1}. [$st] score=${hop.riskScore} ${hop.verdict} ${hop.url.take(90)}$note\n"
+                }
+            }
+            tvResult.text = text
         }
     }
 }

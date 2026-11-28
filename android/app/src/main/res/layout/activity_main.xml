@@ -14,15 +14,14 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🛡️ SecureLink"
+            android:text="@string/brand_title"
             android:textSize="26sp"
             android:textStyle="bold" />
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Proteção contra golpes e phishing em links"
+            android:text="@string/tagline"
             android:textSize="14sp" />
 
         <com.google.android.material.card.MaterialCardView
@@ -48,7 +47,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="🔒 Ativar proteção (1 toque)" />
+                    android:minHeight="48dp"
+                    android:text="@string/btn_activate" />
 
                 <TextView
                     android:id="@+id/tvTargetBrowser"
@@ -62,7 +62,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Trocar navegador de destino"
+                    android:minHeight="48dp"
+                    android:text="@string/btn_change_browser"
                     style="@style/Widget.Material3.Button.OutlinedButton" />
 
             </LinearLayout>
@@ -83,7 +84,46 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🧪 Testar um link"
+                    android:text="@string/qr_title"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnScanQr"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:text="@string/qr_scan_button" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQrGallery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:text="@string/qr_gallery_button"
+                    style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/test_title"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -92,16 +132,27 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:hint="Ex: cacaushowbr.com"
+                    android:hint="@string/test_hint"
                     android:inputType="textUri"
+                    android:minHeight="48dp"
                     android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbRedirects"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:minHeight="48dp"
+                    android:text="@string/test_check_redirects"
+                    android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTestLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Verificar agora" />
+                    android:minHeight="48dp"
+                    android:text="@string/test_button" />
 
                 <TextView
                     android:id="@+id/tvTestResult"

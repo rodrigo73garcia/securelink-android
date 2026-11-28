@@ -250,7 +250,7 @@ object BrowserHelper {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(intent)
-                Log.d(TAG, "URL aberta em $targetPkg: $normalizedUrl")
+                Log.d(TAG, "URL aberta em $targetPkg: ${Redact.url(normalizedUrl)}")
                 return true
             } catch (e: Exception) {
                 Log.w(TAG, "Falha ao abrir em $targetPkg: ${e.message}")
@@ -267,13 +267,13 @@ object BrowserHelper {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(intent)
-                Log.d(TAG, "URL aberta via fallback em ${browser.packageName}: $normalizedUrl")
+                Log.d(TAG, "URL aberta via fallback em ${browser.packageName}: ${Redact.url(normalizedUrl)}")
                 return true
             } catch (_: Exception) {
             }
         }
 
-        Log.e(TAG, "Nenhum navegador externo encontrado para abrir $normalizedUrl")
+        Log.e(TAG, "Nenhum navegador externo encontrado para abrir ${Redact.url(normalizedUrl)}")
         return false
     }
 

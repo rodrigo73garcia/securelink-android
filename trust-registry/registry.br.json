@@ -1,0 +1,7369 @@
+{
+  "schema_version": 1,
+  "registry": "securelink-gtr",
+  "region": "BR+global-curated",
+  "generated_at": "2026-11-28",
+  "source_file": "android/app/src/main/assets/brands/br.json",
+  "source_sha256": "210276b48b6c432eafe4be142fae34c229a4367decf2e834f7efb0bd0219561c",
+  "entity_count": 142,
+  "verification_note": "Domínios curados pelo mantenedor (provisional). Verificação independente em 2+ fontes ainda pendente — ver docs/security/threat-model.md.",
+  "entities": [
+    {
+      "schema_version": 1,
+      "entity_id": "br-c888b20b6020",
+      "legal_name": "Cacau Show",
+      "brand_names": [
+        {
+          "name": "Cacau Show",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "cacaushow.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cacaushow.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d47f504398de",
+      "legal_name": "Nubank",
+      "brand_names": [
+        {
+          "name": "Nubank",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "nubank.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "nubank.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-f2a41c7126cf",
+      "legal_name": "Itaú",
+      "brand_names": [
+        {
+          "name": "Itaú",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "itau.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "itau.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "itau-unibanco.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a1bd80d4fca0",
+      "legal_name": "Banco do Brasil",
+      "brand_names": [
+        {
+          "name": "Banco do Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "bb.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bancodobrasil.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bb.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3d9c1a51ead3",
+      "legal_name": "Bradesco",
+      "brand_names": [
+        {
+          "name": "Bradesco",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "bradesco.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bradesco.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-101adabd1f24",
+      "legal_name": "Santander Brasil",
+      "brand_names": [
+        {
+          "name": "Santander Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "santander.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "santander.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "santanderbrasil.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-94dae1052eff",
+      "legal_name": "Caixa Econômica Federal",
+      "brand_names": [
+        {
+          "name": "Caixa Econômica Federal",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "caixa.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "caixa.gov",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "caixa.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-765310627226",
+      "legal_name": "Mercado Livre",
+      "brand_names": [
+        {
+          "name": "Mercado Livre",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "mercadolivre.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mercadolivre.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mercadolibre.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mlb.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4fd6caefad5f",
+      "legal_name": "Magazine Luiza",
+      "brand_names": [
+        {
+          "name": "Magazine Luiza",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "retail",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "magazineluiza.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "magalu.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "magazine.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-defa7d8561c2",
+      "legal_name": "Amazon Brasil",
+      "brand_names": [
+        {
+          "name": "Amazon Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "amazon.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "amazon.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "amzn.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d0fe2118a65d",
+      "legal_name": "Americanas",
+      "brand_names": [
+        {
+          "name": "Americanas",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "retail",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "americanas.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "americanas.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e5c445411f4a",
+      "legal_name": "Via / Casas Bahia / Ponto",
+      "brand_names": [
+        {
+          "name": "Via / Casas Bahia / Ponto",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "retail",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "viavarejo.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "casasbahia.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "pontofrio.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "extra.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-58a042fdfa1c",
+      "legal_name": "Correios",
+      "brand_names": [
+        {
+          "name": "Correios",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "postal",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "correios.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "correios.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-dda5690dfca4",
+      "legal_name": "Gov.br",
+      "brand_names": [
+        {
+          "name": "Gov.br",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "servicos.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "acesso.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4a77327d6d9e",
+      "legal_name": "Receita Federal",
+      "brand_names": [
+        {
+          "name": "Receita Federal",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "receita.fazenda.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "receita.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "e-cac.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "ecac.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e5da58d146ad",
+      "legal_name": "INSS",
+      "brand_names": [
+        {
+          "name": "INSS",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "inss.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "meuinss.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "previdencia.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6d9df4b3e62c",
+      "legal_name": "Detran",
+      "brand_names": [
+        {
+          "name": "Detran",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "detran.sp.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "detran.df.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "detran.rj.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "detran.mg.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "detran.rs.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e868906c7302",
+      "legal_name": "WhatsApp",
+      "brand_names": [
+        {
+          "name": "WhatsApp",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "whatsapp.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "web.whatsapp.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "api.whatsapp.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "business.whatsapp.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-38c8743ecd28",
+      "legal_name": "Telegram",
+      "brand_names": [
+        {
+          "name": "Telegram",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "telegram.org",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "web.telegram.org",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "t.me",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "telegram.me",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-055878d4c9c9",
+      "legal_name": "Instagram",
+      "brand_names": [
+        {
+          "name": "Instagram",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "instagram.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "www.instagram.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "m.instagram.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-31193328f8e2",
+      "legal_name": "Facebook",
+      "brand_names": [
+        {
+          "name": "Facebook",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "facebook.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "fb.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "m.facebook.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "business.facebook.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d4c9d9027326",
+      "legal_name": "Google",
+      "brand_names": [
+        {
+          "name": "Google",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "google.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "accounts.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "myaccount.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "gmail.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "drive.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "photos.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "maps.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "youtube.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "play.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-24299f39915b",
+      "legal_name": "Microsoft",
+      "brand_names": [
+        {
+          "name": "Microsoft",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "live.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "outlook.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "office.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "onedrive.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "teams.microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "azure.microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-2265cbcc3ef2",
+      "legal_name": "Apple",
+      "brand_names": [
+        {
+          "name": "Apple",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "apple.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "icloud.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "appleid.apple.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "support.apple.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "music.apple.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "tv.apple.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-c061919f8e2b",
+      "legal_name": "Netflix",
+      "brand_names": [
+        {
+          "name": "Netflix",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "netflix.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "netflix.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "help.netflix.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-0fa3d40aff36",
+      "legal_name": "Spotify",
+      "brand_names": [
+        {
+          "name": "Spotify",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "streaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "spotify.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "accounts.spotify.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "open.spotify.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-29bbd23dd5a9",
+      "legal_name": "Uber",
+      "brand_names": [
+        {
+          "name": "Uber",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "transport",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "uber.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "uber.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "riders.uber.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "drivers.uber.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "eats.uber.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-9ef88b8e9b44",
+      "legal_name": "iFood",
+      "brand_names": [
+        {
+          "name": "iFood",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "food_delivery",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "ifood.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "ifood.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "restaurant.ifood.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "consumer.ifood.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1657b1bcab48",
+      "legal_name": "Rappi",
+      "brand_names": [
+        {
+          "name": "Rappi",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "food_delivery",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "rappi.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "rappi.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "rappi.com.co",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "rappi.com.mx",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d26fdd3d7ce2",
+      "legal_name": "99",
+      "brand_names": [
+        {
+          "name": "99",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "transport",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "99app.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "99.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "99taxi.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "99pay.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-2f0d4058d6e5",
+      "legal_name": "PicPay",
+      "brand_names": [
+        {
+          "name": "PicPay",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "picpay.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "picpay.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "app.picpay.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-b0e0be2f33ff",
+      "legal_name": "Inter",
+      "brand_names": [
+        {
+          "name": "Inter",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "inter.co",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bancointer.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "inter.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-52eeac021158",
+      "legal_name": "C6 Bank",
+      "brand_names": [
+        {
+          "name": "C6 Bank",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "c6bank.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "c6bank.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-f7460e38ce33",
+      "legal_name": "Next (Bradesco)",
+      "brand_names": [
+        {
+          "name": "Next (Bradesco)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "next.me",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "next.bradesco.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "nextbank.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-26e8a4860518",
+      "legal_name": "Will Bank",
+      "brand_names": [
+        {
+          "name": "Will Bank",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "willbank.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "will.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4d5f9a32f7cf",
+      "legal_name": "Neon",
+      "brand_names": [
+        {
+          "name": "Neon",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "neon.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "neon.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-341c804ec6fb",
+      "legal_name": "Banco Original",
+      "brand_names": [
+        {
+          "name": "Banco Original",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "original.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "original.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-247a9be8c75e",
+      "legal_name": "BTG Pactual",
+      "brand_names": [
+        {
+          "name": "BTG Pactual",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "investments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "btgpactual.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "btgpactual.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "investimentos.btgpactual.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d481aebba261",
+      "legal_name": "XP Investimentos",
+      "brand_names": [
+        {
+          "name": "XP Investimentos",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "xpi.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "xp.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "xpinvestimentos.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-75a1f35d2548",
+      "legal_name": "Rico",
+      "brand_names": [
+        {
+          "name": "Rico",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "investments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "rico.com.vc",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "rico.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-b664ea2a162b",
+      "legal_name": "Clear",
+      "brand_names": [
+        {
+          "name": "Clear",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "clear.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "clear.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-cc1fe8921a35",
+      "legal_name": "Easynvest (Nubank)",
+      "brand_names": [
+        {
+          "name": "Easynvest (Nubank)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "easynvest.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "easynvest.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d9bc33bd9d81",
+      "legal_name": "PayPal",
+      "brand_names": [
+        {
+          "name": "PayPal",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "paypal.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "paypal.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "paypalobjects.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-f1ce1c133450",
+      "legal_name": "PagSeguro / PagBank",
+      "brand_names": [
+        {
+          "name": "PagSeguro / PagBank",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "pagseguro.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "pagbank.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "uol.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7d93aed5dc46",
+      "legal_name": "Mercado Pago",
+      "brand_names": [
+        {
+          "name": "Mercado Pago",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "mercadopago.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mercadopago.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mpago.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-36a169d1d82f",
+      "legal_name": "Stone",
+      "brand_names": [
+        {
+          "name": "Stone",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "stone.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "stone.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "stone.co",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a9d5820214d1",
+      "legal_name": "Cielo",
+      "brand_names": [
+        {
+          "name": "Cielo",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "cielo.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cielo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cielo.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6b212e0058e0",
+      "legal_name": "GetNet",
+      "brand_names": [
+        {
+          "name": "GetNet",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "getnet.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "getnet.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-ae17c9f87e14",
+      "legal_name": "Iugu",
+      "brand_names": [
+        {
+          "name": "Iugu",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "iugu.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "iugu.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-979a9ed8b083",
+      "legal_name": "Asaas",
+      "brand_names": [
+        {
+          "name": "Asaas",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "asaas.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "asaas.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a3e7cbdc2594",
+      "legal_name": "Globoplay",
+      "brand_names": [
+        {
+          "name": "Globoplay",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "streaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "globoplay.globo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "globo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "gshow.globo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "ge.globo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-ed10ed72d6a9",
+      "legal_name": "Disney+",
+      "brand_names": [
+        {
+          "name": "Disney+",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "streaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "disneyplus.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "disney.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "disneylatino.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-96cfd3f12b2b",
+      "legal_name": "HBO Max",
+      "brand_names": [
+        {
+          "name": "HBO Max",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "hbomax.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "hbomax.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "hbogo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-9286a238ad92",
+      "legal_name": "Amazon Prime Video",
+      "brand_names": [
+        {
+          "name": "Amazon Prime Video",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "primevideo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "primevideo.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "amazon.com/gp/video/storefront",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-fdf0f7ace5f7",
+      "legal_name": "Steam",
+      "brand_names": [
+        {
+          "name": "Steam",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "gaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "steampowered.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "store.steampowered.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "steamcommunity.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "help.steampowered.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-da9b1fd3b0d9",
+      "legal_name": "Epic Games",
+      "brand_names": [
+        {
+          "name": "Epic Games",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "gaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "epicgames.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "epicgames.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "store.epicgames.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "fortnite.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d637dc83a9a8",
+      "legal_name": "PlayStation Network",
+      "brand_names": [
+        {
+          "name": "PlayStation Network",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "playstation.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "playstation.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "store.playstation.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "account.sonyentertainmentnetwork.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-ab45dcd6aa54",
+      "legal_name": "Xbox / Microsoft Gaming",
+      "brand_names": [
+        {
+          "name": "Xbox / Microsoft Gaming",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "xbox.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "xbox.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "account.xbox.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-0e5e4b62e81c",
+      "legal_name": "Battle.net (Blizzard)",
+      "brand_names": [
+        {
+          "name": "Battle.net (Blizzard)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "battle.net",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "blizzard.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "worldofwarcraft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "overwatch.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "diablo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "hearthstone.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-c8e8f9f979e4",
+      "legal_name": "Discord",
+      "brand_names": [
+        {
+          "name": "Discord",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "discord.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "discordapp.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "discord.gg",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "canary.discord.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "ptb.discord.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-68c1e55b7e75",
+      "legal_name": "LinkedIn",
+      "brand_names": [
+        {
+          "name": "LinkedIn",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "linkedin.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "br.linkedin.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "linkedin.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7f7ed12dfe7a",
+      "legal_name": "Twitter / X",
+      "brand_names": [
+        {
+          "name": "Twitter / X",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "x.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "twitter.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "t.co",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-154cf1b733d0",
+      "legal_name": "TikTok",
+      "brand_names": [
+        {
+          "name": "TikTok",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "tiktok.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "tiktok.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "vm.tiktok.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "vt.tiktok.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4145bb92dbb0",
+      "legal_name": "Kwai",
+      "brand_names": [
+        {
+          "name": "Kwai",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "kwai.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "kwai.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "kwai.app",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-928a7bd73edf",
+      "legal_name": "Shopee",
+      "brand_names": [
+        {
+          "name": "Shopee",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "shopee.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "shopee.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "seller.shopee.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "affiliate.shopee.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-dc621d6d3df8",
+      "legal_name": "Shein",
+      "brand_names": [
+        {
+          "name": "Shein",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "shein.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "shein.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "br.shein.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-02cc1021fb16",
+      "legal_name": "AliExpress",
+      "brand_names": [
+        {
+          "name": "AliExpress",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "aliexpress.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "pt.aliexpress.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "aliexpress.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-08fe7e762ac1",
+      "legal_name": "Wish",
+      "brand_names": [
+        {
+          "name": "Wish",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "wish.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "wish.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-ebc903ce1415",
+      "legal_name": "Enjoei",
+      "brand_names": [
+        {
+          "name": "Enjoei",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "enjoei.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "enjoei.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d1009911cb94",
+      "legal_name": "OLX",
+      "brand_names": [
+        {
+          "name": "OLX",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "marketplace",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "olx.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "olx.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "olx.pt",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-22e94fe090a0",
+      "legal_name": "Webmotors",
+      "brand_names": [
+        {
+          "name": "Webmotors",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "webmotors.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "webmotors.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1dd7435ddb86",
+      "legal_name": "Zap Imóveis",
+      "brand_names": [
+        {
+          "name": "Zap Imóveis",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "zapimoveis.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "zap.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "vivareal.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-44579d448db8",
+      "legal_name": "QuintoAndar",
+      "brand_names": [
+        {
+          "name": "QuintoAndar",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "quintoandar.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "quintoandar.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6c9019618080",
+      "legal_name": "Airbnb",
+      "brand_names": [
+        {
+          "name": "Airbnb",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "travel",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "airbnb.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "airbnb.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "airbnb.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-ab3c4b84e5c3",
+      "legal_name": "Booking.com",
+      "brand_names": [
+        {
+          "name": "Booking.com",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "travel",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "booking.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "booking.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-c884b5efd896",
+      "legal_name": "Decolar",
+      "brand_names": [
+        {
+          "name": "Decolar",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "travel",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "decolar.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "decolar.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "decolar.com.ar",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7d8df031f233",
+      "legal_name": "Gol Linhas Aéreas",
+      "brand_names": [
+        {
+          "name": "Gol Linhas Aéreas",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "airline",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "voegol.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "gol.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "smiles.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-5e029f35250e",
+      "legal_name": "LATAM Airlines",
+      "brand_names": [
+        {
+          "name": "LATAM Airlines",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "airline",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "latam.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "latam.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "latampass.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "latampass.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-408c9f997b26",
+      "legal_name": "Azul Linhas Aéreas",
+      "brand_names": [
+        {
+          "name": "Azul Linhas Aéreas",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "airline",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "voeazul.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "azul.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "tudoazul.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1f6ea42b4991",
+      "legal_name": "123Milhas",
+      "brand_names": [
+        {
+          "name": "123Milhas",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "123milhas.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "123milhas.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "maxmilhas.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a01f95951579",
+      "legal_name": "Udemy",
+      "brand_names": [
+        {
+          "name": "Udemy",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "udemy.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "udemy.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6a4f054d7c9f",
+      "legal_name": "Coursera",
+      "brand_names": [
+        {
+          "name": "Coursera",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "coursera.org",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "coursera.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-b3af18094124",
+      "legal_name": "Alura",
+      "brand_names": [
+        {
+          "name": "Alura",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "alura.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "alura.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cursos.alura.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a2edb9b40071",
+      "legal_name": "Rocketseat",
+      "brand_names": [
+        {
+          "name": "Rocketseat",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "rocketseat.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "rocketseat.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-dcb277b9efb8",
+      "legal_name": "DIO (Digital Innovation One)",
+      "brand_names": [
+        {
+          "name": "DIO (Digital Innovation One)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "dio.me",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "digitalinnovation.one",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "web.dio.me",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3aeb00246038",
+      "legal_name": "GitHub",
+      "brand_names": [
+        {
+          "name": "GitHub",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "dev",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "github.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "github.io",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "raw.githubusercontent.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "gist.github.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-20a83b42cd54",
+      "legal_name": "GitLab",
+      "brand_names": [
+        {
+          "name": "GitLab",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "dev",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "gitlab.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "gitlab.io",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "about.gitlab.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-9a1bf340b119",
+      "legal_name": "Bitbucket",
+      "brand_names": [
+        {
+          "name": "Bitbucket",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "dev",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "bitbucket.org",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bitbucket.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e83cc4bcd94e",
+      "legal_name": "Docker Hub",
+      "brand_names": [
+        {
+          "name": "Docker Hub",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "dev",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "hub.docker.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "docker.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cloud.docker.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4741979b08a6",
+      "legal_name": "AWS",
+      "brand_names": [
+        {
+          "name": "AWS",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "cloud",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "aws.amazon.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "console.aws.amazon.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "amazon.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-442f9ad4aedc",
+      "legal_name": "Google Cloud",
+      "brand_names": [
+        {
+          "name": "Google Cloud",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "cloud.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "console.cloud.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-438ddcbcf704",
+      "legal_name": "Azure",
+      "brand_names": [
+        {
+          "name": "Azure",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "cloud",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "azure.microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "portal.azure.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "microsoft.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-12effa1d34c2",
+      "legal_name": "DigitalOcean",
+      "brand_names": [
+        {
+          "name": "DigitalOcean",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "cloud",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "digitalocean.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cloud.digitalocean.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-9baad27eab20",
+      "legal_name": "Vercel",
+      "brand_names": [
+        {
+          "name": "Vercel",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "cloud",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "vercel.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "vercel.app",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "vercel.sh",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-28ad9919fb92",
+      "legal_name": "Netlify",
+      "brand_names": [
+        {
+          "name": "Netlify",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "netlify.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "netlify.app",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "app.netlify.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-067a3ff79186",
+      "legal_name": "Cloudflare",
+      "brand_names": [
+        {
+          "name": "Cloudflare",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "cloud",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "cloudflare.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "dash.cloudflare.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "cloudflare-dns.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "1.1.1.1",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6280dce70044",
+      "legal_name": "Banco Central (PIX)",
+      "brand_names": [
+        {
+          "name": "Banco Central (PIX)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "bcb.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "bancocentral.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-61096917df81",
+      "legal_name": "Banrisul",
+      "brand_names": [
+        {
+          "name": "Banrisul",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "banrisul.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-deba64639195",
+      "legal_name": "BRB",
+      "brand_names": [
+        {
+          "name": "BRB",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "brb.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1d563e1af258",
+      "legal_name": "Sicredi",
+      "brand_names": [
+        {
+          "name": "Sicredi",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "sicredi.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7c042923595b",
+      "legal_name": "Sicoob",
+      "brand_names": [
+        {
+          "name": "Sicoob",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "sicoob.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3c31b8444568",
+      "legal_name": "Banco Pan",
+      "brand_names": [
+        {
+          "name": "Banco Pan",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "bancopan.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d8a0be6a4ce6",
+      "legal_name": "Safra",
+      "brand_names": [
+        {
+          "name": "Safra",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "safra.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7527a14a9a16",
+      "legal_name": "Banco Original",
+      "brand_names": [
+        {
+          "name": "Banco Original",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "bancooriginal.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "original.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e3594d09c16e",
+      "legal_name": "Chase",
+      "brand_names": [
+        {
+          "name": "Chase",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "chase.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-f509cf3f95c7",
+      "legal_name": "Wells Fargo",
+      "brand_names": [
+        {
+          "name": "Wells Fargo",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "wellsfargo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4db297a4c73f",
+      "legal_name": "Bank of America",
+      "brand_names": [
+        {
+          "name": "Bank of America",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "bankofamerica.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-bd60364dc710",
+      "legal_name": "Citi",
+      "brand_names": [
+        {
+          "name": "Citi",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "citi.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1dd38665ed39",
+      "legal_name": "N26",
+      "brand_names": [
+        {
+          "name": "N26",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "n26.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-b78fcdc9086e",
+      "legal_name": "Revolut",
+      "brand_names": [
+        {
+          "name": "Revolut",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "revolut.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-1ffda32ad70e",
+      "legal_name": "Stripe",
+      "brand_names": [
+        {
+          "name": "Stripe",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "payments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "stripe.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e27d61b4e99d",
+      "legal_name": "Coinbase",
+      "brand_names": [
+        {
+          "name": "Coinbase",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "coinbase.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-20f661b1940c",
+      "legal_name": "Binance",
+      "brand_names": [
+        {
+          "name": "Binance",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "crypto",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "binance.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3f375085332c",
+      "legal_name": "Kraken",
+      "brand_names": [
+        {
+          "name": "Kraken",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "crypto",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "kraken.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-cc1e1169ed72",
+      "legal_name": "Robinhood",
+      "brand_names": [
+        {
+          "name": "Robinhood",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "investments",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "robinhood.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-415de116b773",
+      "legal_name": "Sabesp",
+      "brand_names": [
+        {
+          "name": "Sabesp",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "utility",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "sabesp.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-52484d248248",
+      "legal_name": "Cemig",
+      "brand_names": [
+        {
+          "name": "Cemig",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "utility",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "cemig.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-40c8ef258cf5",
+      "legal_name": "Enel Brasil",
+      "brand_names": [
+        {
+          "name": "Enel Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "utility",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "enel.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-8cf53ed2dcff",
+      "legal_name": "Neoenergia",
+      "brand_names": [
+        {
+          "name": "Neoenergia",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "utility",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "neoenergia.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-b0e413a2baed",
+      "legal_name": "CPFL Energia",
+      "brand_names": [
+        {
+          "name": "CPFL Energia",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "utility",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "cpfl.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d3e0f3b6fa66",
+      "legal_name": "Vivo",
+      "brand_names": [
+        {
+          "name": "Vivo",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "vivo.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-53f5e99328a9",
+      "legal_name": "Claro",
+      "brand_names": [
+        {
+          "name": "Claro",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "claro.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d5b448e8872a",
+      "legal_name": "TIM Brasil",
+      "brand_names": [
+        {
+          "name": "TIM Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "tim.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-74b9a4975a68",
+      "legal_name": "Oi",
+      "brand_names": [
+        {
+          "name": "Oi",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "oi.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-a03b2f6489ca",
+      "legal_name": "Sky Brasil",
+      "brand_names": [
+        {
+          "name": "Sky Brasil",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "telecom",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "sky.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-d17e0097bbcd",
+      "legal_name": "TSE (Tribunal Superior Eleitoral)",
+      "brand_names": [
+        {
+          "name": "TSE (Tribunal Superior Eleitoral)",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "government",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "tse.jus.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3b9fc37ad042",
+      "legal_name": "ANATEL",
+      "brand_names": [
+        {
+          "name": "ANATEL",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "regulator",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "anatel.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-3607874fac3a",
+      "legal_name": "ANEEL",
+      "brand_names": [
+        {
+          "name": "ANEEL",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "regulator",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "aneel.gov.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-09ef47fe40dc",
+      "legal_name": "Petrobras",
+      "brand_names": [
+        {
+          "name": "Petrobras",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "energy",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "petrobras.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-7629773116d6",
+      "legal_name": "Vale",
+      "brand_names": [
+        {
+          "name": "Vale",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "energy",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "vale.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-04eb18418720",
+      "legal_name": "Localiza",
+      "brand_names": [
+        {
+          "name": "Localiza",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "transport",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "localiza.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e5a207dd3927",
+      "legal_name": "Movida",
+      "brand_names": [
+        {
+          "name": "Movida",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "transport",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "movida.com.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-4dc3a769398c",
+      "legal_name": "YouTube",
+      "brand_names": [
+        {
+          "name": "YouTube",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "youtube.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "youtu.be",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-591bfe88c880",
+      "legal_name": "Gmail",
+      "brand_names": [
+        {
+          "name": "Gmail",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "other",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "gmail.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "mail.google.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-06ae6b52ed98",
+      "legal_name": "Outlook / Microsoft 365",
+      "brand_names": [
+        {
+          "name": "Outlook / Microsoft 365",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "tech",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "outlook.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "office.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "login.microsoftonline.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "live.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "high",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-83887c10f9f1",
+      "legal_name": "Snapchat",
+      "brand_names": [
+        {
+          "name": "Snapchat",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "snapchat.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e220ecbe2500",
+      "legal_name": "Pinterest",
+      "brand_names": [
+        {
+          "name": "Pinterest",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "banking",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "pinterest.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-90ce957778d1",
+      "legal_name": "Reddit",
+      "brand_names": [
+        {
+          "name": "Reddit",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "social",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "reddit.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-6cc601e3c005",
+      "legal_name": "Riot Games",
+      "brand_names": [
+        {
+          "name": "Riot Games",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "gaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "riotgames.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-99d31cdae860",
+      "legal_name": "Nintendo",
+      "brand_names": [
+        {
+          "name": "Nintendo",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "gaming",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "nintendo.com",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-8ff7b7384431",
+      "legal_name": "Khan Academy",
+      "brand_names": [
+        {
+          "name": "Khan Academy",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "global"
+      ],
+      "domains": [
+        {
+          "domain": "khanacademy.org",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    },
+    {
+      "schema_version": 1,
+      "entity_id": "br-e15c1835a05d",
+      "legal_name": "USP",
+      "brand_names": [
+        {
+          "name": "USP",
+          "language": "pt",
+          "script": "Latn"
+        }
+      ],
+      "identifiers": [],
+      "category": "education",
+      "countries": [
+        "BR"
+      ],
+      "domains": [
+        {
+          "domain": "usp.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        },
+        {
+          "domain": "www5.usp.br",
+          "scope": "exact_or_explicit_subdomains",
+          "purpose": "corporate",
+          "status": "provisional",
+          "evidence_ids": [
+            "brands/br.json"
+          ],
+          "verified_at": null,
+          "expires_at": null
+        }
+      ],
+      "android_apps": [],
+      "ios_apps": [],
+      "verification_status": "provisional",
+      "risk_priority": "medium",
+      "last_verified_at": null
+    }
+  ]
+}
