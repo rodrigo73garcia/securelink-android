@@ -195,8 +195,8 @@ object RedirectResolver {
             // IP literal?
             val literal = host.removePrefix("[").removeSuffix("]")
             val addr = runCatching { InetAddress.getByName(literal) }.getOrNull()
-            val addresses = if (addr != null && isIpLiteral(literal)) listOf(addr)
-            else InetAddress.getAllByName(host)
+            val addresses: List<InetAddress> = if (addr != null && isIpLiteral(literal)) listOf(addr)
+            else InetAddress.getAllByName(host).toList()
             val bad = addresses.firstOrNull { isBlockedAddress(it) }
             if (bad != null) "Bloqueado: destino interno/privado (${bad.hostAddress}) — proteção contra SSRF"
             else null
