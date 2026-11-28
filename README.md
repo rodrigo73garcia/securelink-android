@@ -111,12 +111,26 @@ cargo build --target aarch64-linux-android --release --features android
 # Copia .so para android/app/src/main/jniLibs/<abi>/
 ```
 
-### Build do APK
+### Build do APK (release, assinado)
 ```bash
 cd android
-./gradlew assembleDebug
-# APK em app/build/outputs/apk/debug/app-debug.apk
+# configure a keystore via variáveis de ambiente ou keystore.properties (nunca commitado):
+#   KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+export KEYSTORE_PATH=~/keystores/securelink/securelink-release.jks
+./gradlew assembleRelease -PversionCode=200 -PversionName=0.3.2
+# APK em app/build/outputs/apk/release/app-release.apk
 ```
+
+### Verificar assinatura
+```bash
+$ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+### CI/CD e assinatura
+- O pipeline (`.github/workflows/ci.yml`) compila **somente `assembleRelease`** e anexa o APK assinado na GitHub Release ao publicar uma tag `v*`.
+- A keystore de release **nunca está no repositório**: o CI a decodifica do secret `KEYSTORE_BASE64` (junto com `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) e a remove ao final do job.
+- `versionCode` = `100 + github.run_number` (sempre crescente, nunca regride); `versionName` vem da tag.
+- Todas as releases usam a **mesma chave**, então updates por cima de versões antigas funcionam.
 
 ### Gerar blocklist local
 ```bash
