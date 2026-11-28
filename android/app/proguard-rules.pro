@@ -1,57 +1,29 @@
-# ProGuard rules for SecureLink
+# ProGuard rules for SecureLink (release)
 
-# Keep JNI native methods
--keep class com.securelink.core.SecureLinkEngine {
-    native <methods>;
-    public static *;
-}
+# App inteiro do pacote — app pequeno, manter tudo evita quebrar reflection/serialização
+-keep class com.securelink.** { *; }
 
-# Keep data classes for serialization
--keep class com.securelink.core.** { *; }
--keep class com.securelink.data.** { *; }
--keep class com.securelink.ui.** { *; }
+# WorkManager: workers são instanciados por reflection
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.work.Worker
+-keep class * extends androidx.work.CoroutineWorker
 
-# Keep Room entities and DAOs
--keep class com.securelink.data.db.** { *; }
-
-# Keep Hilt generated classes
--keep class dagger.hilt.** { *; }
--keep class * extends dagger.hilt.android.HiltAndroidApp
--keep class * extends dagger.hilt.android.EntryPoint
--keep class * extends dagger.hilt.ActivityRetainedComponent
-
-# Keep Kotlin coroutines
--keep class kotlinx.coroutines.** { *; }
-
-# Keep Kotlinx serialization
--keep class kotlinx.serialization.** { *; }
--keep @kotlinx.serialization.Serializable class *
-
-# Keep Gson
+# Gson (parse do resultado FFI do motor nativo)
 -keep class com.google.gson.** { *; }
--keep class * implements com.google.gson.TypeAdapter
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
+-keepattributes Signature
+-keepattributes *Annotation*
 
-# Keep DataStore
+# Kotlin coroutines
+-keep class kotlinx.coroutines.** { *; }
+-keepnames class kotlinx.coroutines.internal.** { *; }
+
+# DataStore preferences
 -keep class androidx.datastore.** { *; }
 
-# Keep WorkManager
--keep class androidx.work.** { *; }
+# Serializable passado entre activities via Intent extras
+-keep class com.securelink.ui.SerializableAnalysisResult { *; }
 
-# Keep Material Components
--keep class com.google.android.material.** { *; }
-
-# Keep Coil
--keep class coil.** { *; }
-
-# Keep Timber
--keep class timber.log.** { *; }
-
-# Don't warn about missing native libraries during build
--dontwarn com.securelink.core.SecureLinkEngine
-
-# Keep native library loading
--keep class java.lang.System { 
-    public static void loadLibrary(java.lang.String); 
-}
+# Evita avisos de libs opcionais não presentes
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**

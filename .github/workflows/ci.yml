@@ -2,19 +2,27 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [main, master, develop]
+    branches: [master, main]
     tags: ['v*']
   pull_request:
-    branches: [main, master, develop]
+    branches: [master, main]
   workflow_dispatch:
+
+env:
+  # versionCode nunca regride: base 100 + run_number do GitHub (sempre crescente por repositório)
+  VERSION_CODE: ${{ 100 + github.run_number }}
+  # versionName vem da tag (refs/tags/v0.3.2 -> 0.3.2); em push normal usa 0.3.2
+  VERSION_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.3.2' }}
 
 jobs:
   # ============================================
-  # ANDROID APP - Build APK puro Kotlin (sem Rust nativo)
+  # BUILD RELEASE ASSINADO (único build público)
   # ============================================
-  android-build:
-    name: Build APK
+  android-release-build:
+    name: Build Release APK (assinado)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -27,15 +35,18 @@ jobs:
 
       - name: Setup Android SDK (pre-installed on runner)
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
-          ls /usr/local/lib/android/sdk/ 2>/dev/null || echo "SDK not at default path"
-          # Aceita licenças
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses 2>/dev/null || true
-          # Instala build-tools e platform
-          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" 2>/dev/null || true
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+
+      - name: Decode release keystore from secret
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p android/app/keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/keystore/release.jks
+          ls -la android/app/keystore/
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -47,83 +58,96 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Build Debug APK
+      - name: Build Release APK (assembleRelease, assinado)
         working-directory: ./android
-        run: ./gradlew assembleDebug --no-daemon
-
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: securelink-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
-
-      - name: Build Release APK (on tags)
-        if: startsWith(github.ref, 'refs/tags/v')
-        working-directory: ./android
-        run: ./gradlew assembleRelease --no-daemon
         env:
-          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          KEYSTORE_PATH: ${{ github.workspace }}/android/app/keystore/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_TYPE: JKS
+        run: |
+          echo "versionCode=$VERSION_CODE versionName=$VERSION_NAME"
+          ./gradlew assembleRelease --no-daemon \
+            -PversionCode="$VERSION_CODE" \
+            -PversionName="$VERSION_NAME"
 
-      - name: Upload Release APK
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Verify APK signature (apksigner)
+        run: |
+          APKSIGNER=$(ls /usr/local/lib/android/sdk/build-tools/*/apksigner | sort -V | tail -1)
+          echo "Usando $APKSIGNER"
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+          echo "--- APK info ---"
+          ls -la android/app/build/outputs/apk/release/
+          AAPT2=$(ls /usr/local/lib/android/sdk/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT2" dump badging android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|sdkVersion:|targetSdkVersion:"
+
+      - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: securelink-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 90
 
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f android/app/keystore/release.jks && rmdir android/app/keystore 2>/dev/null || true
+
   # ============================================
-  # RELEASE - Cria release no GitHub com APK anexado
+  # RELEASE no GitHub (somente em tags v*)
   # ============================================
   release:
-    name: Create Release
+    name: Create GitHub Release
     runs-on: ubuntu-latest
-    needs: [android-build]
+    needs: [android-release-build]
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write
     steps:
-      - name: Download Debug APK (sempre anexa o debug como alternativa)
+      - name: Download Release APK
         uses: actions/download-artifact@v4
         with:
-          name: securelink-debug-apk
+          name: securelink-release-apk
           path: ./release
+
+      - name: Rename APK with version
+        run: |
+          mkdir -p dist
+          cp release/app-release.apk "dist/securelink-v${VERSION_NAME}.apk"
+          ls -la dist/
 
       - name: Generate changelog
         run: |
-          cat > CHANGELOG.md << 'EOF'
-          # SecureLink ${{ github.ref_name }}
+          cat > CHANGELOG.md << EOF
+          # SecureLink v${VERSION_NAME}
 
-          ## 📱 Download do APK
-          Baixe o arquivo **app-debug.apk** abaixo nesta página de Release.
+          ## Download do APK
+          Baixe **securelink-v${VERSION_NAME}.apk** nesta página (Assets abaixo).
+          APK assinado com a release keystore permanente do projeto (mesma assinatura em todas as releases — update por cima funciona).
 
-          ## ✨ O que o app faz
-          - Intercepta links clicados no WhatsApp, Telegram, SMS, Email
-          - Detecta homógrafos (ex: аpple.com com 'а' cirílico)
-          - Detecta typosquatting (ex: cacaushowbr.com imitando cacaushow.com.br)
-          - 60+ marcas brasileiras protegidas (bancos, lojas, governo)
-          - Lista offline de 1M+ domínios de phishing
-          - Veredito em português: 🟢 Seguro / 🟡 Suspeito / 🔴 Bloqueado
+          ## O que o app faz
+          - Intercepta links clicados no WhatsApp, Telegram, SMS, Email antes de abrir o navegador
+          - Links seguros abrem direto no seu navegador (Firefox/Chrome/Brave) sem mostrar nada
+          - Links suspeitos/bloqueados mostram pop-up: Abrir site oficial / Abrir mesmo assim / Cancelar
+          - Detecta homógrafos (apple.com cirílico), typosquatting (cacaushowbr.com), blocklist offline
+          - 96 marcas brasileiras protegidas
+          - Avisa por notificação quando outro app vira o navegador padrão
 
-          ## 🔧 Como instalar
-          1. Baixe o arquivo app-debug.apk nesta página
-          2. No celular: Configurações → Segurança → Permitir apps de fontes desconhecidas
-          3. Abra o APK baixado e instale
-          4. Abra o app SecureLink → toque em "Definir como navegador padrão"
-          5. Pronto! Links de WhatsApp/Telegram agora passam pela verificação
+          ## Como instalar
+          1. Baixe o APK abaixo
+          2. Permita fontes desconhecidas quando o Android pedir
+          3. Se o Play Protect bloquear: Play Store → perfil → Play Protect → engrenagem → desativar "Verificar apps" (ou use adb install -r)
+          4. Abra o app → "Ativar proteção (1 toque)" → OK no diálogo do Android
 
-          ## 🧪 Teste
-          Clique neste link de teste: https://cacaushowbr.com (deve aparecer 🔴 BLOQUEADO)
+          ## Teste
+          - Seguro: https://g1.globo.com (abre direto no seu navegador)
+          - Golpe: https://cacaushowbr.com (pop-up de bloqueio)
           EOF
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release/app-debug.apk
+          files: dist/securelink-v${{ env.VERSION_NAME }}.apk
           body_path: CHANGELOG.md
           draft: false
           prerelease: false

@@ -26,15 +26,14 @@ Cargo.lock
 .DS_Store
 Thumbs.db
 
-# Keystore (NUNCA commite keystore de produção!)
+# Keystore e credenciais de assinatura (NUNCA commitar! ficam fora do repo em ~/keystores/ e nos Secrets do GitHub)
 *.keystore
 *.jks
-keystore/
-# EXCETO a keystore de DEV fixa usada para assinar todos os builds (permite update entre versões)
-!android/app/keystore/
-!android/app/keystore/securelink-dev.p12
 *.p12
-!android/app/keystore/securelink-dev.p12
+keystore/
+keystore.properties
+credentials.txt
+android/app/keystore/
 
 # Logs
 *.log

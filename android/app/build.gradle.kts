@@ -1,32 +1,64 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+// ---------------------------------------------------------------------------
+// Versionamento dinâmico:
+//   -PversionCode=123 -PversionName=0.3.2   (via CLI, usado no CI)
+//   ou variáveis de ambiente VERSION_CODE / VERSION_NAME
+//   fallback seguro para build local.
+// ---------------------------------------------------------------------------
+val versionCodeValue: Int =
+    (project.findProperty("versionCode") as String?)?.toIntOrNull()
+        ?: System.getenv("VERSION_CODE")?.toIntOrNull()
+        ?: 4
+val versionNameValue: String =
+    (project.findProperty("versionName") as String?)
+        ?: System.getenv("VERSION_NAME")
+        ?: "0.3.2"
+
+// ---------------------------------------------------------------------------
+// Keystore de release: lida de variáveis de ambiente (CI/GitHub Secrets)
+// ou de um arquivo local keystore.properties (NUNCA commitado):
+//   KEYSTORE_PATH=/caminho/securelink-release.jks
+//   KEYSTORE_PASSWORD=...
+//   KEY_ALIAS=securelink
+//   KEY_PASSWORD=...
+// ---------------------------------------------------------------------------
+val keystoreProps = Properties().apply {
+    val propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
+}
+fun signingProp(name: String): String? =
+    System.getenv(name) ?: keystoreProps.getProperty(name)
 
 android {
     namespace = "com.securelink"
     compileSdk = 34
 
     defaultConfig {
+        // applicationId FIXO e único — trocar quebraria updates sobre versões instaladas
         applicationId = "com.securelink"
         minSdk = 24
         targetSdk = 34
-        versionCode = 4
-        versionName = "0.3.1"
+        versionCode = versionCodeValue
+        versionName = versionNameValue
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
-        // Keystore fixa de desenvolvimento commitada no repo (PKCS12).
-        // Garante a MESMA assinatura em todos os builds (CI e local),
-        // permitindo update por cima de versões anteriores.
-        // NUNCA use essa chave em produção/Play Store.
-        create("dev") {
-            storeFile = file("keystore/securelink-dev.p12")
-            storePassword = "securelink"
-            keyAlias = "securelink"
-            keyPassword = "securelink"
-            storeType = "PKCS12"
+        create("release") {
+            val ksPath = signingProp("KEYSTORE_PATH") ?: "keystore/release.jks"
+            storeFile = file(ksPath)
+            storePassword = signingProp("KEYSTORE_PASSWORD")
+            keyAlias = signingProp("KEY_ALIAS")
+            keyPassword = signingProp("KEY_PASSWORD")
+            storeType = signingProp("KEYSTORE_TYPE") ?: "JKS"
         }
     }
 
@@ -38,12 +70,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("dev")
+            // Release público SEMPRE assinado com a keystore de release (secrets)
+            signingConfig = signingConfigs.getByName("release")
         }
         debug {
             isMinifyEnabled = false
             isDebuggable = true
-            signingConfig = signingConfigs.getByName("dev")
+            // debug local usa a debug keystore padrão do Android (~/.android/debug.keystore)
         }
     }
 
