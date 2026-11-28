@@ -111,6 +111,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Compute version name
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
+          else
+            echo "VERSION_NAME=0.3.2" >> $GITHUB_ENV
+          fi
+          echo "VERSION_NAME=$VERSION_NAME"
+
       - name: Download Release APK
         uses: actions/download-artifact@v4
         with:
