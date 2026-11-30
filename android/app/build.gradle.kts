@@ -14,11 +14,11 @@ plugins {
 val versionCodeValue: Int =
     (project.findProperty("versionCode") as String?)?.toIntOrNull()
         ?: System.getenv("VERSION_CODE")?.toIntOrNull()
-        ?: 4
+        ?: 5
 val versionNameValue: String =
     (project.findProperty("versionName") as String?)
         ?: System.getenv("VERSION_NAME")
-        ?: "0.4.0"
+        ?: "0.5.0"
 
 // ---------------------------------------------------------------------------
 // Keystore de release: lida de variáveis de ambiente (CI/GitHub Secrets)

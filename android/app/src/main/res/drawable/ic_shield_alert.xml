@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escudo com "!" vazado — veredito SUSPEITO -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2 L20,5.2 V11 C20,16.6 16.6,20.6 12,22 C7.4,20.6 4,16.6 4,11 V5.2 Z M11,7 H13 V13.5 H11 Z M11,15.2 H13 V17.5 H11 Z" />
+</vector>

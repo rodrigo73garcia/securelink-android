@@ -55,8 +55,8 @@ object NotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_shield_check)
-            .setContentTitle("🛡️ SecureLink não está mais como navegador padrão")
-            .setContentText("Outro app (ex.: um navegador novo) assumiu os links. Quer continuar usando o SecureLink como verificador de segurança? Toque aqui.")
+            .setContentTitle(context.getString(R.string.notif_not_default_title))
+            .setContentText(context.getString(R.string.notif_not_default_text))
             .setStyle(
                 NotificationCompat.BigTextStyle()
                     .bigText("Outro aplicativo assumiu como navegador padrão e os links não estão mais passando pela verificação do SecureLink. Toque para continuar protegido e escolher para qual navegador os links devem abrir.")

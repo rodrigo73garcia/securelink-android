@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Provete/testador (Material icons "science") -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M19.8,18.4 L14,10.67 V6.5 L15.35,4.81 C15.61,4.48 15.38,4 15,4 H9 C8.62,4 8.39,4.48 8.65,4.81 L10,6.5 V10.67 L4.2,18.4 C3.71,19.06 4.18,20 5,20 H19 C19.82,20 20.29,19.06 19.8,18.4 Z" />
+</vector>

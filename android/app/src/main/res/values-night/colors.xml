@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         SecureLink Design Tokens v1 (tema escuro)
+         Mesmos nomes do values/colors.xml; contraste medido >= 4.5:1
+         para texto e >= 3:1 para ícones meaningful (docs/design-system.md)
+         ============================================================ -->
+    <!-- Marca: primary segue escuro para o botão filled continuar com texto branco (6.4:1) -->
+    <color name="primary">#116B59</color>
+    <color name="primary_dark">#0E5245</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#173A33</color>
+    <color name="on_primary_container">#BFE6DB</color>
+    <color name="navy">#112B37</color>
+    <color name="accent">#E3B25C</color>
+
+    <!-- Superfícies e texto -->
+    <color name="bg">#111B20</color>
+    <color name="surface">#1B292E</color>
+    <color name="surface_variant">#22333A</color>
+    <color name="on_surface">#E6F1EF</color>
+    <color name="muted">#9FB8B3</color>
+    <color name="outline">#2E4148</color>
+
+    <!-- Estados semânticos -->
+    <color name="success">#81C9A3</color>
+    <color name="success_container">#173428</color>
+    <color name="on_success_container">#A8D9BC</color>
+    <color name="warning">#E3B25C</color>
+    <color name="warning_container">#3A2C12</color>
+    <color name="on_warning_container">#EBCF9A</color>
+    <color name="danger">#F2A199</color>
+    <color name="danger_container">#3B1D1B</color>
+    <color name="on_danger_container">#F2B8B3</color>
+    <color name="error">#F2A199</color>
+
+    <!-- Vereditos -->
+    <color name="verdict_safe">#81C9A3</color>
+    <color name="verdict_safe_container">#173428</color>
+    <color name="verdict_suspicious">#E3B25C</color>
+    <color name="verdict_suspicious_container">#3A2C12</color>
+    <color name="verdict_blocked">#F2A199</color>
+    <color name="verdict_blocked_container">#3B1D1B</color>
+
+    <!-- Utilidades -->
+    <color name="transparent">#00000000</color>
+    <color name="scrim">#99000000</color>
+    <color name="black_38">#61000000</color>
+    <color name="white_12">#1FFFFFFF</color>
+</resources>

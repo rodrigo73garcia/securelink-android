@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escudo com "X" vazado — veredito BLOQUEADO -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2 L20,5.2 V11 C20,16.6 16.6,20.6 12,22 C7.4,20.6 4,16.6 4,11 V5.2 Z M8.3,8.6 L9.7,7.2 L12,9.5 L14.3,7.2 L15.7,8.6 L13.4,10.9 L15.7,13.2 L14.3,14.6 L12,12.3 L9.7,14.6 L8.3,13.2 L10.6,10.9 Z" />
+</vector>

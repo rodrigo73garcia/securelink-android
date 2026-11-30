@@ -1,5 +1,13 @@
 # Progress log
 
+## 2026-11-30 — v0.5.0 (redesign visual + engine v1.1) — build em CI
+- **Redesign completo da UI (Design Tokens v1, docs/design-system.md)**: paleta teal petróleo/navy medida em WCAG AA (todos os pares ≥ 4.5:1), tema claro/escuro com `values-night/colors.xml`, splash nativa API 31+, ícone adaptativo novo + fallback vetorial `mipmap-anydpi` (corrige API 24/25), ícones vetoriais próprios (escudo check/alert/block, QR, link, globo...), sem emoji como indicador, cartões 20–24dp, botões ≥ 48–52dp.
+- **Alerta de veredito premium**: card central 24dp, círculo semântico 88dp com ícone do veredito, destino em caixa mono, banner de marca personificada, "Detalhes técnicos" expansível (códigos de evidência + versão do motor/app), CTA seguro em destaque (oficial ou Cancelar filled).
+- **Onboarding** de 3 passos na 1ª execução (não empilha com diálogo de reativação).
+- **Motor v1.1**: +6 heurísticas — porta não padrão (+15), IPv6 literal (+45), HTTP sem criptografia (+15), ≥3 hífens no SLD (+10), keywords de golpe no path em host não oficial (+20), encurtador conhecido (+10).
+- **Licenciamento**: LICENSE verificado = MIT (já permite uso comercial); docs/licensing.md criado com estratégia (manter MIT, vender serviço, CLA antes de PRs externas, nota sobre futuro iOS/extensão — fora de escopo nesta rodada).
+- Pendente inalterado: TUF, VPN local, Compose+emulador, ML local, +idiomas, NFC, PDF/APK, AGENTS.md (bloqueado), screenshots reais de emulador (sem SDK neste ambiente).
+
 ## 2026-11-28 — v0.4.0 PUBLICADO (tag v0.4.0, run 46203307381 success)
 - APK: `securelink-v0.4.0.apk`, 2.649.431 bytes, versionCode=140, versionName=0.4.0
 - Assinatura verificada no CI: `CN=SecureLink Release`, SHA-256 `0ae2afa16cfb1cebf54dbb6e142c37841d30d40002100771ccc1a4eca7274c92` (mesma chave de todas as releases → update por cima funciona)

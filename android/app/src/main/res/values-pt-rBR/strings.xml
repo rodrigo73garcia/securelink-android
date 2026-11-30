@@ -1,21 +1,29 @@
 <resources>
     <string name="app_name">SecureLink</string>
-    <string name="brand_title">🛡️ SecureLink</string>
+    <string name="brand_title">SecureLink</string>
     <string name="tagline">Proteção contra golpes e phishing em links</string>
 
+    <!-- Onboarding (primeira execução) -->
+    <string name="onboarding_title">Bem-vindo ao SecureLink</string>
+    <string name="onboarding_msg">1. Defina o SecureLink como navegador padrão — todo link que você tocar é verificado antes de abrir.\n2. Escolha em qual navegador os links verificados abrem.\n3. Escaneie QR codes com segurança: nada abre sozinho.\n\nSem cadastro, sem anúncios, sem custo. Tudo roda no seu aparelho.</string>
+    <string name="onboarding_cta">Ativar proteção</string>
+    <string name="onboarding_later">Depois</string>
+
     <!-- Cartão de status -->
-    <string name="status_active">🛡️ PROTEÇÃO ATIVA\nTodo link que você clicar (WhatsApp, Telegram, SMS, e-mail) passa pela verificação do SecureLink antes de abrir no seu navegador.</string>
-    <string name="status_inactive">⚠️ PROTEÇÃO INATIVA\nOutro app está como navegador padrão. Toque no botão abaixo para reativar o SecureLink com 1 toque.</string>
-    <string name="btn_activate">🔒 Ativar proteção (1 toque)</string>
-    <string name="btn_already_default">✅ SecureLink já é o navegador padrão</string>
-    <string name="btn_reactivate">🔒 Reativar proteção (1 toque)</string>
+    <string name="status_active_title">Proteção ativa</string>
+    <string name="status_active_desc">Todo link que você clicar (WhatsApp, Telegram, SMS, e-mail) passa pela verificação do SecureLink antes de abrir no seu navegador.</string>
+    <string name="status_inactive_title">Proteção inativa</string>
+    <string name="status_inactive_desc">Outro app está como navegador padrão. Toque no botão abaixo para reativar o SecureLink com 1 toque.</string>
+    <string name="btn_activate">Ativar proteção — 1 toque</string>
+    <string name="btn_already_default">O SecureLink já é o navegador padrão</string>
+    <string name="btn_reactivate">Reativar proteção — 1 toque</string>
     <string name="btn_change_browser">Trocar navegador de destino</string>
-    <string name="target_browser_fmt">🌐 Seus links abrem no: %1$s</string>
-    <string name="target_none">🌐 Nenhum navegador de destino definido</string>
-    <string name="stats_fmt">📊 Links verificados: %1$d  •  Golpes bloqueados: %2$d</string>
+    <string name="target_browser_fmt">Seus links abrem no: %1$s</string>
+    <string name="target_none">Nenhum navegador de destino definido</string>
+    <string name="stats_fmt">Links verificados: %1$d  •  Golpes bloqueados: %2$d</string>
 
     <!-- Diálogo de "continuar usando" -->
-    <string name="dialog_continue_title">🛡️ Continuar usando o SecureLink?</string>
+    <string name="dialog_continue_title">Continuar usando o SecureLink?</string>
     <string name="dialog_continue_msg">Outro aplicativo assumiu como navegador padrão e seus links não estão mais passando pela verificação de golpes do SecureLink.\n\nQuer continuar usando o SecureLink como verificador de segurança dos links?</string>
     <string name="dialog_yes">Sim, continuar protegendo</string>
     <string name="dialog_not_now">Agora não</string>
@@ -27,23 +35,24 @@
     <string name="dialog_cancel">Cancelar</string>
 
     <!-- Testador -->
-    <string name="test_title">🧪 Testar um link</string>
+    <string name="test_title">Testar um link</string>
     <string name="test_hint">Ex: cacaushowbr.com</string>
     <string name="test_button">Verificar agora</string>
     <string name="test_analyzing">Analisando…</string>
-    <string name="test_safe">✅ SEGURO (%1$d/100)</string>
-    <string name="test_suspicious">⚠️ SUSPEITO (%1$d/100)</string>
-    <string name="test_blocked">🚫 BLOQUEADO (%1$d/100)</string>
+    <string name="test_safe">SEGURO (%1$d/100)</string>
+    <string name="test_suspicious">SUSPEITO (%1$d/100)</string>
+    <string name="test_blocked">BLOQUEADO (%1$d/100)</string>
     <string name="test_check_redirects">Também seguir redirecionamentos (mais lento, verificação no aparelho)</string>
     <string name="test_redirect_header">Cadeia de redirecionamentos:</string>
 
     <!-- QR Shield -->
-    <string name="qr_title">📷 QR Shield</string>
-    <string name="qr_scan_button">📷 Escanear QR Code</string>
-    <string name="qr_gallery_button">🖼️ QR de uma imagem</string>
+    <string name="qr_title">QR Shield</string>
+    <string name="qr_scan_button">Escanear QR code</string>
+    <string name="qr_gallery_button">QR de uma imagem</string>
     <string name="qr_prompt">Aponte a câmera para o código QR</string>
     <string name="qr_none_found">Nenhum QR code encontrado na imagem.</string>
     <string name="qr_result_title">Conteúdo do QR code</string>
+    <string name="qr_warning">Atenção: </string>
     <string name="qr_safe_open_q">Este QR aponta para um link sem sinais de golpe detectados. Abrir no seu navegador?</string>
     <string name="qr_open_browser">Abrir no navegador</string>
     <string name="qr_close">Fechar</string>
@@ -51,16 +60,24 @@
     <string name="share_image_hint">Envie uma imagem com QR code para o SecureLink para analisar.</string>
 
     <!-- Veredito -->
-    <string name="verdict_blocked">🚫 LINK BLOQUEADO — PERIGO!</string>
-    <string name="verdict_suspicious">⚠️ LINK SUSPEITO</string>
-    <string name="verdict_safe">✅ LINK SEGURO</string>
-    <string name="verdict_received">Link recebido:</string>
+    <string name="verdict_blocked">LINK BLOQUEADO — PERIGO</string>
+    <string name="verdict_suspicious">LINK SUSPEITO</string>
+    <string name="verdict_safe">LINK SEGURO</string>
+    <string name="verdict_destination">Destino</string>
     <string name="verdict_risk">Nível de risco: %1$d/100</string>
     <string name="verdict_open_official">Abrir site oficial</string>
     <string name="verdict_open_official_fmt">Abrir site oficial (%1$s)</string>
     <string name="verdict_open_anyway">Abrir mesmo assim</string>
-    <string name="verdict_cancel">❌ Cancelar (não abrir)</string>
+    <string name="verdict_cancel">Cancelar — não abrir</string>
     <string name="verdict_brand_warning_fmt">Este link parece imitar: %1$s</string>
     <string name="verdict_source_qr">Origem: QR code</string>
     <string name="verdict_source_link">Origem: link clicado</string>
+    <string name="verdict_details_show">Mostrar detalhes técnicos</string>
+    <string name="verdict_details_hide">Ocultar detalhes técnicos</string>
+    <string name="verdict_engine_fmt">Motor: %1$s\nVersão do app: v%2$s</string>
+    <string name="verdict_no_reasons">Nenhum sinal de risco detectado nas verificações realizadas.</string>
+
+    <!-- Notificação: navegador padrão perdido -->
+    <string name="notif_not_default_title">SecureLink não está mais como navegador padrão</string>
+    <string name="notif_not_default_text">Outro app (ex.: um navegador novo) assumiu os links. Quer continuar usando o SecureLink como verificador de segurança? Toque aqui.</string>
 </resources>

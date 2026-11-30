@@ -4,12 +4,14 @@ import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -66,7 +68,8 @@ class MainActivity : AppCompatActivity() {
         requestNotificationPermissionIfNeeded()
 
         // Na primeira vez, detecta o navegador padrão ANTES de pedir pra virar padrão
-        if (!BrowserHelper.hasPromptedOnce(this)) {
+        val firstRun = !BrowserHelper.hasPromptedOnce(this)
+        if (firstRun) {
             BrowserHelper.detectAndSavePreviousDefaultBrowser(this)
         }
 
@@ -95,12 +98,33 @@ class MainActivity : AppCompatActivity() {
 
         refreshStatus()
 
-        // Veio da notificação de alerta?
-        val fromNotification = intent?.getBooleanExtra(EXTRA_REPROMPT, false) == true
-        maybeShowRepromptDialog(fromNotification)
+        if (firstRun) {
+            // Onboarding curto e didático (3 passos); não empilha com o diálogo de reativação
+            showOnboarding()
+        } else {
+            // Veio da notificação de alerta?
+            val fromNotification = intent?.getBooleanExtra(EXTRA_REPROMPT, false) == true
+            maybeShowRepromptDialog(fromNotification)
+        }
 
         // Veio por share (texto ou imagem)?
         handleIncomingShare(intent)
+    }
+
+    private fun showOnboarding() {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.onboarding_title))
+            .setMessage(getString(R.string.onboarding_msg))
+            .setPositiveButton(getString(R.string.onboarding_cta)) { d, _ ->
+                d.dismiss()
+                promptSetAsDefault()
+            }
+            .setNegativeButton(getString(R.string.onboarding_later)) { d, _ ->
+                d.dismiss()
+                BrowserHelper.markPromptedOnce(this)
+            }
+            .setCancelable(false)
+            .show()
     }
 
     override fun onResume() {
@@ -220,7 +244,7 @@ class MainActivity : AppCompatActivity() {
         val sb = StringBuilder()
         sb.append(payload.title).append("\n\n")
         payload.details.forEach { (k, v) -> sb.append("$k: $v\n") }
-        if (!payload.warning.isNullOrBlank()) sb.append("\n⚠️ ").append(payload.warning)
+        if (!payload.warning.isNullOrBlank()) sb.append("\n").append(getString(R.string.qr_warning)).append(payload.warning)
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.qr_result_title))
             .setMessage(sb.toString())
@@ -285,17 +309,25 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshStatus() {
         val isDefault = BrowserHelper.isSecureLinkDefaultBrowser(this)
-        val tvStatus = findViewById<TextView>(R.id.tvStatus)
+        val tvStatusTitle = findViewById<TextView>(R.id.tvStatusTitle)
+        val tvStatusDesc = findViewById<TextView>(R.id.tvStatusDesc)
+        val ivStatusIcon = findViewById<ImageView>(R.id.ivStatusIcon)
         val btnSetDefault = findViewById<Button>(R.id.btnSetDefault)
         val (checked, blocked) = BrowserHelper.getStats(this)
 
         if (isDefault) {
             NotificationHelper.cancelNotDefaultNotification(this)
-            tvStatus.text = getString(R.string.status_active)
+            tvStatusTitle.text = getString(R.string.status_active_title)
+            tvStatusDesc.text = getString(R.string.status_active_desc)
+            ivStatusIcon.setImageResource(R.drawable.ic_shield_check)
+            ivStatusIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.success))
             btnSetDefault.text = getString(R.string.btn_already_default)
             btnSetDefault.isEnabled = false
         } else {
-            tvStatus.text = getString(R.string.status_inactive)
+            tvStatusTitle.text = getString(R.string.status_inactive_title)
+            tvStatusDesc.text = getString(R.string.status_inactive_desc)
+            ivStatusIcon.setImageResource(R.drawable.ic_shield_alert)
+            ivStatusIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.warning))
             btnSetDefault.text = getString(R.string.btn_reactivate)
             btnSetDefault.isEnabled = true
         }
@@ -358,27 +390,29 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------------
     private fun testLink(url: String, followRedirects: Boolean) {
         val tvResult = findViewById<TextView>(R.id.tvTestResult)
+        tvResult.setTextColor(ContextCompat.getColor(this, R.color.on_surface))
         tvResult.text = getString(R.string.test_analyzing)
         lifecycleScope.launch {
             val result = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(url) }
-            val (emoji, label) = when (result.verdict) {
-                Verdict.SAFE -> "✅" to getString(R.string.test_safe, result.riskScore)
-                Verdict.SUSPICIOUS -> "⚠️" to getString(R.string.test_suspicious, result.riskScore)
-                Verdict.BLOCKED -> "🚫" to getString(R.string.test_blocked, result.riskScore)
+            val (label, colorRes) = when (result.verdict) {
+                Verdict.SAFE -> getString(R.string.test_safe, result.riskScore) to R.color.success
+                Verdict.SUSPICIOUS -> getString(R.string.test_suspicious, result.riskScore) to R.color.warning
+                Verdict.BLOCKED -> getString(R.string.test_blocked, result.riskScore) to R.color.danger
             }
             val reasons = result.reasons.joinToString("\n") { "• ${it.messagePt}" }
-            var text = "$emoji $label\n\n$reasons"
+            var text = "$label\n\n$reasons"
 
             if (followRedirects) {
                 text += "\n\n${getString(R.string.test_redirect_header)}\n"
                 val hops = withContext(Dispatchers.IO) { RedirectResolver.resolve(url) }
                 hops.forEachIndexed { i, hop ->
                     val st = if (hop.status >= 0) "HTTP ${hop.status}" else "—"
-                    val note = hop.note?.let { "  ⚠ $it" } ?: ""
+                    val note = hop.note?.let { "  ($it)" } ?: ""
                     text += "${i + 1}. [$st] score=${hop.riskScore} ${hop.verdict} ${hop.url.take(90)}$note\n"
                 }
             }
             tvResult.text = text
+            tvResult.setTextColor(ContextCompat.getColor(this@MainActivity, colorRes))
         }
     }
 }

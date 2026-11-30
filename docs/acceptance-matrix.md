@@ -36,3 +36,8 @@ Legenda: **IMPLEMENTADO E TESTADO** (executado com evidência real) / **IMPLEMEN
 | 30 | CI hardening (pin por SHA, SBOM) | PARCIAL | actions não pinadas por SHA ainda; SBOM pendente |
 | 31 | Testes Rust do core | IMPLEMENTADO E TESTADO | 20 testes passando localmente (sessões anteriores) |
 | 32 | Testes em dispositivo real | PARCIAL | dono testa manualmente (v0.2.0: cacaushowbr.com detectado); sem emulador neste ambiente |
+| 33 | Redesign visual completo (tokens, ícones próprios, splash, dark mode, sem emoji) | IMPLEMENTADO (build CI) / NÃO TESTADO em dispositivo | v0.5.0 — docs/design-system.md; contraste medido por script; screenshots de emulador pendentes (sem SDK local) |
+| 34 | Onboarding 3 passos na 1ª execução | IMPLEMENTADO (build CI) / NÃO TESTADO em dispositivo | MainActivity.showOnboarding |
+| 35 | Detalhes técnicos expansíveis no alerta (códigos de evidência + versões) | IMPLEMENTADO (build CI) / NÃO TESTADO em dispositivo | VerdictActivity btnToggleDetails |
+| 36 | Heurísticas engine v1.1 (porta, IPv6, HTTP, hífens, path keywords, encurtador) | IMPLEMENTADO (build CI) | KotlinUrlAnalyzer checks 11–16 |
+| 37 | Licenciamento verificado (MIT) + estratégia comercial documentada | IMPLEMENTADO E VERIFICADO | LICENSE (MIT) lido; docs/licensing.md |

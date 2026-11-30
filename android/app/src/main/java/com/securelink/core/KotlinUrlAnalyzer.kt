@@ -231,6 +231,52 @@ object KotlinUrlAnalyzer {
                 reasons.add(Reason("long_url", "URL muito longa (${url.length} caracteres)", Severity.INFO))
             }
 
+            // 11. Porta não padrão (ex.: :8080, :8443) — comum em páginas de golpe
+            val port = uri.port
+            if (port != -1 && port != 80 && port != 443) {
+                riskScore += 15
+                reasons.add(Reason("non_standard_port", "Usa porta incomum (:$port)", Severity.WARNING))
+            }
+
+            // 12. IPv6 literal como hostname
+            if (host.startsWith("[") || host.contains(":")) {
+                riskScore += 45
+                reasons.add(Reason("ipv6_host", "Usa endereço IPv6 direto em vez de nome de domínio", Severity.WARNING))
+            }
+
+            // 13. HTTP sem criptografia em link não oficial
+            if (uri.scheme?.lowercase() == "http") {
+                riskScore += 15
+                reasons.add(Reason("cleartext_http", "Conexão sem criptografia (HTTP)", Severity.WARNING))
+            }
+
+            // 14. Muitos hífens no nome do domínio (ex.: banco-seguro-online.com)
+            if (sld.count { it == '-' } >= 3) {
+                riskScore += 10
+                reasons.add(Reason("many_hyphens", "Nome do domínio com muitos hífens: $sld", Severity.INFO))
+            }
+
+            // 15. Termos de golpe no CAMINHO da URL em host que não é domínio oficial
+            val pathAndQuery = (uri.path ?: "") + "?" + (uri.query ?: "")
+            val pathKw = phishingKeywords.filter { kw -> kw.length >= 4 && pathAndQuery.lowercase().contains(kw) }
+            if (pathKw.isNotEmpty() && !isKnownOfficialDomain(host, domain)) {
+                riskScore += 20
+                reasons.add(
+                    Reason(
+                        "phishing_keywords_in_path",
+                        "O endereço da página contém termos comuns em golpes: ${pathKw.take(3).joinToString(", ")}",
+                        Severity.WARNING
+                    )
+                )
+            }
+
+            // 16. Encurtador de URL conhecido (destino real exige seguir o redirect)
+            val shorteners = setOf("bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "cutt.ly", "rb.gy", "shorturl.at")
+            if (shorteners.any { host == it || host.endsWith(".$it") }) {
+                riskScore += 10
+                reasons.add(Reason("url_shortener", "Link encurtado — o destino real aparece só após o redirecionamento", Severity.INFO))
+            }
+
         } catch (e: Exception) {
             Log.e(TAG, "Erro na análise de ${Redact.url(url)}: ${e.message}")
             riskScore += 40
