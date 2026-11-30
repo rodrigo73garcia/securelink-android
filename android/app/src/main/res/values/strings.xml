@@ -80,4 +80,29 @@
     <!-- Notificação: navegador padrão perdido -->
     <string name="notif_not_default_title">SecureLink is no longer your default browser</string>
     <string name="notif_not_default_text">Another app (e.g. a new browser) took over the links. Want to keep using SecureLink as your security checker? Tap here.</string>
+
+    <string name="reason_invalid_url">The link is invalid or malformed.</string>
+    <string name="reason_homograph">The address may use look-alike characters.</string>
+    <string name="reason_blocklist">The domain is on the local phishing list.</string>
+    <string name="reason_official_domain">The domain matches an entry in the bundled reference list.</string>
+    <string name="reason_typosquatting">The address resembles a known brand but does not match its reference domains.</string>
+    <string name="reason_brand_mismatch">The address resembles %1$s but does not match its reference domains.</string>
+    <string name="reason_suspicious_tld">This domain ending has been associated with abuse.</string>
+    <string name="reason_ip_host">The link uses an IP address instead of a domain name.</string>
+    <string name="reason_ipv6_host">The link uses an IPv6 address instead of a domain name.</string>
+    <string name="reason_at_symbol">The address contains an @ sign that can obscure the actual destination.</string>
+    <string name="reason_phishing_keywords">The domain contains terms often used in scams.</string>
+    <string name="reason_many_subdomains">The address has several levels of subdomains.</string>
+    <string name="reason_long_url">The link is unusually long.</string>
+    <string name="reason_non_standard_port">The link uses a nonstandard port.</string>
+    <string name="reason_cleartext_http">The link uses unencrypted HTTP.</string>
+    <string name="reason_many_hyphens">The domain name contains several hyphens.</string>
+    <string name="reason_phishing_keywords_in_path">The address includes terms often used in scams.</string>
+    <string name="reason_url_shortener">The visible link is shortened and does not show the final destination.</string>
+    <string name="reason_parse_error">SecureLink could not verify the format of this link.</string>
+    <string name="reason_ok">No scam signals were found in the available checks.</string>
+    <string name="reason_unavailable">Additional technical details are unavailable.</string>
+    <string name="suggest_domain">Suggest domain for review</string>
+    <string name="suggest_domain_preview">%1$s\n\nOnly this domain name will be shared with the app or person you choose. The rest of the link is not shared. A suggestion is not verification. Nothing is sent automatically.</string>
+    <string name="suggest_domain_share">Share domain name</string>
 </resources>

@@ -8,6 +8,7 @@ import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -16,10 +17,12 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.zxing.integration.android.IntentIntegrator
 import com.securelink.R
 import com.securelink.core.BrowserHelper
+import com.securelink.core.DomainSuggestion
 import com.securelink.core.NotificationHelper
 import com.securelink.core.QrDecoder
 import com.securelink.core.QrPayloadParser
@@ -27,6 +30,7 @@ import com.securelink.core.RedirectResolver
 import com.securelink.core.SecureLinkEngine
 import com.securelink.core.Verdict
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -59,6 +63,8 @@ class MainActivity : AppCompatActivity() {
             if (uri != null) decodeQrFromUri(uri)
         }
 
+    private var manualCheck: Job? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SecureLinkEngine.ensureInitialized(this)
@@ -87,6 +93,9 @@ class MainActivity : AppCompatActivity() {
                 testLink(input, findViewById<CheckBox>(R.id.cbRedirects).isChecked)
             }
         }
+
+        findViewById<EditText>(R.id.etTestUrl).doAfterTextChanged { resetManualCheck() }
+        findViewById<CheckBox>(R.id.cbRedirects).setOnCheckedChangeListener { _, _ -> resetManualCheck() }
 
         findViewById<Button>(R.id.btnScanQr).setOnClickListener {
             startQrScanner()
@@ -190,6 +199,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun decodeQrFromUri(uri: Uri) {
+        resetManualCheck()
         lifecycleScope.launch {
             val tv = findViewById<TextView>(R.id.tvTestResult)
             tv.text = getString(R.string.test_analyzing)
@@ -258,7 +268,7 @@ class MainActivity : AppCompatActivity() {
             finalUrl = r.finalUrl,
             riskScore = r.riskScore,
             verdict = r.verdict.name,
-            reasons = r.reasons.map { "${it.code}|${it.severity.name}|${it.messagePt}" },
+            reasons = r.reasons.map { "${it.code}|${it.severity.name}" },
             impersonatedBrand = r.impersonatedBrand,
             officialDomain = r.officialDomain,
             hasHomograph = r.hasHomograph
@@ -366,11 +376,11 @@ class MainActivity : AppCompatActivity() {
 
         val names = browsers.map { it.label }.toTypedArray()
         val current = BrowserHelper.getSavedTargetBrowser(this)
-        val checkedItem = browsers.indexOfFirst { it.packageName == current?.packageName }.coerceAtLeast(0)
+        val checkedItem = browsers.indexOfFirst { it.packageName == current?.packageName }
 
-        AlertDialog.Builder(this)
+        // The standard message panel replaces the list in an AlertDialog.
+        androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(getString(R.string.dialog_pick_browser_title))
-            .setMessage(getString(R.string.dialog_pick_browser_msg))
             .setSingleChoiceItems(names, checkedItem) { dialog, which ->
                 BrowserHelper.saveTargetBrowser(
                     this,
@@ -389,17 +399,20 @@ class MainActivity : AppCompatActivity() {
     // Testador manual (+ redirect shield opt-in)
     // ------------------------------------------------------------------
     private fun testLink(url: String, followRedirects: Boolean) {
+        resetManualCheck()
         val tvResult = findViewById<TextView>(R.id.tvTestResult)
         tvResult.setTextColor(ContextCompat.getColor(this, R.color.on_surface))
         tvResult.text = getString(R.string.test_analyzing)
-        lifecycleScope.launch {
+        manualCheck = lifecycleScope.launch {
             val result = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(url) }
             val (label, colorRes) = when (result.verdict) {
                 Verdict.SAFE -> getString(R.string.test_safe, result.riskScore) to R.color.success
                 Verdict.SUSPICIOUS -> getString(R.string.test_suspicious, result.riskScore) to R.color.warning
                 Verdict.BLOCKED -> getString(R.string.test_blocked, result.riskScore) to R.color.danger
             }
-            val reasons = result.reasons.joinToString("\n") { "• ${it.messagePt}" }
+            val reasons = result.reasons.joinToString("\n") {
+                "• ${AnalysisReasonText.get(this@MainActivity, it.code, result.impersonatedBrand)}"
+            }
             var text = "$label\n\n$reasons"
 
             if (followRedirects) {
@@ -413,6 +426,38 @@ class MainActivity : AppCompatActivity() {
             }
             tvResult.text = text
             tvResult.setTextColor(ContextCompat.getColor(this@MainActivity, colorRes))
+            if (!followRedirects && result.verdict == Verdict.SAFE &&
+                result.reasons.singleOrNull()?.code == "ok") {
+                DomainSuggestion.host(BrowserHelper.normalizeUrl(url))?.let(::offerDomainSuggestion)
+            }
+        }
+    }
+
+    private fun resetManualCheck() {
+        manualCheck?.cancel()
+        findViewById<Button>(R.id.btnSuggestDomain).apply {
+            visibility = View.GONE
+            setOnClickListener(null)
+        }
+    }
+
+    private fun offerDomainSuggestion(host: String) {
+        findViewById<Button>(R.id.btnSuggestDomain).apply {
+            visibility = View.VISIBLE
+            setOnClickListener {
+                androidx.appcompat.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle(R.string.suggest_domain)
+                    .setMessage(getString(R.string.suggest_domain_preview, host))
+                    .setPositiveButton(R.string.suggest_domain_share) { _, _ ->
+                        val share = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, host)
+                        }
+                        startActivity(Intent.createChooser(share, getString(R.string.suggest_domain_share)))
+                    }
+                    .setNegativeButton(R.string.dialog_cancel, null)
+                    .show()
+            }
         }
     }
 }

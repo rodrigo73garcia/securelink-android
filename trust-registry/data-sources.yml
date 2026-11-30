@@ -123,6 +123,75 @@ data_sources:
     type: brand-official-domain
     status: used (142 marcas, status provisional)
 
+# Inventário para pesquisa manual, não é configuração de importação. O validador
+# usa somente a lista de referências exatas em candidate-sources.json.
+gtr_candidate_sources:
+  - name: Banco Central do Brasil — entidades supervisionadas
+    url: https://dadosabertos.bcb.gov.br/dataset/dados-cadastrais-de-entidades-autorizadas
+    license: ODbL segundo os metadados do dataset
+    redistribution: reference_only (avaliar atribuição e obrigações sobre bases derivadas antes de importar)
+    status: discovery
+  - name: FDIC BankFind Suite
+    url: https://banks.data.fdic.gov/bankfind-suite/bankfind
+    license: verificar termos e direitos por campo antes de qualquer importação
+    redistribution: reference_only
+    status: domain_binding quando o campo Primary Website identifica o host exato
+  - name: BCE — entidades supervisionadas
+    url: https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html
+    license: verificar condições de reutilização por publicação
+    redistribution: reference_only
+    status: discovery (identidade no perímetro publicado, não titularidade de host)
+  - name: MAS Financial Institutions Directory
+    url: https://eservices.mas.gov.sg/fid
+    license: verificar termos de reutilização do diretório
+    redistribution: reference_only
+    status: domain_binding se o registro explicitar o host; licença é local
+  - name: Hong Kong Monetary Authority — registro de instituições
+    url: https://vpr.hkma.gov.hk/eng/regulatory-resources/registers/register-of-ais-and-lros/
+    license: verificar termos de reutilização do registro
+    redistribution: reference_only
+    status: discovery
+  - name: SEC — National Securities Exchanges
+    url: https://www.sec.gov/about/divisions-offices/division-trading-markets/national-securities-exchanges
+    license: verificar direitos no documento e em conteúdo de terceiros
+    redistribution: reference_only
+    status: discovery (registro de entidades, não ranking de bolsas)
+  - name: World Federation of Exchanges — market statistics
+    url: https://www.world-exchanges.org/our-work/statistics/
+    license: termos próprios (incluem restrições comerciais)
+    redistribution: reference_only; não copiar tabelas, números ou rankings
+    status: discovery
+  - name: Secretaria de Prêmios e Apostas — autorização federal BR
+    url: https://www.gov.br/pt-br/servicos/consultar-as-empresas-autorizadas-a-operar-apostas-de-quota-fixa
+    license: verificar condições do documento e marcas
+    redistribution: reference_only
+    status: histórico não comprova autorização vigente; conferir lista, portaria e domínio exato
+  - name: Gambling Commission — loteria nacional da Grã-Bretanha
+    url: https://www.gamblingcommission.gov.uk/public-and-players/the-national-lottery
+    license: verificar termos do documento
+    redistribution: reference_only
+    status: discovery
+  - name: Ontario Public Appointments Secretariat — OLG
+    url: https://www.pas.gov.on.ca/Home/Agency/241
+    license: verificar termos do documento
+    redistribution: reference_only
+    status: domain_binding para o website indicado na ficha
+  - name: Japan Financial Services Agency — lista de prestadores cripto
+    url: https://www.fsa.go.jp/en/regulated/licensed/en_kasoutuka.pdf
+    license: verificar termos do documento
+    redistribution: reference_only
+    status: discovery (registro em uma jurisdição, não ranking)
+  - name: ESMA — registro interino MiCA
+    url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica
+    license: verificar licença do dataset específico
+    redistribution: reference_only
+    status: discovery; não confundir autorizados, não conformes e white papers
+  - name: CoinGecko — ranking de exchanges spot
+    url: https://www.coingecko.com/en/exchanges
+    license: termos próprios do site e da API; sem autorização presumida
+    redistribution: reference_only; não copiar ranking nem espelhar a API
+    status: discovery (Trust Score é do fornecedor e não atesta vínculo ou segurança)
+
 blocklist_runtime:
   - name: blocklists/domains.txt (repo, gerado por CI a partir de fontes permitidas)
     url: https://raw.githubusercontent.com/rodrigo73garcia/securelink-android/master/blocklists/domains.txt

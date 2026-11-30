@@ -80,4 +80,29 @@
     <!-- Notificação: navegador padrão perdido -->
     <string name="notif_not_default_title">SecureLink não está mais como navegador padrão</string>
     <string name="notif_not_default_text">Outro app (ex.: um navegador novo) assumiu os links. Quer continuar usando o SecureLink como verificador de segurança? Toque aqui.</string>
+
+    <string name="reason_invalid_url">O link é inválido ou está malformado.</string>
+    <string name="reason_homograph">O endereço pode usar caracteres visualmente parecidos.</string>
+    <string name="reason_blocklist">O domínio consta na lista local de phishing.</string>
+    <string name="reason_official_domain">O domínio consta na lista de referência que acompanha o app.</string>
+    <string name="reason_typosquatting">O endereço se parece com uma marca conhecida, mas não corresponde aos domínios de referência dela.</string>
+    <string name="reason_brand_mismatch">O endereço se parece com o de %1$s, mas não corresponde aos domínios de referência da marca.</string>
+    <string name="reason_suspicious_tld">A terminação deste domínio já foi associada a abusos.</string>
+    <string name="reason_ip_host">O link usa um endereço IP em vez de um nome de domínio.</string>
+    <string name="reason_ipv6_host">O link usa um endereço IPv6 em vez de um nome de domínio.</string>
+    <string name="reason_at_symbol">O endereço contém um sinal de @ que pode dificultar a identificação do destino real.</string>
+    <string name="reason_phishing_keywords">O domínio contém termos usados com frequência em golpes.</string>
+    <string name="reason_many_subdomains">O endereço tem vários níveis de subdomínios.</string>
+    <string name="reason_long_url">O link é incomumente longo.</string>
+    <string name="reason_non_standard_port">O link usa uma porta fora do padrão.</string>
+    <string name="reason_cleartext_http">O link usa HTTP sem criptografia.</string>
+    <string name="reason_many_hyphens">O nome do domínio contém vários hífens.</string>
+    <string name="reason_phishing_keywords_in_path">O endereço contém termos usados com frequência em golpes.</string>
+    <string name="reason_url_shortener">O link é encurtado e não mostra o destino final.</string>
+    <string name="reason_parse_error">O SecureLink não conseguiu verificar o formato deste link.</string>
+    <string name="reason_ok">Nenhum sinal de golpe foi detectado nas verificações disponíveis.</string>
+    <string name="reason_unavailable">Não há detalhes técnicos adicionais disponíveis.</string>
+    <string name="suggest_domain">Sugerir domínio para revisão</string>
+    <string name="suggest_domain_preview">%1$s\n\nApenas este nome de domínio será compartilhado com o app ou a pessoa que você escolher. O restante do link não será compartilhado. Uma sugestão não significa verificação. Nada é enviado automaticamente.</string>
+    <string name="suggest_domain_share">Compartilhar nome do domínio</string>
 </resources>

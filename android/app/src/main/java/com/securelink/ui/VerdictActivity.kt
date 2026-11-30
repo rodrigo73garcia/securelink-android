@@ -1,12 +1,9 @@
 package com.securelink.ui
 
-import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
@@ -105,8 +102,7 @@ class VerdictActivity : AppCompatActivity() {
             getString(R.string.verdict_no_reasons)
         } else {
             result.reasons.joinToString("\n") { line ->
-                val parts = line.split("|", limit = 3)
-                val msg = if (parts.size >= 3) parts[2] else line
+                val msg = AnalysisReasonText.get(this, line.substringBefore('|'), result.impersonatedBrand)
                 "• $msg"
             }
         }
@@ -115,7 +111,7 @@ class VerdictActivity : AppCompatActivity() {
         // Detalhes técnicos (modo Expert leve): códigos de evidência + versões
         val codes = result.reasons.joinToString("\n") { line ->
             val parts = line.split("|", limit = 3)
-            if (parts.size >= 3) "${parts[0]}  [${parts[1]}]" else line
+            if (parts.size >= 2) "${parts[0]}  [${parts[1]}]" else parts[0]
         }
         tvDetails.text = buildString {
             if (codes.isNotBlank()) append(codes).append("\n\n")
@@ -139,8 +135,6 @@ class VerdictActivity : AppCompatActivity() {
                 BrowserHelper.openInTargetBrowser(applicationContext, "https://$officialDomain")
                 finish()
             }
-            // sem CTA oficial: "Cancelar" vira o botão principal (filled); com CTA oficial ele vira secundário
-            demoteToOutlined(btnCancel)
         } else {
             banner.visibility = View.GONE
         }
@@ -155,12 +149,4 @@ class VerdictActivity : AppCompatActivity() {
         btnCancel.setOnClickListener { finish() }
     }
 
-    /** Rebaixa um botão filled para estilo outlined (contorno + fundo transparente). */
-    private fun demoteToOutlined(btn: MaterialButton) {
-        val primary = ContextCompat.getColor(this, R.color.primary)
-        btn.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-        btn.setTextColor(primary)
-        btn.strokeColor = ColorStateList.valueOf(primary)
-        btn.strokeWidth = (2 * resources.displayMetrics.density).toInt()
-    }
 }

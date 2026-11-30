@@ -97,7 +97,7 @@ class LinkInterceptorActivity : android.app.Activity() {
             finalUrl = r.finalUrl,
             riskScore = r.riskScore,
             verdict = r.verdict.name,
-            reasons = r.reasons.map { "${it.code}|${it.severity.name}|${it.messagePt}" },
+            reasons = r.reasons.map { "${it.code}|${it.severity.name}" },
             impersonatedBrand = r.impersonatedBrand,
             officialDomain = r.officialDomain,
             hasHomograph = r.hasHomograph
