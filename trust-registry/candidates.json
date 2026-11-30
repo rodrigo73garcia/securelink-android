@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "host": "betcaixa.bet.br",
+      "entity": "CAIXA Loterias S.A.",
+      "country": "BR",
+      "category": "betting",
+      "observations": [
+        {
+          "source_id": "br-spa-historical",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "bitflyer.com",
+      "entity": "bitFlyer, Inc.",
+      "country": "JP",
+      "category": "crypto_exchange",
+      "observations": [
+        {
+          "source_id": "bitflyer-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "jp-fsa-crypto",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "group.bnpparibas",
+      "entity": "BNP Paribas",
+      "country": "FR",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "bnp-paribas-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "jogajunto.bet.br",
+      "entity": "Nosso Time iGaming Ltda.",
+      "country": "BR",
+      "category": "betting",
+      "observations": [
+        {
+          "source_id": "br-spa-historical",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "loterias.caixa.gov.br",
+      "entity": "Loterias CAIXA",
+      "country": "BR",
+      "category": "lottery",
+      "observations": [
+        {
+          "source_id": "caixa-loterias-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.ally.com",
+      "entity": "Ally Bank",
+      "country": "US",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "ally-fdic",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "ally-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.asx.com.au",
+      "entity": "Australian Securities Exchange",
+      "country": "AU",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "asx-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.b3.com.br",
+      "entity": "B3",
+      "country": "BR",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "b3-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "wfe-jan-2026",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.bbva.com",
+      "entity": "BBVA",
+      "country": "ES",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "bbva-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.bitfinex.com",
+      "entity": "Bitfinex",
+      "country": null,
+      "category": "crypto_exchange",
+      "observations": [
+        {
+          "source_id": "bitfinex-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "coingecko-bitfinex",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.bseindia.com",
+      "entity": "BSE Limited",
+      "country": "IN",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "bse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.bybit.com",
+      "entity": "Bybit",
+      "country": null,
+      "category": "crypto_exchange",
+      "observations": [
+        {
+          "source_id": "bybit-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "coingecko-bybit",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.capitalone.com",
+      "entity": "Capital One, N.A.",
+      "country": "US",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "capital-one-fdic",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "capital-one-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.daycoval.com.br",
+      "entity": "Banco Daycoval",
+      "country": "BR",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "daycoval-bcb",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "daycoval-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.db.com",
+      "entity": "Deutsche Bank",
+      "country": "DE",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "deutsche-bank-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.dbs.com",
+      "entity": "DBS Bank Ltd.",
+      "country": "SG",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "dbs-mas",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "dbs-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.euronext.com",
+      "entity": "Euronext",
+      "country": "FR",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "euronext-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.hkex.com.hk",
+      "entity": "Hong Kong Exchanges and Clearing",
+      "country": "HK",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "hkex-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.hsbc.com.hk",
+      "entity": "The Hongkong and Shanghai Banking Corporation Limited",
+      "country": "HK",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "hkma-hsbc",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "hsbc-hk-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.jpx.co.jp",
+      "entity": "Japan Exchange Group",
+      "country": "JP",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "jpx-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.krx.co.kr",
+      "entity": "Korea Exchange",
+      "country": "KR",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "krx-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.londonstockexchange.com",
+      "entity": "London Stock Exchange",
+      "country": "GB",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "lse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.marcus.com",
+      "entity": "Goldman Sachs Bank USA (Marcus)",
+      "country": "US",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "marcus-fdic",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "marcus-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.nasdaq.com",
+      "entity": "The Nasdaq Stock Market",
+      "country": "US",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "nasdaq-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "sec-exchange-register",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "wfe-nov-2026",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.nseindia.com",
+      "entity": "National Stock Exchange of India",
+      "country": "IN",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "nse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.nyse.com",
+      "entity": "New York Stock Exchange",
+      "country": "US",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "nyse-site",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "sec-exchange-register",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "wfe-nov-2026",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.ocbc.com",
+      "entity": "OCBC Bank",
+      "country": "SG",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "ocbc-mas",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "ocbc-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.olg.ca",
+      "entity": "Ontario Lottery and Gaming Corporation",
+      "country": "CA",
+      "category": "lottery",
+      "observations": [
+        {
+          "source_id": "ontario-olg",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.schwabbank.com",
+      "entity": "Charles Schwab Bank, SSB",
+      "country": "US",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "schwab-fdic",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "schwab-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.sgx.com",
+      "entity": "Singapore Exchange",
+      "country": "SG",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "sgx-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.six-group.com",
+      "entity": "SIX Swiss Exchange",
+      "country": "CH",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "six-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.sse.com.cn",
+      "entity": "Shanghai Stock Exchange",
+      "country": "CN",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "sse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.szse.cn",
+      "entity": "Shenzhen Stock Exchange",
+      "country": "CN",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "szse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.twse.com.tw",
+      "entity": "Taiwan Stock Exchange",
+      "country": "TW",
+      "category": "securities_exchange",
+      "observations": [
+        {
+          "source_id": "twse-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "host": "www.uobgroup.com",
+      "entity": "United Overseas Bank Limited",
+      "country": "SG",
+      "category": "banking",
+      "observations": [
+        {
+          "source_id": "uob-mas",
+          "observed_at": "2026-11-30"
+        },
+        {
+          "source_id": "uob-site",
+          "observed_at": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}

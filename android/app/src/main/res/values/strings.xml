@@ -102,4 +102,7 @@
     <string name="reason_parse_error">SecureLink could not verify the format of this link.</string>
     <string name="reason_ok">No scam signals were found in the available checks.</string>
     <string name="reason_unavailable">Additional technical details are unavailable.</string>
+    <string name="suggest_domain">Suggest domain for review</string>
+    <string name="suggest_domain_preview">%1$s\n\nOnly this domain name will be shared with the app or person you choose. The rest of the link is not shared. A suggestion is not verification. Nothing is sent automatically.</string>
+    <string name="suggest_domain_share">Share domain name</string>
 </resources>

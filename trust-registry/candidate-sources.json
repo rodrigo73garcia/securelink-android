@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "ally-fdic": {
+      "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/57803/",
+      "publisher": "fdic",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.ally.com"
+      ]
+    },
+    "ally-site": {
+      "url": "https://www.ally.com/",
+      "publisher": "ally",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "asx-site": {
+      "url": "https://www.asx.com.au/",
+      "publisher": "asx",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "b3-site": {
+      "url": "https://www.b3.com.br/",
+      "publisher": "b3",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "bbva-site": {
+      "url": "https://www.bbva.com/en/",
+      "publisher": "bbva",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "bitfinex-site": {
+      "url": "https://www.bitfinex.com/",
+      "publisher": "bitfinex",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "bitflyer-site": {
+      "url": "https://bitflyer.com/en-jp/",
+      "publisher": "bitflyer",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "bnp-paribas-site": {
+      "url": "https://group.bnpparibas/en/",
+      "publisher": "bnp-paribas",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "br-spa-historical": {
+      "url": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/transparencia-ativa-processos-de-autorizacao-de-apostas-de-quota-fixa/planilha-de-autorizacoes_15-07-26.pdf",
+      "publisher": "spa-mf",
+      "role": "historical_domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": "2026-07-15",
+      "bound_hosts": [
+        "betcaixa.bet.br",
+        "jogajunto.bet.br"
+      ]
+    },
+    "bse-site": {
+      "url": "https://www.bseindia.com/",
+      "publisher": "bse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "bybit-site": {
+      "url": "https://www.bybit.com/",
+      "publisher": "bybit",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "caixa-loterias-site": {
+      "url": "https://loterias.caixa.gov.br/Paginas/Default.aspx",
+      "publisher": "caixa-loterias",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "capital-one-fdic": {
+      "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/4297",
+      "publisher": "fdic",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.capitalone.com"
+      ]
+    },
+    "capital-one-site": {
+      "url": "https://www.capitalone.com/",
+      "publisher": "capital-one",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "coingecko-bitfinex": {
+      "url": "https://www.coingecko.com/en/exchanges/bitfinex",
+      "publisher": "coingecko",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "coingecko-bybit": {
+      "url": "https://www.coingecko.com/en/exchanges/bybit_spot",
+      "publisher": "coingecko",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "daycoval-bcb": {
+      "url": "https://dadosabertos.bcb.gov.br/ne/dataset/ir-62232889000190",
+      "publisher": "bcb",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "daycoval-site": {
+      "url": "https://www.daycoval.com.br/",
+      "publisher": "daycoval",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "dbs-mas": {
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/166-DBS-BANK-LTD",
+      "publisher": "mas",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.dbs.com"
+      ]
+    },
+    "dbs-site": {
+      "url": "https://www.dbs.com/",
+      "publisher": "dbs",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "deutsche-bank-site": {
+      "url": "https://www.db.com/",
+      "publisher": "deutsche-bank",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "euronext-site": {
+      "url": "https://www.euronext.com/en",
+      "publisher": "euronext",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "hkex-site": {
+      "url": "https://www.hkex.com.hk/",
+      "publisher": "hkex",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "hkma-hsbc": {
+      "url": "https://vpr.hkma.gov.hk/eng/regulatory-resources/registers/register-of-ais-and-lros/info/100002",
+      "publisher": "hkma",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "hsbc-hk-site": {
+      "url": "https://www.hsbc.com.hk/",
+      "publisher": "hsbc-hk",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "jp-fsa-crypto": {
+      "url": "https://www.fsa.go.jp/en/regulated/licensed/en_kasoutuka.pdf",
+      "publisher": "japan-fsa",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "jpx-site": {
+      "url": "https://www.jpx.co.jp/english/",
+      "publisher": "jpx",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "krx-site": {
+      "url": "https://www.krx.co.kr/",
+      "publisher": "krx",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "lse-site": {
+      "url": "https://www.londonstockexchange.com/",
+      "publisher": "lse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "marcus-fdic": {
+      "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/33124",
+      "publisher": "fdic",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.marcus.com"
+      ]
+    },
+    "marcus-site": {
+      "url": "https://www.marcus.com/us/en",
+      "publisher": "marcus",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "nasdaq-site": {
+      "url": "https://www.nasdaq.com/",
+      "publisher": "nasdaq",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "nse-site": {
+      "url": "https://www.nseindia.com/",
+      "publisher": "nse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "nyse-site": {
+      "url": "https://www.nyse.com/",
+      "publisher": "nyse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "ocbc-mas": {
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/108-OVERSEA-CHINESE-BANKING-CORPORATION-LIMITED",
+      "publisher": "mas",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.ocbc.com"
+      ]
+    },
+    "ocbc-site": {
+      "url": "https://www.ocbc.com/",
+      "publisher": "ocbc",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "ontario-olg": {
+      "url": "https://www.pas.gov.on.ca/Home/Agency/241",
+      "publisher": "ontario-public-appointments",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.olg.ca"
+      ]
+    },
+    "schwab-fdic": {
+      "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/57450",
+      "publisher": "fdic",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.schwabbank.com"
+      ]
+    },
+    "schwab-site": {
+      "url": "https://www.schwabbank.com/",
+      "publisher": "schwab",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "sec-exchange-register": {
+      "url": "https://www.sec.gov/about/divisions-offices/division-trading-markets/national-securities-exchanges",
+      "publisher": "sec",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "sgx-site": {
+      "url": "https://www.sgx.com/",
+      "publisher": "sgx",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "six-site": {
+      "url": "https://www.six-group.com/en/products-services/the-swiss-stock-exchange.html",
+      "publisher": "six",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "sse-site": {
+      "url": "https://www.sse.com.cn/",
+      "publisher": "sse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "szse-site": {
+      "url": "https://www.szse.cn/",
+      "publisher": "szse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "twse-site": {
+      "url": "https://www.twse.com.tw/en/",
+      "publisher": "twse",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "uob-mas": {
+      "url": "https://eservices.mas.gov.sg/fid/institution/detail/109-UNITED-OVERSEAS-BANK-LIMITED",
+      "publisher": "mas",
+      "role": "domain_binding",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": [
+        "www.uobgroup.com"
+      ]
+    },
+    "uob-site": {
+      "url": "https://www.uobgroup.com/uobgroup/index.page",
+      "publisher": "uob",
+      "role": "self_claim",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "wfe-jan-2026": {
+      "url": "https://focus.world-exchanges.org/issue/january-2026/market-statistics",
+      "publisher": "wfe",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    },
+    "wfe-nov-2026": {
+      "url": "https://focus.world-exchanges.org/issue/november-2026/market-statistics",
+      "publisher": "wfe",
+      "role": "discovery",
+      "redistribution": "reference_only",
+      "snapshot_date": null,
+      "bound_hosts": []
+    }
+  }
+}

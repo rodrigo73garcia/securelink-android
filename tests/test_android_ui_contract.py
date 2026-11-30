@@ -38,6 +38,26 @@ class AndroidUiContract(unittest.TestCase):
                              ('btnCancel', 'calm_action')):
             self.assertEqual(attrs['@+id/' + ident].get(app + 'backgroundTint'), '@color/' + token)
 
+    def test_domain_suggestion_shares_only_host_and_stays_opt_in(self):
+        activity = (JAVA / 'ui/MainActivity.kt').read_text()
+        self.assertIn('DomainSuggestion.host(BrowserHelper.normalizeUrl(url))', activity)
+        self.assertIn('Intent.ACTION_SEND', activity)
+        self.assertIn('Intent.createChooser(share', activity)
+        self.assertIn('putExtra(Intent.EXTRA_TEXT, host)', activity)
+        self.assertNotIn('putExtra(Intent.EXTRA_TEXT, url)', activity)
+        suggestion = (JAVA / 'core/DomainSuggestion.kt').read_text()
+        for reserved in ('example', 'invalid', 'test', 'onion', 'xn--'):
+            self.assertIn(reserved, suggestion)
+        self.assertIn('parseServerAuthority()', suggestion)
+        self.assertIn('rawUserInfo != null', suggestion)
+        for folder in ('values', 'values-pt-rBR'):
+            root = ET.parse(SRC / 'res' / folder / 'strings.xml').getroot()
+            names = {node.attrib['name'] for node in root}
+            self.assertTrue({'suggest_domain', 'suggest_domain_preview', 'suggest_domain_share'} <= names, folder)
+        layout = (SRC / 'res/layout/activity_main.xml').read_text()
+        self.assertIn('@+id/btnSuggestDomain', layout)
+        self.assertIn('android:visibility="gone"', layout)
+
 
 if __name__ == '__main__':
     unittest.main()

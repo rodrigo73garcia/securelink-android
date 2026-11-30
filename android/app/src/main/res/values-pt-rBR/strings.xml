@@ -102,4 +102,7 @@
     <string name="reason_parse_error">O SecureLink não conseguiu verificar o formato deste link.</string>
     <string name="reason_ok">Nenhum sinal de golpe foi detectado nas verificações disponíveis.</string>
     <string name="reason_unavailable">Não há detalhes técnicos adicionais disponíveis.</string>
+    <string name="suggest_domain">Sugerir domínio para revisão</string>
+    <string name="suggest_domain_preview">%1$s\n\nApenas este nome de domínio será compartilhado com o app ou a pessoa que você escolher. O restante do link não será compartilhado. Uma sugestão não significa verificação. Nada é enviado automaticamente.</string>
+    <string name="suggest_domain_share">Compartilhar nome do domínio</string>
 </resources>

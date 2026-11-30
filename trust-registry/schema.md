@@ -59,3 +59,10 @@ subdomínio abandonado etc.).
 - Geração: `python3 tools/build_registry.py` (a partir de `assets/brands/br.json`).
 - O app usa hoje `br.json` diretamente no motor; a migração do engine para consumir o GTR
   está registrada em `docs/implementation-plan.md`.
+
+## Área de candidatos (fora do schema de runtime)
+
+`candidates.json` e `candidate-sources.json` são entradas revisadas no repositório para
+`python3 tools/validate_candidates.py`. O relatório usa `artifact_type: candidate_review_only`,
+não é `registry.br.json` e não contém entidades, permissões ou instruções para o app. Ver
+[arquitetura, comandos e política de promoção](../docs/architecture/global-trust-registry.md).
