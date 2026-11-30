@@ -192,7 +192,9 @@
                         android:layout_marginTop="16dp"
                         android:minHeight="52dp"
                         android:text="@string/verdict_open_official"
+                        android:textColor="@color/on_success_action"
                         android:visibility="gone"
+                        app:backgroundTint="@color/success"
                         app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -203,6 +205,8 @@
                         android:layout_marginTop="8dp"
                         android:minHeight="52dp"
                         android:text="@string/verdict_open_anyway"
+                        android:textColor="@color/on_caution_action"
+                        app:backgroundTint="@color/caution_action"
                         app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -212,6 +216,8 @@
                         android:layout_marginTop="8dp"
                         android:minHeight="52dp"
                         android:text="@string/verdict_cancel"
+                        android:textColor="@color/on_calm_action"
+                        app:backgroundTint="@color/calm_action"
                         app:cornerRadius="14dp" />
                 </LinearLayout>
             </LinearLayout>

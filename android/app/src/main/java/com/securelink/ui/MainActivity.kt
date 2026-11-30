@@ -258,7 +258,7 @@ class MainActivity : AppCompatActivity() {
             finalUrl = r.finalUrl,
             riskScore = r.riskScore,
             verdict = r.verdict.name,
-            reasons = r.reasons.map { "${it.code}|${it.severity.name}|${it.messagePt}" },
+            reasons = r.reasons.map { "${it.code}|${it.severity.name}" },
             impersonatedBrand = r.impersonatedBrand,
             officialDomain = r.officialDomain,
             hasHomograph = r.hasHomograph
@@ -366,11 +366,11 @@ class MainActivity : AppCompatActivity() {
 
         val names = browsers.map { it.label }.toTypedArray()
         val current = BrowserHelper.getSavedTargetBrowser(this)
-        val checkedItem = browsers.indexOfFirst { it.packageName == current?.packageName }.coerceAtLeast(0)
+        val checkedItem = browsers.indexOfFirst { it.packageName == current?.packageName }
 
-        AlertDialog.Builder(this)
+        // The standard message panel replaces the list in an AlertDialog.
+        androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(getString(R.string.dialog_pick_browser_title))
-            .setMessage(getString(R.string.dialog_pick_browser_msg))
             .setSingleChoiceItems(names, checkedItem) { dialog, which ->
                 BrowserHelper.saveTargetBrowser(
                     this,
@@ -399,7 +399,9 @@ class MainActivity : AppCompatActivity() {
                 Verdict.SUSPICIOUS -> getString(R.string.test_suspicious, result.riskScore) to R.color.warning
                 Verdict.BLOCKED -> getString(R.string.test_blocked, result.riskScore) to R.color.danger
             }
-            val reasons = result.reasons.joinToString("\n") { "• ${it.messagePt}" }
+            val reasons = result.reasons.joinToString("\n") {
+                "• ${AnalysisReasonText.get(this@MainActivity, it.code, result.impersonatedBrand)}"
+            }
             var text = "$label\n\n$reasons"
 
             if (followRedirects) {

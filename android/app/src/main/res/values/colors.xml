@@ -48,4 +48,10 @@
     <color name="scrim">#99000000</color>
     <color name="black_38">#61000000</color>
     <color name="white_12">#1FFFFFFF</color>
+
+    <color name="caution_action">#8A5200</color>
+    <color name="on_success_action">#FFFFFF</color>
+    <color name="on_caution_action">#FFFFFF</color>
+    <color name="calm_action">#C9E3FA</color>
+    <color name="on_calm_action">#123B63</color>
 </resources>

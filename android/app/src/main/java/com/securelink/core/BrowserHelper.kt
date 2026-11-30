@@ -91,6 +91,8 @@ object BrowserHelper {
         val currentSaved = getSavedTargetBrowser(context)
         val pm = context.packageManager
         val installed = getInstalledBrowsers(context)
+        // A previously saved in-app choice takes precedence over Android's current role.
+        installed.firstOrNull { it.packageName == currentSaved?.packageName }?.let { return it }
 
         // 1. Tenta descobrir qual é o navegador padrão atual do sistema
         val testIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).apply {
@@ -110,12 +112,7 @@ object BrowserHelper {
             return BrowserInfo(resolvedPkg, label)
         }
 
-        // 2. Se já tinha um navegador válido salvo e ainda está instalado, mantém
-        if (currentSaved != null && installed.any { it.packageName == currentSaved.packageName }) {
-            return currentSaved
-        }
-
-        // 3. Fallback: escolhe o primeiro navegador real da lista de preferência
+        // Fallback: escolhe o primeiro navegador real da lista de preferência
         val preferred = pickPreferredBrowser(installed)
         if (preferred != null) {
             saveTargetBrowser(context, preferred.packageName, preferred.label)
@@ -202,10 +199,12 @@ object BrowserHelper {
      */
     fun getInstalledBrowsers(context: Context): List<BrowserInfo> {
         val pm = context.packageManager
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).apply {
-            addCategory(Intent.CATEGORY_BROWSABLE)
+        val resolveList = listOf("https", "http").flatMap { scheme ->
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("$scheme://example.com")).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+            }
+            queryAllActivities(pm, intent)
         }
-        val resolveList = queryAllActivities(pm, intent)
 
         return resolveList
             .mapNotNull { info ->
@@ -238,7 +237,6 @@ object BrowserHelper {
         val saved = getSavedTargetBrowser(context)
         val targetPkg = when {
             saved != null && installed.any { it.packageName == saved.packageName } -> saved.packageName
-            saved != null && isPackageInstalled(context.packageManager, saved.packageName) -> saved.packageName
             else -> pickPreferredBrowser(installed)?.packageName
         }
 
@@ -305,19 +303,6 @@ object BrowserHelper {
             lower == "com.miui.securitycenter"
     }
 
-    private fun isPackageInstalled(pm: PackageManager, packageName: String): Boolean {
-        return try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
-            } else {
-                @Suppress("DEPRECATION")
-                pm.getPackageInfo(packageName, 0)
-            }
-            true
-        } catch (_: Exception) {
-            false
-        }
-    }
 
     private fun resolveDefaultActivity(pm: PackageManager, intent: Intent): ResolveInfo? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -330,10 +315,10 @@ object BrowserHelper {
 
     private fun queryAllActivities(pm: PackageManager, intent: Intent): List<ResolveInfo> {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
+            pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
         } else {
             @Suppress("DEPRECATION")
-            pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+            pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
         }
     }
 }
