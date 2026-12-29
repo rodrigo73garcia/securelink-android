@@ -4,6 +4,7 @@ import android.Manifest
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import com.securelink.alerts.AlertSettings
+import com.securelink.alerts.MessageTriage
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.ClipboardManager
@@ -483,8 +484,15 @@ class MainActivity : AppCompatActivity() {
             val (hidden, links) = withContext(Dispatchers.Default) {
                 UnicodeSafetyDetector.inspect(message) to UnicodeSafetyDetector.links(message)
             }
-            val urgent = withContext(Dispatchers.Default) { com.securelink.alerts.MessageTriage.pressuredRequest(message) }
-            val warning = if (urgent) getString(R.string.pressure_notice) + "\n\n" else ""
+            val advice = withContext(Dispatchers.Default) { MessageTriage.advice(message) }
+            val urgent = advice != null
+            val warning = when (advice) {
+                MessageTriage.Advice.NEW_NUMBER -> getString(R.string.care_number)
+                MessageTriage.Advice.SCREEN -> getString(R.string.care_screen)
+                MessageTriage.Advice.TRANSFER -> getString(R.string.care_account)
+                MessageTriage.Advice.URGENT -> getString(R.string.pressure_notice)
+                null -> ""
+            }.let { if (it.isEmpty()) it else "$it\n\n" }
             val note = warning + if (hidden.isEmpty()) "" else {
                 val codes = hidden.groupingBy { it.codePoint }.eachCount().entries.take(6)
                     .joinToString(", ") { "U+%04X × %d".format(it.key, it.value) }
@@ -508,7 +516,7 @@ class MainActivity : AppCompatActivity() {
                     }.getOrNull()?.take(253).orEmpty()
                     "${i+1}. $destination\n$state"
                 }
-                tvResult.text = note + (if (links.isEmpty()) getString(R.string.verify_no_link) else
+                tvResult.text = note + (if (links.isEmpty()) { if (urgent) "" else getString(R.string.verify_no_link) } else
                     getString(R.string.local_only) + "\n" + lines.joinToString("\n\n")) +
                     if (links.size > 6) "\n" + getString(R.string.partial) else ""
                 return@launch

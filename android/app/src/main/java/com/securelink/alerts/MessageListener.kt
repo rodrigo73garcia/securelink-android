@@ -51,10 +51,10 @@ class MessageListener : NotificationListenerService() {
         try {
             policy.enabled = AlertSettings.enabled(this)
             val manager by lazy { getSystemService(NotificationManager::class.java) }
-            if (!policy.accepts(sbn.packageName) {
-                    sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 &&
-                        manager?.let(::canDisplay) == true
-                }) return
+            val displayable = manager?.let(::canDisplay) == true
+            if (!policy.accepts(sbn.packageName, { displayable }) ||
+                sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
+            ) return
             val notification = sbn.notification
             // Only the current preview; never enumerate active notifications or message history.
             val extras = notification.extras ?: return

@@ -4,6 +4,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MessageTriageTest {
+    @Test fun recognizesImpersonationAndControlWithoutLinks() {
+        for (s in listOf("Mãe, troquei de número. Faz um Pix para mim?", "Sou da central do banco, compartilhe sua tela", "Seu dinheiro está em risco, transfira para a conta segura", "Hi mom, new number. Send me money please", "Bank support: share your screen")) {
+            assertTrue(s, MessageTriage.inspect(s) { false })
+        }
+        for (s in listOf("Troquei de número, pode salvar", "Banco: nunca compartilhe sua tela", "Na escola, compartilhe sua tela", "Não transfira para uma conta segura", "Mãe, número novo. Pix recebido", "Bank support: never share your screen")) {
+            assertFalse(s, MessageTriage.inspect(s) { false })
+        }
+    }
+
     @Test fun urgentRequestsAreNotReceiptsOrSecurityReminders() {
         for (message in listOf("URGENTE, faz um Pix pra mim!", "Me passa o código do SMS agora",
                 "Envie o codigo imediatamente", "Preciso de um pix agora")) {

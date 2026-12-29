@@ -1,4 +1,17 @@
+## 2026-12-29 — pós-beta 0.6.0 (fatias locais em revisão)
+- Auditoria confirmou que a beta atende verificação compartilhada/manual sem navegador obrigatório e alertas Android opt-in; iOS, OCR, VPN/DNS, ML local e antivírus de APK permanecem fora de implementação.
+- Motor de host passou a usar PSL offline via Guava, confusables com menor falso positivo e referência sem allowlist. Catálogo: 142 fichas, 355 vínculos, 344 hosts; provisórios, não garantia de segurança.
+- Triagem local foi ampliada para número novo, solicitação de tela e “conta segura”. Revisão fail-closed encontrou e corrigiu sintaxe do listener e restaura encaminhamento automático somente para vereditos SAFE; suspeitos continuam com decisão explícita.
+- Próximo gate: build Android, testes unitários/emulador e revisão da diff antes de publicar nova versão.
+
 # Progress log
+
+## 2026-12-01 — Próxima fatia: seletor de navegador em debug
+
+- **Escopo:** confirmar que a lista do seletor continua visível com apenas um navegador instalado. Usar sessão nova `hermes -p nvidia-dev chat`, sem fallback GPT Plus.
+- **Aceite:** `python3 -B -m unittest discover -s tests -v` verde; `cd android && ./gradlew testDebugUnitTest assembleDebug --no-daemon` verde; em emulador, com um navegador elegível, confirmar que a opção aparece e pode ser selecionada. Registrar resultados do build e do emulador separadamente.
+- **Evidência atual:** suíte Python de contrato de fonte 5/5 em cópia limpa do HEAD. O Gradle configurou o projeto, mas `testDebugUnitTest assembleDebug` parou por falta da plataforma Android 34, inclusive ao apontar para `/usr/lib/android-sdk`; `adb devices -l` não listou dispositivo. Build Kotlin e interação com um único navegador continuam não verificados.
+- **Fora do escopo:** assinatura, keystore, workflow de release e publicação.
 
 ## 2026-11-30 — v0.5.0 (redesign visual + engine v1.1) — build em CI
 - **Redesign completo da UI (Design Tokens v1, docs/design-system.md)**: paleta teal petróleo/navy medida em WCAG AA (todos os pares ≥ 4.5:1), tema claro/escuro com `values-night/colors.xml`, splash nativa API 31+, ícone adaptativo novo + fallback vetorial `mipmap-anydpi` (corrige API 24/25), ícones vetoriais próprios (escudo check/alert/block, QR, link, globo...), sem emoji como indicador, cartões 20–24dp, botões ≥ 48–52dp.

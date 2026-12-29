@@ -4,4 +4,7 @@
     <string name="message_alert_title">Possível golpe</string>
     <string name="message_alert_body">Confirme o pedido por outro canal antes de agir.</string>
     <string name="pressure_notice">Pedido urgente de dinheiro ou código. Não envie nada. Ligue para um número que você já conhece.</string>
+    <string name="care_number">Número novo pedindo dinheiro. Não pague. Ligue para o número antigo da pessoa.</string>
+    <string name="care_screen">O suposto suporte quer ver sua tela. Pare o compartilhamento e desligue a chamada.</string>
+    <string name="care_account">Não transfira para uma “conta segura”. Fale com seu banco pelo aplicativo que você já usa.</string>
 </resources>

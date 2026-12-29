@@ -4,4 +4,7 @@
     <string name="message_alert_title">Possible scam</string>
     <string name="message_alert_body">Verify the request through another channel before taking action.</string>
     <string name="pressure_notice">Urgent request for money or a code. Do not send anything before calling a number you already trust.</string>
+    <string name="care_number">A new number is asking for money. Call the old number before paying.</string>
+    <string name="care_screen">Someone claiming to help wants to see your screen. Stop sharing and end the call.</string>
+    <string name="care_account">Do not transfer money to a “safe account”. Contact your bank through its app.</string>
 </resources>

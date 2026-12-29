@@ -70,8 +70,14 @@ class LinkInterceptorActivity : android.app.Activity() {
             result.verdict == Verdict.SUSPICIOUS || result.verdict == Verdict.BLOCKED
         )
 
-        // Never auto-open: every intercepted link gets an explicit verdict screen.
-        Log.d(TAG, "Link verificado (${Redact.url(url)}, score=${result.riskScore}) -> aguardando escolha")
+        if (result.verdict == Verdict.SAFE) {
+            Log.d(TAG, "Link localmente sem sinais fortes (${Redact.url(url)}) -> navegador escolhido")
+            BrowserHelper.openInTargetBrowser(applicationContext, url)
+            finish()
+            overridePendingTransition(0, 0)
+            return
+        }
+        Log.d(TAG, "Link suspeito ou bloqueado (${Redact.url(url)}) -> aguardando escolha")
         val intent = Intent(this, VerdictActivity::class.java).apply {
             putExtra(EXTRA_RESULT, toSerializable(result))
             putExtra("extra_original_url", url)
