@@ -40,7 +40,14 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sdkmanager "platform-tools" "emulator" "system-images;android-34;default;x86_64"
-          echo no | avdmanager create avd -n care -k "system-images;android-34;default;x86_64"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --force -n care -p "$ANDROID_AVD_HOME/care.avd" -k "system-images;android-34;default;x86_64" <<< no
+          test -s "$ANDROID_AVD_HOME/care.avd/config.ini"
+          if [[ ! -s "$ANDROID_AVD_HOME/care.ini" ]]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$ANDROID_AVD_HOME/care.avd" > "$ANDROID_AVD_HOME/care.ini"
+          fi
           sudo chgrp "$(id -gn)" /dev/kvm
           sudo chmod g+rw /dev/kvm
           df -h "$HOME"
