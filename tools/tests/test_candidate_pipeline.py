@@ -65,7 +65,7 @@ class CandidatePipelineTest(unittest.TestCase):
         for key, path in (("legacy_source_sha256", LEGACY_PATH), ("seed_source_sha256", SEED_PATH),
                           ("candidate_sources_sha256", SOURCE_PATH)):
             self.assertEqual(data[key], hashlib.sha256((self.root / path).read_bytes()).hexdigest())
-        self.assertEqual(data["legacy_comparison_notes"], {"ip_not_a_candidate_host": 1, "path_stripped_for_comparison": 1})
+        self.assertEqual(data["legacy_comparison_notes"], {})
         self.assertEqual(set(p for p in self.root.rglob("*") if p.is_file()), original_files)
         for path, raw in original.items():
             self.assertEqual((self.root / path).read_bytes(), raw)

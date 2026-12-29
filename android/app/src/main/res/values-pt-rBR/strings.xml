@@ -1,7 +1,16 @@
 <resources>
     <string name="app_name">SecureLink</string>
     <string name="brand_title">SecureLink</string>
-    <string name="tagline">Proteção contra golpes e phishing em links</string>
+    <string name="tagline">Verifique primeiro. Abra só quando decidir.</string>
+    <string name="verify_title">Verificar mensagem ou link</string>
+    <string name="verify_support">Confira caracteres ocultos e links. Nada abre automaticamente.</string>
+    <string name="verify_paste">Colar e verificar</string>
+    <string name="verify_clear">Limpar</string>
+    <string name="verify_empty">Cole uma mensagem ou link para verificar.</string>
+    <string name="verify_no_link">Nenhum link identificado. A identidade e a intenção de quem enviou não foram verificadas.</string>
+    <string name="browser_optional">Navegador (opcional)</string>
+    <string name="browser_optional_desc">Verifica apenas links encaminhados pelo Android. A análise manual funciona sem esta configuração.</string>
+    <string name="browser_not_selected">Nenhum navegador escolhido</string>
 
     <!-- Onboarding (primeira execução) -->
     <string name="onboarding_title">Bem-vindo ao SecureLink</string>
@@ -16,11 +25,11 @@
     <string name="status_inactive_desc">Outro app está como navegador padrão. Toque no botão abaixo para reativar o SecureLink com 1 toque.</string>
     <string name="btn_activate">Ativar proteção — 1 toque</string>
     <string name="btn_already_default">O SecureLink já é o navegador padrão</string>
-    <string name="btn_reactivate">Reativar proteção — 1 toque</string>
+    <string name="btn_reactivate">Definir como navegador padrão</string>
     <string name="btn_change_browser">Trocar navegador de destino</string>
     <string name="target_browser_fmt">Seus links abrem no: %1$s</string>
     <string name="target_none">Nenhum navegador de destino definido</string>
-    <string name="stats_fmt">Links verificados: %1$d  •  Golpes bloqueados: %2$d</string>
+    <string name="stats_fmt">Links verificados: %1$d • Alertas: %2$d</string>
 
     <!-- Diálogo de "continuar usando" -->
     <string name="dialog_continue_title">Continuar usando o SecureLink?</string>
@@ -36,13 +45,13 @@
 
     <!-- Testador -->
     <string name="test_title">Testar um link</string>
-    <string name="test_hint">Ex: cacaushowbr.com</string>
+    <string name="test_hint">Cole uma mensagem ou link</string>
     <string name="test_button">Verificar agora</string>
     <string name="test_analyzing">Analisando…</string>
-    <string name="test_safe">SEGURO (%1$d/100)</string>
-    <string name="test_suspicious">SUSPEITO (%1$d/100)</string>
-    <string name="test_blocked">BLOQUEADO (%1$d/100)</string>
-    <string name="test_check_redirects">Também seguir redirecionamentos (mais lento, verificação no aparelho)</string>
+    <string name="test_safe">Sem sinais fortes. Confirme pedidos inesperados.</string>
+    <string name="test_suspicious">Atenção. Confirme antes de abrir.</string>
+    <string name="test_blocked">Alto risco. Não abra.</string>
+    <string name="test_check_redirects">Consultar o site para seguir redirecionamentos (apenas link isolado)</string>
     <string name="test_redirect_header">Cadeia de redirecionamentos:</string>
 
     <!-- QR Shield -->
@@ -60,14 +69,15 @@
     <string name="share_image_hint">Envie uma imagem com QR code para o SecureLink para analisar.</string>
 
     <!-- Veredito -->
-    <string name="verdict_blocked">LINK BLOQUEADO — PERIGO</string>
+    <string name="verdict_blocked">Alto risco — não abra</string>
     <string name="verdict_suspicious">LINK SUSPEITO</string>
-    <string name="verdict_safe">LINK SEGURO</string>
+    <string name="verdict_safe">Sem indícios fortes</string>
     <string name="verdict_destination">Destino</string>
     <string name="verdict_risk">Nível de risco: %1$d/100</string>
     <string name="verdict_open_official">Abrir site oficial</string>
     <string name="verdict_open_official_fmt">Abrir site oficial (%1$s)</string>
     <string name="verdict_open_anyway">Abrir mesmo assim</string>
+    <string name="verdict_open_browser">Abrir no navegador</string>
     <string name="verdict_cancel">Cancelar — não abrir</string>
     <string name="verdict_brand_warning_fmt">Este link parece imitar: %1$s</string>
     <string name="verdict_source_qr">Origem: QR code</string>
@@ -83,6 +93,9 @@
 
     <string name="reason_invalid_url">O link é inválido ou está malformado.</string>
     <string name="reason_homograph">O endereço pode usar caracteres visualmente parecidos.</string>
+    <string name="reason_unicode_control">O texto contém um caractere de controle invisível.</string>
+    <string name="reason_unicode_tag">O texto contém uma tag Unicode invisível.</string>
+    <string name="reason_unicode_selector">O texto contém um seletor Unicode invisível.</string>
     <string name="reason_blocklist">O domínio consta na lista local de phishing.</string>
     <string name="reason_official_domain">O domínio consta na lista de referência que acompanha o app.</string>
     <string name="reason_typosquatting">O endereço se parece com uma marca conhecida, mas não corresponde aos domínios de referência dela.</string>
@@ -105,4 +118,24 @@
     <string name="suggest_domain">Sugerir domínio para revisão</string>
     <string name="suggest_domain_preview">%1$s\n\nApenas este nome de domínio será compartilhado com o app ou a pessoa que você escolher. O restante do link não será compartilhado. Uma sugestão não significa verificação. Nada é enviado automaticamente.</string>
     <string name="suggest_domain_share">Compartilhar nome do domínio</string>
+    <string name="too_long">Texto longo demais. Divida em trechos e confira novamente.</string>
+    <string name="hidden_notice">Atenção: %1$d caracteres incomuns (%2$s). Formatação não prova golpe. Confirme antes de agir.</string>
+    <string name="local_only">Links em ordem • análise local, sem consultar redirecionamentos</string>
+    <string name="partial">Análise parcial: apenas os seis primeiros links foram verificados.</string>
+    <string name="list_missing">Somente regras locais • lista de ameaças indisponível</string>
+    <string name="list_cached">Lista local • atualização não confirmada</string>
+    <string name="watch_manage">Gerenciar acesso no Android</string>
+    <string name="watch_off">Avisos de golpes desligados</string>
+    <string name="watch_on">Avisos de golpes ligados</string>
+    <string name="watch_pending">Falta liberar os avisos</string>
+    <string name="watch_hint">Receba um aviso se houver suspeita de golpe na notificação de uma mensagem. Não precisa trocar de navegador.</string>
+    <string name="watch_coverage">Somente prévias do WhatsApp, WhatsApp Business, Telegram e Signal. Mensagens sem prévia podem passar. O aviso não bloqueia o toque.</string>
+    <string name="watch_enable">Quero receber avisos</string>
+    <string name="watch_pause">Desligar avisos</string>
+    <string name="watch_resume">Concluir ativação</string>
+    <string name="watch_title">Permitir a verificação no celular?</string>
+    <string name="watch_notice">O Android dá acesso às notificações de todos os apps, inclusive informações pessoais. O SecureLink só verifica prévias de WhatsApp, WhatsApp Business, Telegram e Signal. Não guarda nem envia as mensagens.\n\nPermita os avisos e escolha SecureLink em Acesso às notificações. Você pode cancelar a qualquer momento.</string>
+    <string name="watch_allow">Concordo, continuar</string>
+    <string name="watch_error">Não foi possível ativar. Você ainda pode colar ou compartilhar o texto.</string>
+    <string name="watch_stopped">Verificação desligada. Para retirar a permissão, toque em Gerenciar acesso no Android.</string>
 </resources>

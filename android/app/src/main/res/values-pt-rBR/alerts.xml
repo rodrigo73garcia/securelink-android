@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_alert_channel">Alertas locais de mensagens</string>
+    <string name="message_alert_title">Possível golpe</string>
+    <string name="message_alert_body">Confirme o pedido por outro canal antes de agir.</string>
+    <string name="pressure_notice">Pedido urgente de dinheiro ou código. Não envie nada. Ligue para um número que você já conhece.</string>
+</resources>

@@ -95,7 +95,7 @@ class VerdictActivity : AppCompatActivity() {
         tvVerdict.text = label
         tvVerdict.setTextColor(mainColor)
         tvSource.text = if (source == "qr") getString(R.string.verdict_source_qr) else getString(R.string.verdict_source_link)
-        tvUrl.text = originalUrl
+        tvUrl.text = com.securelink.core.UnicodeSafetyDetector.displayUrl(originalUrl)
         tvScore.text = getString(R.string.verdict_risk, result.riskScore)
 
         val reasonsText = if (result.reasons.isEmpty()) {
@@ -123,23 +123,16 @@ class VerdictActivity : AppCompatActivity() {
             btnToggleDetails.setText(if (show) R.string.verdict_details_hide else R.string.verdict_details_show)
         }
 
-        // Site oficial (se detectou marca personificada): CTA principal
-        val officialDomain = result.officialDomain
-        val hasOfficial = result.impersonatedBrand != null && !officialDomain.isNullOrBlank()
-        if (hasOfficial) {
-            banner.visibility = View.VISIBLE
-            tvBrandWarning.text = getString(R.string.verdict_brand_warning_fmt, result.impersonatedBrand)
-            btnOfficial.visibility = View.VISIBLE
-            btnOfficial.text = getString(R.string.verdict_open_official_fmt, officialDomain)
-            btnOfficial.setOnClickListener {
-                BrowserHelper.openInTargetBrowser(applicationContext, "https://$officialDomain")
-                finish()
-            }
-        } else {
-            banner.visibility = View.GONE
-        }
+        // The provisional registry cannot authorize a button to an official site.
+        btnOfficial.visibility = View.GONE
+        banner.visibility = if (result.impersonatedBrand != null) View.VISIBLE else View.GONE
+        tvBrandWarning.text = getString(R.string.verdict_brand_warning_fmt, result.impersonatedBrand.orEmpty())
 
-        btnOpenAnyway.text = getString(R.string.verdict_open_anyway)
+        btnOpenAnyway.text = if (!blocked && !suspicious) {
+            getString(R.string.verdict_open_browser)
+        } else {
+            getString(R.string.verdict_open_anyway)
+        }
         btnOpenAnyway.setOnClickListener {
             BrowserHelper.openInTargetBrowser(applicationContext, originalUrl)
             finish()

@@ -1,8 +1,12 @@
 package com.securelink.ui
 
 import android.Manifest
+import android.provider.Settings
+import androidx.core.app.NotificationManagerCompat
+import com.securelink.alerts.AlertSettings
 import android.app.AlertDialog
 import android.content.Intent
+import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.net.Uri
@@ -21,6 +25,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.zxing.integration.android.IntentIntegrator
 import com.securelink.R
+import com.securelink.core.UnicodeSafetyDetector
 import com.securelink.core.BrowserHelper
 import com.securelink.core.DomainSuggestion
 import com.securelink.core.NotificationHelper
@@ -53,10 +58,85 @@ class MainActivity : AppCompatActivity() {
     private val requestDefaultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             refreshStatus()
+            if (BrowserHelper.isSecureLinkDefaultBrowser(this)) {
+                BrowserHelper.markPromptedOnce(this)
+                requestNotificationPermissionIfNeeded()
+            }
         }
 
     private val requestNotifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ -> }
+
+    private val allowAlerts = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (allowed) configureWatch() else refreshWatch()
+    }
+
+    private fun accessGranted() = packageName in NotificationManagerCompat.getEnabledListenerPackages(this)
+    private fun canNotify() = NotificationManagerCompat.from(this).areNotificationsEnabled() && AlertSettings.channelAvailable(this)
+
+    private fun openWatchSettings() {
+        val action = if ((AlertSettings.enabled(this) && !canNotify()) && Build.VERSION.SDK_INT >= 26)
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        else if (AlertSettings.enabled(this) && !canNotify()) Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        else Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+        try {
+            startActivity(action)
+        } catch (_: RuntimeException) {
+            android.widget.Toast.makeText(this, R.string.watch_error, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun configureWatch() {
+        if (!canNotify() || !accessGranted()) openWatchSettings()
+        refreshWatch()
+    }
+
+    private fun refreshWatch() {
+        val enabled = AlertSettings.enabled(this)
+        val granted = accessGranted()
+        val active = enabled && granted && canNotify()
+        findViewById<TextView>(R.id.watchStatus).setText(when {
+            active -> R.string.watch_on
+            enabled -> R.string.watch_pending
+            else -> R.string.watch_off
+        })
+        findViewById<TextView>(R.id.watchHint).setText(when {
+            enabled -> R.string.watch_coverage
+            granted -> R.string.watch_stopped
+            else -> R.string.watch_hint
+        })
+        findViewById<Button>(R.id.watchManage).apply {
+            visibility = if (enabled || granted) View.VISIBLE else View.GONE
+            setText(if (enabled && !active) R.string.watch_resume else R.string.watch_manage)
+            setOnClickListener { openWatchSettings() }
+        }
+        findViewById<Button>(R.id.watchButton).apply {
+            setText(if (enabled) R.string.watch_pause else R.string.watch_enable)
+            setOnClickListener { toggleWatch() }
+        }
+    }
+
+    private fun toggleWatch() {
+        if (AlertSettings.enabled(this)) {
+            AlertSettings.setEnabled(this, false)
+            refreshWatch()
+            return
+        }
+        AlertDialog.Builder(this).setTitle(R.string.watch_title).setMessage(R.string.watch_notice)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.watch_allow) { _, _ ->
+                AlertSettings.setEnabled(this, true)
+                if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) allowAlerts.launch(Manifest.permission.POST_NOTIFICATIONS)
+                else configureWatch()
+            }.show()
+    }
+
+    private fun checkProvidedText(text: String) {
+        val input = findViewById<EditText>(R.id.etTestUrl)
+        findViewById<CheckBox>(R.id.cbRedirects).isChecked = false
+        input.setText(if (text.length <= 16000) text else "")
+        testLink(text, false)
+    }
 
     private val pickImage =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -70,8 +150,6 @@ class MainActivity : AppCompatActivity() {
         SecureLinkEngine.ensureInitialized(this)
         NotificationHelper.ensureChannels(this)
         setContentView(R.layout.activity_main)
-
-        requestNotificationPermissionIfNeeded()
 
         // Na primeira vez, detecta o navegador padrão ANTES de pedir pra virar padrão
         val firstRun = !BrowserHelper.hasPromptedOnce(this)
@@ -91,7 +169,26 @@ class MainActivity : AppCompatActivity() {
             val input = findViewById<EditText>(R.id.etTestUrl).text.toString().trim()
             if (input.isNotEmpty()) {
                 testLink(input, findViewById<CheckBox>(R.id.cbRedirects).isChecked)
+            } else {
+                findViewById<TextView>(R.id.tvTestResult).text = getString(R.string.verify_empty)
             }
+        }
+
+        findViewById<Button>(R.id.btnPaste).setOnClickListener {
+            val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+            val text = try {
+                clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
+            } catch (_: SecurityException) { "" }
+            if (text.isBlank()) {
+                resetManualCheck()
+                findViewById<TextView>(R.id.tvTestResult).text = getString(R.string.verify_empty)
+            } else {
+                checkProvidedText(text)
+            }
+        }
+        findViewById<Button>(R.id.btnClear).setOnClickListener {
+            findViewById<EditText>(R.id.etTestUrl).text.clear()
+            findViewById<TextView>(R.id.tvTestResult).text = ""
         }
 
         findViewById<EditText>(R.id.etTestUrl).doAfterTextChanged { resetManualCheck() }
@@ -107,41 +204,14 @@ class MainActivity : AppCompatActivity() {
 
         refreshStatus()
 
-        if (firstRun) {
-            // Onboarding curto e didático (3 passos); não empilha com o diálogo de reativação
-            showOnboarding()
-        } else {
-            // Veio da notificação de alerta?
-            val fromNotification = intent?.getBooleanExtra(EXTRA_REPROMPT, false) == true
-            maybeShowRepromptDialog(fromNotification)
-        }
-
-        // Veio por share (texto ou imagem)?
+        if (intent?.getBooleanExtra(EXTRA_REPROMPT, false) == true) maybeShowRepromptDialog(true)
         handleIncomingShare(intent)
-    }
-
-    private fun showOnboarding() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.onboarding_title))
-            .setMessage(getString(R.string.onboarding_msg))
-            .setPositiveButton(getString(R.string.onboarding_cta)) { d, _ ->
-                d.dismiss()
-                promptSetAsDefault()
-            }
-            .setNegativeButton(getString(R.string.onboarding_later)) { d, _ ->
-                d.dismiss()
-                BrowserHelper.markPromptedOnce(this)
-            }
-            .setCancelable(false)
-            .show()
     }
 
     override fun onResume() {
         super.onResume()
+        refreshWatch()
         refreshStatus()
-        if (BrowserHelper.shouldShowRepromptDialog(this)) {
-            maybeShowRepromptDialog(false)
-        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -160,9 +230,10 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action != Intent.ACTION_SEND) return
         val type = intent.type ?: return
         when {
-            type.startsWith("text/") -> {
-                val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
-                findViewById<EditText>(R.id.etTestUrl).setText(text.trim())
+            type == "text/plain" -> {
+                val text = runCatching { intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() }.getOrNull() ?: return
+                intent.removeExtra(Intent.EXTRA_TEXT)
+                checkProvidedText(text)
             }
             type.startsWith("image/") -> {
                 val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -326,6 +397,7 @@ class MainActivity : AppCompatActivity() {
         val (checked, blocked) = BrowserHelper.getStats(this)
 
         if (isDefault) {
+            BrowserHelper.markPromptedOnce(this)
             NotificationHelper.cancelNotDefaultNotification(this)
             tvStatusTitle.text = getString(R.string.status_active_title)
             tvStatusDesc.text = getString(R.string.status_active_desc)
@@ -347,12 +419,12 @@ class MainActivity : AppCompatActivity() {
             if (target != null) getString(R.string.target_browser_fmt, target.label)
             else getString(R.string.target_none)
 
-        findViewById<TextView>(R.id.tvStats).text = getString(R.string.stats_fmt, checked, blocked)
+        findViewById<TextView>(R.id.tvStats).text = getString(R.string.stats_fmt, checked, blocked) + "\n" +
+            getString(if (com.securelink.core.KotlinUrlAnalyzer.hasLocalList()) R.string.list_cached else R.string.list_missing)
     }
 
     private fun promptSetAsDefault() {
         BrowserHelper.detectAndSavePreviousDefaultBrowser(this)
-        BrowserHelper.markPromptedOnce(this)
         try {
             requestDefaultLauncher.launch(BrowserHelper.createRequestDefaultBrowserIntent(this))
         } catch (_: Exception) {
@@ -398,12 +470,50 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------------
     // Testador manual (+ redirect shield opt-in)
     // ------------------------------------------------------------------
-    private fun testLink(url: String, followRedirects: Boolean) {
+    private fun testLink(message: String, followRedirects: Boolean) {
         resetManualCheck()
         val tvResult = findViewById<TextView>(R.id.tvTestResult)
         tvResult.setTextColor(ContextCompat.getColor(this, R.color.on_surface))
         tvResult.text = getString(R.string.test_analyzing)
         manualCheck = lifecycleScope.launch {
+            if (message.length > 16000) {
+                tvResult.text = getString(R.string.too_long)
+                return@launch
+            }
+            val (hidden, links) = withContext(Dispatchers.Default) {
+                UnicodeSafetyDetector.inspect(message) to UnicodeSafetyDetector.links(message)
+            }
+            val urgent = withContext(Dispatchers.Default) { com.securelink.alerts.MessageTriage.pressuredRequest(message) }
+            val warning = if (urgent) getString(R.string.pressure_notice) + "\n\n" else ""
+            val note = warning + if (hidden.isEmpty()) "" else {
+                val codes = hidden.groupingBy { it.codePoint }.eachCount().entries.take(6)
+                    .joinToString(", ") { "U+%04X × %d".format(it.key, it.value) }
+                getString(R.string.hidden_notice, hidden.size, codes) + "\n\n"
+            }
+            if (urgent || links.size != 1 || hidden.isNotEmpty() || links.first() != message || message.length > 2048) {
+                val lines = links.take(6).mapIndexed { i, link ->
+                    val state = if (link.length > 2048) getString(R.string.too_long) else {
+                        val check = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(link) }
+                        val label = when (check.verdict) {
+                            Verdict.SAFE -> R.string.test_safe
+                            Verdict.SUSPICIOUS -> R.string.test_suspicious
+                            Verdict.BLOCKED -> R.string.test_blocked
+                        }
+                        getString(label, check.riskScore) + "\n" + check.reasons.joinToString("\n") {
+                            AnalysisReasonText.get(this@MainActivity, it.code, check.impersonatedBrand)
+                        }
+                    }
+                    val destination = runCatching {
+                        java.net.URI(BrowserHelper.normalizeUrl(link)).host
+                    }.getOrNull()?.take(253).orEmpty()
+                    "${i+1}. $destination\n$state"
+                }
+                tvResult.text = note + (if (links.isEmpty()) getString(R.string.verify_no_link) else
+                    getString(R.string.local_only) + "\n" + lines.joinToString("\n\n")) +
+                    if (links.size > 6) "\n" + getString(R.string.partial) else ""
+                return@launch
+            }
+            val url = links.single()
             val result = withContext(Dispatchers.Default) { SecureLinkEngine.analyze(url) }
             val (label, colorRes) = when (result.verdict) {
                 Verdict.SAFE -> getString(R.string.test_safe, result.riskScore) to R.color.success
@@ -417,7 +527,7 @@ class MainActivity : AppCompatActivity() {
 
             if (followRedirects) {
                 text += "\n\n${getString(R.string.test_redirect_header)}\n"
-                val hops = withContext(Dispatchers.IO) { RedirectResolver.resolve(url) }
+                val hops = withContext(Dispatchers.IO) { RedirectResolver.resolve(BrowserHelper.normalizeUrl(url)) }
                 hops.forEachIndexed { i, hop ->
                     val st = if (hop.status >= 0) "HTTP ${hop.status}" else "—"
                     val note = hop.note?.let { "  ($it)" } ?: ""
@@ -435,6 +545,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun resetManualCheck() {
         manualCheck?.cancel()
+        findViewById<TextView>(R.id.tvTestResult).text = ""
         findViewById<Button>(R.id.btnSuggestDomain).apply {
             visibility = View.GONE
             setOnClickListener(null)

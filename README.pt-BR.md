@@ -2,41 +2,28 @@
 
 [English](README.md) · **Português (Brasil)**
 
-O SecureLink verifica se há sinais de phishing em links antes de encaminhá-los ao navegador que você escolher. Também permite analisar QR codes e links que você cola ou compartilha. É gratuito, sem cadastro e sem anúncios.
+**Recebeu uma mensagem estranha?** Selecione o texto, toque em Compartilhar → SecureLink. Se não houver essa opção, copie a mensagem e toque em **Colar e verificar** no app. A análise começa na hora, sem abrir o endereço. Não precisa mudar de navegador, fazer cadastro ou pagar.
 
-[Baixar o APK assinado · GitHub Releases](https://github.com/rodrigo73garcia/securelink-android/releases/latest) · [Google Play Protect e verificação do APK](docs/security/play-protect.md#português-brasil)
+[Versões assinadas para Android 7+](https://github.com/rodrigo73garcia/securelink-android/releases) · [Guia do Play Protect](docs/security/play-protect.md#português-brasil)
 
-## Como instalar e começar
+A série 0.6 é experimental. Em **Assets**, escolha o APK da versão desejada. Mantenha o Play Protect ligado. Se houver bloqueio de instalação ou de acesso a configurações restritas, não contorne a proteção. Use a verificação manual se o acesso às notificações não estiver disponível.
 
-1. No Android 7.0 ou superior (API 24+), abra a [versão mais recente no GitHub](https://github.com/rodrigo73garcia/securelink-android/releases/latest). Na seção **Assets**, baixe `securelink-v<versão>.apk`, não o arquivo de código-fonte. O projeto distribui o APK assinado no GitHub, não no Google Play.
-2. Mantenha o Play Protect ativado. Se ele oferecer uma verificação do APK, aguarde o resultado. Se indicar que o app é nocivo ou bloquear a instalação, pare e [siga o guia do Play Protect](docs/security/play-protect.md#português-brasil). Uma assinatura válida não invalida um alerta.
-3. Abra o SecureLink, toque em **Ativar proteção — 1 toque** e defina o app como navegador padrão no Android. Escolha o navegador instalado que deve abrir os links. Também é possível usar **Testar um link** ou **Compartilhar → SecureLink** sem mudar o navegador padrão.
+## Quer receber avisos sem mudar de navegador?
 
-## O que o app verifica
+Toque em **Quero receber avisos**. Leia e aceite apenas se desejar. O Android pode pedir autorização para exibir avisos e, separadamente, para ler notificações. Se permitido, escolha SecureLink na tela do sistema e volte ao app. Para parar, desligue os avisos no SecureLink e revogue o acesso no Android.
 
-- **Domínios parecidos com os oficiais.** O app procura caracteres enganosos em domínios internacionalizados, grafias parecidas com marcas e nomes de marcas combinados com termos usados como isca. Só para ilustrar: `аpple.example` começa com um `а` cirílico, `paypa1.example` troca o `l` final pelo dígito `1` e `microsoft-login.example` acrescenta um termo de login. Todos usam o sufixo reservado `.example`: não são links ativos de phishing nem exemplos com veredito garantido ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).
-- **Outros sinais de risco.** A análise local considera sinais como endereços IP no lugar de domínios, URLs ofuscadas, termos suspeitos e encurtadores conhecidos. O app consulta uma lista local de bloqueio quando há uma disponível. O APK v0.5.0 não traz essa lista, e a URL configurada para atualização retorna HTTP 404; não conte com a atualização automática nessa versão.
-- **QR Shield.** Escaneie com a câmera, selecione uma imagem ou compartilhe uma imagem com o SecureLink. A leitura do QR é local. O app verifica links e identifica outros conteúdos, como dados de Wi-Fi e de pagamentos Pix, sem abrir nem executar nada automaticamente. Reconhecer um código Pix não confirma o destinatário.
+O acesso fornecido pelo sistema é amplo e pode incluir dados sensíveis. O recurso seleciona prévias de WhatsApp, WhatsApp Business, Telegram e Signal para análise local. Não mantém arquivo de conversas ou envia mensagens para servidores. Não vê a conversa inteira, mensagens sem prévia ou todo anexo. Pode haver atraso, omissões e falsos alarmes. Não bloqueia o toque. O sistema pode registrar os avisos genéricos em seu histórico.
 
-O verificador Android usa a [lista de marcas incluída no APK](android/app/src/main/assets/brands/br.json), com entradas brasileiras e internacionais. O [Global Trust Registry](trust-registry/) é uma expansão dos dados em etapas, não uma indicação de cobertura adicional na v0.5.0.
+## Como interpretar o resultado
 
-## O que o app pode ou não interceptar
-
-Quando o Android envia um link HTTP(S) ao SecureLink como navegador padrão, o app analisa o link localmente. Links de baixo risco seguem para o navegador escolhido; links suspeitos mostram os motivos do alerta antes de você decidir o que fazer. Um resultado de baixo risco **não** prova que o site é seguro.
-
-O SecureLink não intercepta links abertos em WebViews ou navegadores embutidos em outros apps, endereços digitados diretamente no navegador ou Android App Links verificados que abrem direto em outro app. Use **Compartilhar → SecureLink** quando a opção estiver disponível ou cole o endereço em **Testar um link**. O SecureLink não é uma VPN e não inspeciona o tráfego do navegador.
-
-## Privacidade e uso da rede
-
-O veredito inicial do link e a leitura de QR funcionam no aparelho, sem cadastro, API paga ou envio a um serviço de análise de URLs. A opção **Também seguir redirecionamentos**, em **Testar um link**, faz requisições de rede aos destinos verificados; deixe-a desmarcada para uma análise offline. O app também tenta baixar a lista de bloqueio via HTTPS quando há conexão. Ele não instala certificados próprios, não descriptografa HTTPS e não lê SMS nem notificações de outros apps.
-
-## Sugerir um domínio para revisão
-
-Se uma verificação manual offline resultar em verdict limpo para um host que ainda não está na lista de marcas embarcada, **Testar um link** mostra o botão **Sugerir domínio para revisão**. Ele não envia nada automaticamente: ao escolher **Compartilhar nome do domínio**, o menu de compartilhamento do Android abre e apenas o host DNS — nunca o caminho, a query, credenciais ou o conteúdo da página — pode ser compartilhado. Uma sugestão é um pedido de revisão, não verificação e não uma decisão de confiança.
+- Se houver risco, não abra, não pague e não envie códigos. Ligue para um número que você já conhecia. Se pagou por engano, procure o banco imediatamente por canal independente.
+- Um caractere invisível pode ser formatação legítima. A análise local procura também domínios parecidos e padrões de golpe. Não encontrar sinais não é garantia de segurança. Até seis destinos por texto; análise parcial indicada. Verifique o destinatário de um Pix no banco.
+- Use a câmera ou uma imagem para ler QR. Não há OCR de conversas nesta versão. Para conferir links que o Android enviar ao app, configure-o opcionalmente como navegador padrão e escolha um navegador de saída. Ele mostra a decisão antes de abrir. WebViews, links verificados de outros aplicativos e a barra do navegador podem passar fora do SecureLink.
+- A base de referência é provisória e não autoriza sites. O serviço antigo de lista remota foi desativado. O app não consulta um servidor de reputação. Seguir redirecionamentos de um link isolado é uma opção manual: faz contato com o destino, revela seu IP e pode consumir links de uso único. Sugerir um domínio abre o compartilhamento do Android apenas para o host, sem envio automático. Não envie dados pessoais.
 
 ## Compilação e testes
 
-A versão v0.5.0 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
+A versão v0.6.0-beta.1 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
 
 Use JDK 17, Android SDK Platform 34 e Build Tools 34.0.0. Defina `ANDROID_HOME` ou configure `sdk.dir` em `android/local.properties`. O app tem API 34 como alvo e funciona a partir da API 24. Na raiz do repositório:
 
@@ -46,7 +33,7 @@ Use JDK 17, Android SDK Platform 34 e Build Tools 34.0.0. Defina `ANDROID_HOME` 
 
 O APK de depuração fica em `android/app/build/outputs/apk/debug/app-debug.apk`. Para compilar uma versão assinada, a manutenção fornece `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` e `KEY_PASSWORD` via ambiente ou pelo arquivo local não rastreado `android/keystore.properties`, depois roda `./gradlew assembleRelease` em `android/`. O [workflow de release](.github/workflows/ci.yml) verifica a assinatura e publica o APK assinado para tags `v*`. Nunca faça commit de chaves ou credenciais.
 
-Para um teste manual, cole `https://example.com` ou um dos exemplos com `.example` em **Testar um link**, deixe a opção de redirecionamento desmarcada e confira o veredito sem abrir o destino. Se alterar o núcleo Rust, rode `cargo test --manifest-path core/Cargo.toml` separadamente.
+
 
 ## Contribuições e licenciamento
 

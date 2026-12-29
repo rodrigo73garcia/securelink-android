@@ -70,25 +70,17 @@ class LinkInterceptorActivity : android.app.Activity() {
             result.verdict == Verdict.SUSPICIOUS || result.verdict == Verdict.BLOCKED
         )
 
-        if (result.verdict == Verdict.SAFE) {
-            // Link legítimo: abre direto no navegador real, sem mostrar nada
-            Log.d(TAG, "Link seguro (${Redact.url(url)}, score=${result.riskScore}) -> abrindo no navegador do usuário")
-            BrowserHelper.openInTargetBrowser(applicationContext, url)
-            finish()
-            overridePendingTransition(0, 0)
-        } else {
-            // Link suspeito/bloqueado: mostra pop-up de alerta
-            Log.d(TAG, "Link suspeito (${Redact.url(url)}, score=${result.riskScore}) -> abrindo alerta")
-            val intent = Intent(this, VerdictActivity::class.java).apply {
-                putExtra(EXTRA_RESULT, toSerializable(result))
-                putExtra("extra_original_url", url)
-                putExtra(EXTRA_SOURCE, "link")
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            startActivity(intent)
-            finish()
-            overridePendingTransition(0, 0)
+        // Never auto-open: every intercepted link gets an explicit verdict screen.
+        Log.d(TAG, "Link verificado (${Redact.url(url)}, score=${result.riskScore}) -> aguardando escolha")
+        val intent = Intent(this, VerdictActivity::class.java).apply {
+            putExtra(EXTRA_RESULT, toSerializable(result))
+            putExtra("extra_original_url", url)
+            putExtra(EXTRA_SOURCE, "link")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        startActivity(intent)
+        finish()
+        overridePendingTransition(0, 0)
     }
 
     private fun toSerializable(r: com.securelink.core.AnalysisResult): SerializableAnalysisResult {

@@ -33,6 +33,24 @@ jobs:
         working-directory: ./android
         run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
 
+      - name: Test message sharing on Android 34
+        timeout-minutes: 12
+        working-directory: ./android
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager "platform-tools" "emulator" "system-images;android-34;default;x86_64"
+          echo no | avdmanager create avd -n care -k "system-images;android-34;default;x86_64"
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          emulator @care -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          timeout 180 adb wait-for-device
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          ./gradlew connectedDebugAndroidTest --no-daemon
+
   # ============================================
   # BUILD RELEASE ASSINADO (único build público)
   # ============================================
@@ -52,7 +70,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.5.0" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.1" >> $GITHUB_ENV
           fi
           echo "VERSION_CODE=$VERSION_CODE VERSION_NAME=$VERSION_NAME"
 
@@ -143,7 +161,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.5.0" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.1" >> $GITHUB_ENV
           fi
           echo "VERSION_NAME=$VERSION_NAME"
 
@@ -165,6 +183,10 @@ jobs:
           cat > CHANGELOG.md << EOF
           # SecureLink v${VERSION_NAME}
 
+          **Beta:** paste or share for automatic local inspection. Optional preview alerts need explicit Android access and cannot stop every tap. No active remote threat feed. [Details](https://github.com/rodrigo73garcia/securelink-android/blob/${GITHUB_SHA}/README.md).
+
+          **Beta:** cole ou compartilhe para verificar automaticamente. Os avisos opcionais exigem acesso do Android e não bloqueiam todos os toques. Sem lista remota ativa. [Detalhes](https://github.com/rodrigo73garcia/securelink-android/blob/${GITHUB_SHA}/README.pt-BR.md).
+
           Download **securelink-v${VERSION_NAME}.apk** and its SHA-256 checksum in **Assets**.
           Keep Google Play Protect enabled. If it blocks or flags the APK, stop and follow the [verification guide](https://github.com/rodrigo73garcia/securelink-android/blob/master/docs/security/play-protect.md).
 
@@ -181,7 +203,7 @@ jobs:
           fail_on_unmatched_files: true
           body_path: CHANGELOG.md
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

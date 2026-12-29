@@ -84,7 +84,7 @@ def main():
             "domains": [
                 {
                     "domain": dom,
-                    "scope": "exact_or_explicit_subdomains",
+                    "scope": "exact",
                     "purpose": "corporate",
                     "status": "provisional",
                     "evidence_ids": ["brands/br.json"],
@@ -94,7 +94,7 @@ def main():
             ] + [
                 {
                     "domain": a.lower(),
-                    "scope": "exact_or_explicit_subdomains",
+                    "scope": "exact",
                     "purpose": "corporate",
                     "status": "provisional",
                     "evidence_ids": ["brands/br.json"],

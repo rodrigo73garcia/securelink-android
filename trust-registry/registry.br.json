@@ -2,9 +2,9 @@
   "schema_version": 1,
   "registry": "securelink-gtr",
   "region": "BR+global-curated",
-  "generated_at": "2026-11-28",
+  "generated_at": "2026-12-29",
   "source_file": "android/app/src/main/assets/brands/br.json",
-  "source_sha256": "210276b48b6c432eafe4be142fae34c229a4367decf2e834f7efb0bd0219561c",
+  "source_sha256": "38ad64633f0f9c7deea5ae007e9ee003b05aace6d132b9b6b4daddf749dce0dd",
   "entity_count": 142,
   "verification_note": "Domínios curados pelo mantenedor (provisional). Verificação independente em 2+ fontes ainda pendente — ver docs/security/threat-model.md.",
   "entities": [
@@ -27,7 +27,7 @@
       "domains": [
         {
           "domain": "cacaushow.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -38,7 +38,7 @@
         },
         {
           "domain": "cacaushow.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -73,7 +73,7 @@
       "domains": [
         {
           "domain": "nubank.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -84,7 +84,7 @@
         },
         {
           "domain": "nubank.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -119,7 +119,7 @@
       "domains": [
         {
           "domain": "itau.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -130,7 +130,7 @@
         },
         {
           "domain": "itau.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -141,7 +141,7 @@
         },
         {
           "domain": "itau-unibanco.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -176,7 +176,7 @@
       "domains": [
         {
           "domain": "bb.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -187,7 +187,7 @@
         },
         {
           "domain": "bancodobrasil.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -198,7 +198,7 @@
         },
         {
           "domain": "bb.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -233,7 +233,7 @@
       "domains": [
         {
           "domain": "bradesco.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -244,7 +244,7 @@
         },
         {
           "domain": "bradesco.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -279,7 +279,7 @@
       "domains": [
         {
           "domain": "santander.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -290,7 +290,7 @@
         },
         {
           "domain": "santander.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -301,7 +301,7 @@
         },
         {
           "domain": "santanderbrasil.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -336,7 +336,7 @@
       "domains": [
         {
           "domain": "caixa.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -347,7 +347,7 @@
         },
         {
           "domain": "caixa.gov",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -358,7 +358,7 @@
         },
         {
           "domain": "caixa.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -393,7 +393,7 @@
       "domains": [
         {
           "domain": "mercadolivre.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -404,7 +404,7 @@
         },
         {
           "domain": "mercadolivre.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -415,7 +415,7 @@
         },
         {
           "domain": "mercadolibre.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -426,7 +426,7 @@
         },
         {
           "domain": "mlb.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -461,7 +461,7 @@
       "domains": [
         {
           "domain": "magazineluiza.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -472,7 +472,7 @@
         },
         {
           "domain": "magalu.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -483,7 +483,7 @@
         },
         {
           "domain": "magazine.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -518,7 +518,7 @@
       "domains": [
         {
           "domain": "amazon.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -529,7 +529,7 @@
         },
         {
           "domain": "amazon.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -540,7 +540,7 @@
         },
         {
           "domain": "amzn.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -575,7 +575,7 @@
       "domains": [
         {
           "domain": "americanas.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -586,7 +586,7 @@
         },
         {
           "domain": "americanas.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -621,7 +621,7 @@
       "domains": [
         {
           "domain": "viavarejo.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -632,7 +632,7 @@
         },
         {
           "domain": "casasbahia.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -643,7 +643,7 @@
         },
         {
           "domain": "pontofrio.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -654,7 +654,7 @@
         },
         {
           "domain": "extra.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -689,7 +689,7 @@
       "domains": [
         {
           "domain": "correios.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -700,7 +700,7 @@
         },
         {
           "domain": "correios.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -735,7 +735,7 @@
       "domains": [
         {
           "domain": "gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -746,7 +746,7 @@
         },
         {
           "domain": "servicos.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -757,7 +757,7 @@
         },
         {
           "domain": "acesso.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -792,7 +792,7 @@
       "domains": [
         {
           "domain": "receita.fazenda.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -803,7 +803,7 @@
         },
         {
           "domain": "receita.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -814,7 +814,7 @@
         },
         {
           "domain": "e-cac.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -825,7 +825,7 @@
         },
         {
           "domain": "ecac.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -860,7 +860,7 @@
       "domains": [
         {
           "domain": "inss.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -871,7 +871,7 @@
         },
         {
           "domain": "meuinss.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -882,7 +882,7 @@
         },
         {
           "domain": "previdencia.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -917,7 +917,7 @@
       "domains": [
         {
           "domain": "detran.sp.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -928,7 +928,7 @@
         },
         {
           "domain": "detran.df.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -939,7 +939,7 @@
         },
         {
           "domain": "detran.rj.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -950,7 +950,7 @@
         },
         {
           "domain": "detran.mg.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -961,7 +961,7 @@
         },
         {
           "domain": "detran.rs.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -996,7 +996,7 @@
       "domains": [
         {
           "domain": "whatsapp.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1007,7 +1007,7 @@
         },
         {
           "domain": "web.whatsapp.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1018,7 +1018,7 @@
         },
         {
           "domain": "api.whatsapp.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1029,7 +1029,7 @@
         },
         {
           "domain": "business.whatsapp.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1064,7 +1064,7 @@
       "domains": [
         {
           "domain": "telegram.org",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1075,7 +1075,7 @@
         },
         {
           "domain": "web.telegram.org",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1086,7 +1086,7 @@
         },
         {
           "domain": "t.me",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1097,7 +1097,7 @@
         },
         {
           "domain": "telegram.me",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1132,7 +1132,7 @@
       "domains": [
         {
           "domain": "instagram.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1143,7 +1143,7 @@
         },
         {
           "domain": "www.instagram.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1154,7 +1154,7 @@
         },
         {
           "domain": "m.instagram.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1189,7 +1189,7 @@
       "domains": [
         {
           "domain": "facebook.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1200,7 +1200,7 @@
         },
         {
           "domain": "fb.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1211,7 +1211,7 @@
         },
         {
           "domain": "m.facebook.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1222,7 +1222,7 @@
         },
         {
           "domain": "business.facebook.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1257,7 +1257,7 @@
       "domains": [
         {
           "domain": "google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1268,7 +1268,7 @@
         },
         {
           "domain": "google.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1279,7 +1279,7 @@
         },
         {
           "domain": "accounts.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1290,7 +1290,7 @@
         },
         {
           "domain": "myaccount.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1301,7 +1301,7 @@
         },
         {
           "domain": "gmail.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1312,7 +1312,7 @@
         },
         {
           "domain": "drive.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1323,7 +1323,7 @@
         },
         {
           "domain": "photos.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1334,7 +1334,7 @@
         },
         {
           "domain": "maps.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1345,7 +1345,7 @@
         },
         {
           "domain": "youtube.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1356,7 +1356,7 @@
         },
         {
           "domain": "play.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1391,7 +1391,7 @@
       "domains": [
         {
           "domain": "microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1402,7 +1402,7 @@
         },
         {
           "domain": "live.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1413,7 +1413,7 @@
         },
         {
           "domain": "outlook.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1424,7 +1424,7 @@
         },
         {
           "domain": "office.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1435,7 +1435,7 @@
         },
         {
           "domain": "onedrive.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1446,7 +1446,7 @@
         },
         {
           "domain": "teams.microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1457,7 +1457,7 @@
         },
         {
           "domain": "azure.microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1492,7 +1492,7 @@
       "domains": [
         {
           "domain": "apple.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1503,7 +1503,7 @@
         },
         {
           "domain": "icloud.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1514,7 +1514,7 @@
         },
         {
           "domain": "appleid.apple.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1525,7 +1525,7 @@
         },
         {
           "domain": "support.apple.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1536,7 +1536,7 @@
         },
         {
           "domain": "music.apple.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1547,7 +1547,7 @@
         },
         {
           "domain": "tv.apple.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1582,7 +1582,7 @@
       "domains": [
         {
           "domain": "netflix.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1593,7 +1593,7 @@
         },
         {
           "domain": "netflix.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1604,7 +1604,7 @@
         },
         {
           "domain": "help.netflix.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1639,7 +1639,7 @@
       "domains": [
         {
           "domain": "spotify.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1650,7 +1650,7 @@
         },
         {
           "domain": "accounts.spotify.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1661,7 +1661,7 @@
         },
         {
           "domain": "open.spotify.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1696,7 +1696,7 @@
       "domains": [
         {
           "domain": "uber.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1707,7 +1707,7 @@
         },
         {
           "domain": "uber.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1718,7 +1718,7 @@
         },
         {
           "domain": "riders.uber.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1729,7 +1729,7 @@
         },
         {
           "domain": "drivers.uber.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1740,7 +1740,7 @@
         },
         {
           "domain": "eats.uber.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1775,7 +1775,7 @@
       "domains": [
         {
           "domain": "ifood.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1786,7 +1786,7 @@
         },
         {
           "domain": "ifood.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1797,7 +1797,7 @@
         },
         {
           "domain": "restaurant.ifood.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1808,7 +1808,7 @@
         },
         {
           "domain": "consumer.ifood.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1843,7 +1843,7 @@
       "domains": [
         {
           "domain": "rappi.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1854,7 +1854,7 @@
         },
         {
           "domain": "rappi.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1865,7 +1865,7 @@
         },
         {
           "domain": "rappi.com.co",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1876,7 +1876,7 @@
         },
         {
           "domain": "rappi.com.mx",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1911,7 +1911,7 @@
       "domains": [
         {
           "domain": "99app.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1922,7 +1922,7 @@
         },
         {
           "domain": "99.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1933,7 +1933,7 @@
         },
         {
           "domain": "99taxi.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1944,7 +1944,7 @@
         },
         {
           "domain": "99pay.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1979,7 +1979,7 @@
       "domains": [
         {
           "domain": "picpay.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -1990,7 +1990,7 @@
         },
         {
           "domain": "picpay.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2001,7 +2001,7 @@
         },
         {
           "domain": "app.picpay.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2036,7 +2036,7 @@
       "domains": [
         {
           "domain": "inter.co",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2047,7 +2047,7 @@
         },
         {
           "domain": "bancointer.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2058,7 +2058,7 @@
         },
         {
           "domain": "inter.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2093,7 +2093,7 @@
       "domains": [
         {
           "domain": "c6bank.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2104,7 +2104,7 @@
         },
         {
           "domain": "c6bank.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2139,7 +2139,7 @@
       "domains": [
         {
           "domain": "next.me",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2150,7 +2150,7 @@
         },
         {
           "domain": "next.bradesco.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2161,7 +2161,7 @@
         },
         {
           "domain": "nextbank.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2196,7 +2196,7 @@
       "domains": [
         {
           "domain": "willbank.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2207,7 +2207,7 @@
         },
         {
           "domain": "will.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2242,7 +2242,7 @@
       "domains": [
         {
           "domain": "neon.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2253,7 +2253,7 @@
         },
         {
           "domain": "neon.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2288,7 +2288,7 @@
       "domains": [
         {
           "domain": "original.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2299,7 +2299,7 @@
         },
         {
           "domain": "original.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2334,7 +2334,7 @@
       "domains": [
         {
           "domain": "btgpactual.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2345,7 +2345,7 @@
         },
         {
           "domain": "btgpactual.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2356,7 +2356,7 @@
         },
         {
           "domain": "investimentos.btgpactual.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2391,7 +2391,7 @@
       "domains": [
         {
           "domain": "xpi.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2402,7 +2402,7 @@
         },
         {
           "domain": "xp.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2413,7 +2413,7 @@
         },
         {
           "domain": "xpinvestimentos.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2448,7 +2448,7 @@
       "domains": [
         {
           "domain": "rico.com.vc",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2459,7 +2459,7 @@
         },
         {
           "domain": "rico.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2494,7 +2494,7 @@
       "domains": [
         {
           "domain": "clear.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2505,7 +2505,7 @@
         },
         {
           "domain": "clear.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2540,7 +2540,7 @@
       "domains": [
         {
           "domain": "easynvest.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2551,7 +2551,7 @@
         },
         {
           "domain": "easynvest.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2586,7 +2586,7 @@
       "domains": [
         {
           "domain": "paypal.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2597,7 +2597,7 @@
         },
         {
           "domain": "paypal.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2608,7 +2608,7 @@
         },
         {
           "domain": "paypalobjects.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2643,7 +2643,7 @@
       "domains": [
         {
           "domain": "pagseguro.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2654,7 +2654,7 @@
         },
         {
           "domain": "pagbank.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2665,7 +2665,7 @@
         },
         {
           "domain": "uol.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2700,7 +2700,7 @@
       "domains": [
         {
           "domain": "mercadopago.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2711,7 +2711,7 @@
         },
         {
           "domain": "mercadopago.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2722,7 +2722,7 @@
         },
         {
           "domain": "mpago.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2757,7 +2757,7 @@
       "domains": [
         {
           "domain": "stone.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2768,7 +2768,7 @@
         },
         {
           "domain": "stone.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2779,7 +2779,7 @@
         },
         {
           "domain": "stone.co",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2814,7 +2814,7 @@
       "domains": [
         {
           "domain": "cielo.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2825,18 +2825,7 @@
         },
         {
           "domain": "cielo.com",
-          "scope": "exact_or_explicit_subdomains",
-          "purpose": "corporate",
-          "status": "provisional",
-          "evidence_ids": [
-            "brands/br.json"
-          ],
-          "verified_at": null,
-          "expires_at": null
-        },
-        {
-          "domain": "cielo.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2871,7 +2860,7 @@
       "domains": [
         {
           "domain": "getnet.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2882,7 +2871,7 @@
         },
         {
           "domain": "getnet.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2917,7 +2906,7 @@
       "domains": [
         {
           "domain": "iugu.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2928,7 +2917,7 @@
         },
         {
           "domain": "iugu.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2963,7 +2952,7 @@
       "domains": [
         {
           "domain": "asaas.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -2974,7 +2963,7 @@
         },
         {
           "domain": "asaas.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3009,7 +2998,7 @@
       "domains": [
         {
           "domain": "globoplay.globo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3020,7 +3009,7 @@
         },
         {
           "domain": "globo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3031,7 +3020,7 @@
         },
         {
           "domain": "gshow.globo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3042,7 +3031,7 @@
         },
         {
           "domain": "ge.globo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3077,7 +3066,7 @@
       "domains": [
         {
           "domain": "disneyplus.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3088,7 +3077,7 @@
         },
         {
           "domain": "disney.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3099,7 +3088,7 @@
         },
         {
           "domain": "disneylatino.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3134,7 +3123,7 @@
       "domains": [
         {
           "domain": "hbomax.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3145,7 +3134,7 @@
         },
         {
           "domain": "hbomax.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3156,7 +3145,7 @@
         },
         {
           "domain": "hbogo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3191,7 +3180,7 @@
       "domains": [
         {
           "domain": "primevideo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3202,18 +3191,7 @@
         },
         {
           "domain": "primevideo.com.br",
-          "scope": "exact_or_explicit_subdomains",
-          "purpose": "corporate",
-          "status": "provisional",
-          "evidence_ids": [
-            "brands/br.json"
-          ],
-          "verified_at": null,
-          "expires_at": null
-        },
-        {
-          "domain": "amazon.com/gp/video/storefront",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3248,7 +3226,7 @@
       "domains": [
         {
           "domain": "steampowered.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3259,7 +3237,7 @@
         },
         {
           "domain": "store.steampowered.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3270,7 +3248,7 @@
         },
         {
           "domain": "steamcommunity.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3281,7 +3259,7 @@
         },
         {
           "domain": "help.steampowered.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3316,7 +3294,7 @@
       "domains": [
         {
           "domain": "epicgames.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3327,7 +3305,7 @@
         },
         {
           "domain": "epicgames.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3338,7 +3316,7 @@
         },
         {
           "domain": "store.epicgames.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3349,7 +3327,7 @@
         },
         {
           "domain": "fortnite.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3384,7 +3362,7 @@
       "domains": [
         {
           "domain": "playstation.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3395,7 +3373,7 @@
         },
         {
           "domain": "playstation.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3406,7 +3384,7 @@
         },
         {
           "domain": "store.playstation.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3417,7 +3395,7 @@
         },
         {
           "domain": "account.sonyentertainmentnetwork.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3452,7 +3430,7 @@
       "domains": [
         {
           "domain": "xbox.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3463,7 +3441,7 @@
         },
         {
           "domain": "xbox.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3474,7 +3452,7 @@
         },
         {
           "domain": "account.xbox.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3485,7 +3463,7 @@
         },
         {
           "domain": "microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3520,7 +3498,7 @@
       "domains": [
         {
           "domain": "battle.net",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3531,7 +3509,7 @@
         },
         {
           "domain": "blizzard.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3542,7 +3520,7 @@
         },
         {
           "domain": "worldofwarcraft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3553,7 +3531,7 @@
         },
         {
           "domain": "overwatch.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3564,7 +3542,7 @@
         },
         {
           "domain": "diablo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3575,7 +3553,7 @@
         },
         {
           "domain": "hearthstone.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3610,7 +3588,7 @@
       "domains": [
         {
           "domain": "discord.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3621,7 +3599,7 @@
         },
         {
           "domain": "discordapp.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3632,7 +3610,7 @@
         },
         {
           "domain": "discord.gg",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3643,7 +3621,7 @@
         },
         {
           "domain": "canary.discord.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3654,7 +3632,7 @@
         },
         {
           "domain": "ptb.discord.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3689,7 +3667,7 @@
       "domains": [
         {
           "domain": "linkedin.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3700,7 +3678,7 @@
         },
         {
           "domain": "br.linkedin.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3711,7 +3689,7 @@
         },
         {
           "domain": "linkedin.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3746,7 +3724,7 @@
       "domains": [
         {
           "domain": "x.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3757,7 +3735,7 @@
         },
         {
           "domain": "twitter.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3768,7 +3746,7 @@
         },
         {
           "domain": "t.co",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3803,7 +3781,7 @@
       "domains": [
         {
           "domain": "tiktok.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3814,7 +3792,7 @@
         },
         {
           "domain": "tiktok.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3825,7 +3803,7 @@
         },
         {
           "domain": "vm.tiktok.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3836,7 +3814,7 @@
         },
         {
           "domain": "vt.tiktok.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3871,7 +3849,7 @@
       "domains": [
         {
           "domain": "kwai.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3882,7 +3860,7 @@
         },
         {
           "domain": "kwai.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3893,7 +3871,7 @@
         },
         {
           "domain": "kwai.app",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3928,7 +3906,7 @@
       "domains": [
         {
           "domain": "shopee.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3939,7 +3917,7 @@
         },
         {
           "domain": "shopee.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3950,7 +3928,7 @@
         },
         {
           "domain": "seller.shopee.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3961,7 +3939,7 @@
         },
         {
           "domain": "affiliate.shopee.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -3996,7 +3974,7 @@
       "domains": [
         {
           "domain": "shein.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4007,7 +3985,7 @@
         },
         {
           "domain": "shein.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4018,7 +3996,7 @@
         },
         {
           "domain": "br.shein.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4053,7 +4031,7 @@
       "domains": [
         {
           "domain": "aliexpress.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4064,7 +4042,7 @@
         },
         {
           "domain": "pt.aliexpress.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4075,7 +4053,7 @@
         },
         {
           "domain": "aliexpress.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4110,7 +4088,7 @@
       "domains": [
         {
           "domain": "wish.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4121,7 +4099,7 @@
         },
         {
           "domain": "wish.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4156,7 +4134,7 @@
       "domains": [
         {
           "domain": "enjoei.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4167,7 +4145,7 @@
         },
         {
           "domain": "enjoei.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4202,7 +4180,7 @@
       "domains": [
         {
           "domain": "olx.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4213,7 +4191,7 @@
         },
         {
           "domain": "olx.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4224,7 +4202,7 @@
         },
         {
           "domain": "olx.pt",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4259,7 +4237,7 @@
       "domains": [
         {
           "domain": "webmotors.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4270,7 +4248,7 @@
         },
         {
           "domain": "webmotors.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4305,7 +4283,7 @@
       "domains": [
         {
           "domain": "zapimoveis.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4316,7 +4294,7 @@
         },
         {
           "domain": "zap.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4327,7 +4305,7 @@
         },
         {
           "domain": "vivareal.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4362,7 +4340,7 @@
       "domains": [
         {
           "domain": "quintoandar.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4373,7 +4351,7 @@
         },
         {
           "domain": "quintoandar.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4408,7 +4386,7 @@
       "domains": [
         {
           "domain": "airbnb.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4419,18 +4397,7 @@
         },
         {
           "domain": "airbnb.com",
-          "scope": "exact_or_explicit_subdomains",
-          "purpose": "corporate",
-          "status": "provisional",
-          "evidence_ids": [
-            "brands/br.json"
-          ],
-          "verified_at": null,
-          "expires_at": null
-        },
-        {
-          "domain": "airbnb.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4465,7 +4432,7 @@
       "domains": [
         {
           "domain": "booking.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4476,7 +4443,7 @@
         },
         {
           "domain": "booking.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4511,7 +4478,7 @@
       "domains": [
         {
           "domain": "decolar.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4522,7 +4489,7 @@
         },
         {
           "domain": "decolar.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4533,7 +4500,7 @@
         },
         {
           "domain": "decolar.com.ar",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4568,7 +4535,7 @@
       "domains": [
         {
           "domain": "voegol.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4579,7 +4546,7 @@
         },
         {
           "domain": "gol.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4590,7 +4557,7 @@
         },
         {
           "domain": "smiles.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4625,7 +4592,7 @@
       "domains": [
         {
           "domain": "latam.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4636,7 +4603,7 @@
         },
         {
           "domain": "latam.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4647,7 +4614,7 @@
         },
         {
           "domain": "latampass.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4658,7 +4625,7 @@
         },
         {
           "domain": "latampass.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4693,7 +4660,7 @@
       "domains": [
         {
           "domain": "voeazul.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4704,7 +4671,7 @@
         },
         {
           "domain": "azul.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4715,7 +4682,7 @@
         },
         {
           "domain": "tudoazul.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4750,7 +4717,7 @@
       "domains": [
         {
           "domain": "123milhas.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4761,7 +4728,7 @@
         },
         {
           "domain": "123milhas.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4772,7 +4739,7 @@
         },
         {
           "domain": "maxmilhas.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4807,7 +4774,7 @@
       "domains": [
         {
           "domain": "udemy.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4818,7 +4785,7 @@
         },
         {
           "domain": "udemy.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4853,7 +4820,7 @@
       "domains": [
         {
           "domain": "coursera.org",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4864,7 +4831,7 @@
         },
         {
           "domain": "coursera.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4899,7 +4866,7 @@
       "domains": [
         {
           "domain": "alura.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4910,7 +4877,7 @@
         },
         {
           "domain": "alura.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4921,7 +4888,7 @@
         },
         {
           "domain": "cursos.alura.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4956,7 +4923,7 @@
       "domains": [
         {
           "domain": "rocketseat.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -4967,7 +4934,7 @@
         },
         {
           "domain": "rocketseat.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5002,7 +4969,7 @@
       "domains": [
         {
           "domain": "dio.me",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5013,7 +4980,7 @@
         },
         {
           "domain": "digitalinnovation.one",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5024,7 +4991,7 @@
         },
         {
           "domain": "web.dio.me",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5059,7 +5026,7 @@
       "domains": [
         {
           "domain": "github.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5070,7 +5037,7 @@
         },
         {
           "domain": "github.io",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5081,7 +5048,7 @@
         },
         {
           "domain": "raw.githubusercontent.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5092,7 +5059,7 @@
         },
         {
           "domain": "gist.github.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5127,7 +5094,7 @@
       "domains": [
         {
           "domain": "gitlab.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5138,7 +5105,7 @@
         },
         {
           "domain": "gitlab.io",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5149,7 +5116,7 @@
         },
         {
           "domain": "about.gitlab.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5184,7 +5151,7 @@
       "domains": [
         {
           "domain": "bitbucket.org",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5195,7 +5162,7 @@
         },
         {
           "domain": "bitbucket.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5230,7 +5197,7 @@
       "domains": [
         {
           "domain": "hub.docker.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5241,7 +5208,7 @@
         },
         {
           "domain": "docker.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5252,7 +5219,7 @@
         },
         {
           "domain": "cloud.docker.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5287,7 +5254,7 @@
       "domains": [
         {
           "domain": "aws.amazon.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5298,7 +5265,7 @@
         },
         {
           "domain": "console.aws.amazon.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5309,7 +5276,7 @@
         },
         {
           "domain": "amazon.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5344,7 +5311,7 @@
       "domains": [
         {
           "domain": "cloud.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5355,7 +5322,7 @@
         },
         {
           "domain": "console.cloud.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5366,7 +5333,7 @@
         },
         {
           "domain": "google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5401,7 +5368,7 @@
       "domains": [
         {
           "domain": "azure.microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5412,7 +5379,7 @@
         },
         {
           "domain": "portal.azure.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5423,7 +5390,7 @@
         },
         {
           "domain": "microsoft.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5458,7 +5425,7 @@
       "domains": [
         {
           "domain": "digitalocean.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5469,7 +5436,7 @@
         },
         {
           "domain": "cloud.digitalocean.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5504,7 +5471,7 @@
       "domains": [
         {
           "domain": "vercel.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5515,7 +5482,7 @@
         },
         {
           "domain": "vercel.app",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5526,7 +5493,7 @@
         },
         {
           "domain": "vercel.sh",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5561,7 +5528,7 @@
       "domains": [
         {
           "domain": "netlify.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5572,7 +5539,7 @@
         },
         {
           "domain": "netlify.app",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5583,7 +5550,7 @@
         },
         {
           "domain": "app.netlify.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5618,7 +5585,7 @@
       "domains": [
         {
           "domain": "cloudflare.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5629,7 +5596,7 @@
         },
         {
           "domain": "dash.cloudflare.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5640,18 +5607,7 @@
         },
         {
           "domain": "cloudflare-dns.com",
-          "scope": "exact_or_explicit_subdomains",
-          "purpose": "corporate",
-          "status": "provisional",
-          "evidence_ids": [
-            "brands/br.json"
-          ],
-          "verified_at": null,
-          "expires_at": null
-        },
-        {
-          "domain": "1.1.1.1",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5686,7 +5642,7 @@
       "domains": [
         {
           "domain": "bcb.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5697,7 +5653,7 @@
         },
         {
           "domain": "bancocentral.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5732,7 +5688,7 @@
       "domains": [
         {
           "domain": "banrisul.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5767,7 +5723,7 @@
       "domains": [
         {
           "domain": "brb.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5802,7 +5758,7 @@
       "domains": [
         {
           "domain": "sicredi.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5837,7 +5793,7 @@
       "domains": [
         {
           "domain": "sicoob.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5872,7 +5828,7 @@
       "domains": [
         {
           "domain": "bancopan.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5907,7 +5863,7 @@
       "domains": [
         {
           "domain": "safra.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5942,7 +5898,7 @@
       "domains": [
         {
           "domain": "bancooriginal.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5953,7 +5909,7 @@
         },
         {
           "domain": "original.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -5988,7 +5944,7 @@
       "domains": [
         {
           "domain": "chase.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6023,7 +5979,7 @@
       "domains": [
         {
           "domain": "wellsfargo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6058,7 +6014,7 @@
       "domains": [
         {
           "domain": "bankofamerica.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6093,7 +6049,7 @@
       "domains": [
         {
           "domain": "citi.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6128,7 +6084,7 @@
       "domains": [
         {
           "domain": "n26.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6163,7 +6119,7 @@
       "domains": [
         {
           "domain": "revolut.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6198,7 +6154,7 @@
       "domains": [
         {
           "domain": "stripe.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6233,7 +6189,7 @@
       "domains": [
         {
           "domain": "coinbase.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6268,7 +6224,7 @@
       "domains": [
         {
           "domain": "binance.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6303,7 +6259,7 @@
       "domains": [
         {
           "domain": "kraken.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6338,7 +6294,7 @@
       "domains": [
         {
           "domain": "robinhood.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6373,7 +6329,7 @@
       "domains": [
         {
           "domain": "sabesp.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6408,7 +6364,7 @@
       "domains": [
         {
           "domain": "cemig.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6443,7 +6399,7 @@
       "domains": [
         {
           "domain": "enel.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6478,7 +6434,7 @@
       "domains": [
         {
           "domain": "neoenergia.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6513,7 +6469,7 @@
       "domains": [
         {
           "domain": "cpfl.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6548,7 +6504,7 @@
       "domains": [
         {
           "domain": "vivo.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6583,7 +6539,7 @@
       "domains": [
         {
           "domain": "claro.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6618,7 +6574,7 @@
       "domains": [
         {
           "domain": "tim.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6653,7 +6609,7 @@
       "domains": [
         {
           "domain": "oi.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6688,7 +6644,7 @@
       "domains": [
         {
           "domain": "sky.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6723,7 +6679,7 @@
       "domains": [
         {
           "domain": "tse.jus.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6758,7 +6714,7 @@
       "domains": [
         {
           "domain": "anatel.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6793,7 +6749,7 @@
       "domains": [
         {
           "domain": "aneel.gov.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6828,7 +6784,7 @@
       "domains": [
         {
           "domain": "petrobras.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6863,7 +6819,7 @@
       "domains": [
         {
           "domain": "vale.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6898,7 +6854,7 @@
       "domains": [
         {
           "domain": "localiza.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6933,7 +6889,7 @@
       "domains": [
         {
           "domain": "movida.com.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6968,7 +6924,7 @@
       "domains": [
         {
           "domain": "youtube.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -6979,7 +6935,7 @@
         },
         {
           "domain": "youtu.be",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7014,7 +6970,7 @@
       "domains": [
         {
           "domain": "gmail.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7025,7 +6981,7 @@
         },
         {
           "domain": "mail.google.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7060,7 +7016,7 @@
       "domains": [
         {
           "domain": "outlook.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7071,7 +7027,7 @@
         },
         {
           "domain": "office.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7082,7 +7038,7 @@
         },
         {
           "domain": "login.microsoftonline.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7093,7 +7049,7 @@
         },
         {
           "domain": "live.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7128,7 +7084,7 @@
       "domains": [
         {
           "domain": "snapchat.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7163,7 +7119,7 @@
       "domains": [
         {
           "domain": "pinterest.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7198,7 +7154,7 @@
       "domains": [
         {
           "domain": "reddit.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7233,7 +7189,7 @@
       "domains": [
         {
           "domain": "riotgames.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7268,7 +7224,7 @@
       "domains": [
         {
           "domain": "nintendo.com",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7303,7 +7259,7 @@
       "domains": [
         {
           "domain": "khanacademy.org",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7338,7 +7294,7 @@
       "domains": [
         {
           "domain": "usp.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [
@@ -7349,7 +7305,7 @@
         },
         {
           "domain": "www5.usp.br",
-          "scope": "exact_or_explicit_subdomains",
+          "scope": "exact",
           "purpose": "corporate",
           "status": "provisional",
           "evidence_ids": [

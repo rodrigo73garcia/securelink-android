@@ -1173,8 +1173,7 @@
     "name": "Cielo",
     "official_domain": "cielo.com.br",
     "alt_domains": [
-      "cielo.com",
-      "cielo.com.br"
+      "cielo.com"
     ],
     "keywords": [
       "cielo",
@@ -1323,8 +1322,7 @@
     "name": "Amazon Prime Video",
     "official_domain": "primevideo.com",
     "alt_domains": [
-      "primevideo.com.br",
-      "amazon.com/gp/video/storefront"
+      "primevideo.com.br"
     ],
     "keywords": [
       "prime video",
@@ -1833,8 +1831,7 @@
     "name": "Airbnb",
     "official_domain": "airbnb.com.br",
     "alt_domains": [
-      "airbnb.com",
-      "airbnb.com.br"
+      "airbnb.com"
     ],
     "keywords": [
       "airbnb",
@@ -2381,8 +2378,7 @@
     "official_domain": "cloudflare.com",
     "alt_domains": [
       "dash.cloudflare.com",
-      "cloudflare-dns.com",
-      "1.1.1.1"
+      "cloudflare-dns.com"
     ],
     "keywords": [
       "cloudflare",

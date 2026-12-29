@@ -12,6 +12,9 @@ internal object AnalysisReasonText {
         val label = when (code) {
             "invalid_url" -> R.string.reason_invalid_url
             "homograph" -> R.string.reason_homograph
+            "unicode_control" -> R.string.reason_unicode_control
+            "unicode_tag" -> R.string.reason_unicode_tag
+            "unicode_selector" -> R.string.reason_unicode_selector
             "blocklist" -> R.string.reason_blocklist
             "official_domain" -> R.string.reason_official_domain
             "typosquatting" -> R.string.reason_typosquatting
