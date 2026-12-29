@@ -13,6 +13,31 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class CareSmokeTest {
+    @Test fun numberChangeWarningAndHelpWithoutBrowser() {
+        val app = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val intent = Intent(app, MainActivity::class.java).setAction(Intent.ACTION_SEND)
+            .setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Mãe, troquei de número. Faz um Pix para mim?")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        ActivityScenario.launch<MainActivity>(intent).use { activity ->
+            var warned = false
+            for (attempt in 1..100) {
+                activity.onActivity {
+                    warned = it.findViewById<TextView>(R.id.tvTestResult).text.contains(it.getString(R.string.care_number))
+                }
+                if (warned) break
+                Thread.sleep(100)
+            }
+            assertTrue(warned)
+            activity.onActivity {
+                assertFalse(AlertSettings.enabled(it))
+                it.findViewById<android.view.View>(R.id.careHelp).performClick()
+                val panel = it.findViewById<TextView>(R.id.careSteps)
+                assertEquals(android.view.View.VISIBLE, panel.visibility)
+                assertEquals(it.getString(R.string.care_steps), panel.text.toString())
+            }
+        }
+    }
+
     @Test fun sharedTextIsCheckedWithoutGrantingNotificationAccess() {
         val app = ApplicationProvider.getApplicationContext<android.content.Context>()
         val share = Intent(app, MainActivity::class.java).setAction(Intent.ACTION_SEND)

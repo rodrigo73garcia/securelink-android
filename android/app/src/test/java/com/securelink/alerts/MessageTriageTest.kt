@@ -4,6 +4,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MessageTriageTest {
+    @Test fun distinguishesAdviceFromPressure() {
+        for (example in listOf("Banco: nunca, em hipótese alguma, compartilhe sua tela",
+            "Não   envie\nagora seu código", "Bank support: never under any circumstances share your screen",
+            "Não, por favor, transfira para a conta segura")) assertNull(example, MessageTriage.advice(example))
+        assertEquals(MessageTriage.Advice.URGENT, MessageTriage.advice("Não desligue. Envie o código agora"))
+        assertEquals(MessageTriage.Advice.URGENT, MessageTriage.advice("Please send your code right now"))
+        assertEquals(MessageTriage.Advice.SCREEN, MessageTriage.advice("Não desligue, compartilhe a tela com o banco"))
+    }
+
     @Test fun recognizesImpersonationAndControlWithoutLinks() {
         for (s in listOf("Mãe, troquei de número. Faz um Pix para mim?", "Sou da central do banco, compartilhe sua tela", "Seu dinheiro está em risco, transfira para a conta segura", "Hi mom, new number. Send me money please", "Bank support: share your screen")) {
             assertTrue(s, MessageTriage.inspect(s) { false })

@@ -136,6 +136,13 @@
                     android:textColor="@color/on_primary_container"
                     android:textIsSelectable="true"
                     android:textSize="16sp" />
+                <Button android:id="@+id/careHelp" style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="16sp" android:minHeight="52dp" android:text="@string/care_help" />
+                <TextView android:id="@+id/careSteps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:visibility="gone" android:textSize="18sp"
+                    android:lineSpacingExtra="4dp" android:textColor="@color/on_primary_container"
+                    android:text="@string/care_steps" android:accessibilityLiveRegion="polite" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSuggestDomain"
                     style="@style/Widget.Material3.Button.OutlinedButton"

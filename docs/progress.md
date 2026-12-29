@@ -1,8 +1,8 @@
-## 2026-12-29 — pós-beta 0.6.0 (fatias locais em revisão)
-- Auditoria confirmou que a beta atende verificação compartilhada/manual sem navegador obrigatório e alertas Android opt-in; iOS, OCR, VPN/DNS, ML local e antivírus de APK permanecem fora de implementação.
-- Motor de host passou a usar PSL offline via Guava, confusables com menor falso positivo e referência sem allowlist. Catálogo: 142 fichas, 355 vínculos, 344 hosts; provisórios, não garantia de segurança.
-- Triagem local foi ampliada para número novo, solicitação de tela e “conta segura”. Revisão fail-closed encontrou e corrigiu sintaxe do listener e restaura encaminhamento automático somente para vereditos SAFE; suspeitos continuam com decisão explícita.
-- Próximo gate: build Android, testes unitários/emulador e revisão da diff antes de publicar nova versão.
+## 2026-12-29 — 0.6.0-beta.3
+- Triagem de pedido de dinheiro por número novo, falsa central e transferência para “conta segura”. Proteção por regras locais, não uma verificação da identidade do remetente.
+- O app diferencia alguns avisos preventivos em português e inglês de pedidos de ação, e inclui orientações após o incidente. Não inicia ligações, transferências nem denúncias.
+- O encaminhamento automático experimental de links de baixa pontuação foi retirado antes da distribuição. Interceptações exigem confirmação, inclusive quando não há indícios fortes.
+- Acesso às notificações continua opcional. Ver docs/roadmap-2030.md para os limites de cobertura.
 
 # Progress log
 

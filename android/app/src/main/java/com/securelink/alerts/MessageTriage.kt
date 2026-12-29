@@ -9,9 +9,9 @@ import java.text.Normalizer
 object MessageTriage {
     internal const val MAX_CHARS = 4096
     private val accents = Regex("""\p{M}+""")
-    private val pressure = Regex("""\b(urgente|urgencia|agora|imediatamente|ja|rapido|rapidinho|sem demora|em \d{1,2} minutos?)\b""")
-    private val request = Regex("""\b(faz|faca|manda|mande|envia|envie|passa|passe|transfere|transfira|paga|pague|preciso|informe|informa|diga|digite|compartilhe|repassa|repasse)\b""")
-    private val target = Regex("""\b(pix|codigos?|token|otp)\b""")
+    private val pressure = Regex("""\b(urgente|urgencia|agora|imediatamente|ja|rapido|rapidinho|now|urgent|immediately|sem demora|em \d{1,2} minutos?)\b""")
+    private val request = Regex("""\b(faz|faca|manda|mande|envia|envie|passa|passe|transfere|transfira|paga|pague|preciso|informe|informa|diga|digite|compartilhe|repassa|repasse|send|give|tell|enter)\b""")
+    private val target = Regex("""\b(pix|codigos?|token|otp|codes?)\b""")
 
     fun isSuspicious(message: String): Boolean = inspect(message) {
         SecureLinkEngine.analyze(it).verdict != Verdict.SAFE
@@ -39,7 +39,7 @@ object MessageTriage {
     private val screen = Regex("""\b(tela|screen|acesso remoto|remote access)\b""")
     private val support = Regex("""\b(banco|bank|central|seguranca|suporte|support|antifraude)\b""")
     private val safeAccount = Regex("""\b(conta (?:de )?(?:seguranca|segura|protegida)|safe account|secure account)\b""")
-    private val refusal = Regex("""\b(nao|nunca|jamais|do not|never|don t)(?: (?:me|nos|deve|va|ever|deixe|precisa)){0,3} $""")
+    private val refusal = Regex("""\b(nao|nunca|jamais|do not|never|don t)(?: (?:em hipotese alguma|sob nenhuma circunstancia|por favor|under any circumstances|please|me|nos|deve|va|ever|deixe|precisa|mesmo|assim)){0,4} $""")
     private val spaces = Regex("""[^\p{L}\p{N}]+""")
 
     /** Examine a bounded neighbourhood, never concatenate conversations. */
@@ -49,7 +49,7 @@ object MessageTriage {
         fun near(action: Regex, context: Regex?, subject: Regex): Boolean = action.findAll(text).any { match ->
             val start = match.range.first
             val end = match.range.last + 1
-            !refusal.containsMatchIn(text.substring(maxOf(0, start - 40), start)) &&
+            !refusal.containsMatchIn(text.substring(maxOf(0, start - 100), start)) &&
                 subject.containsMatchIn(text.substring(end, minOf(text.length, end + 70))) &&
                 (context == null || context.containsMatchIn(text.substring(maxOf(0, start - 130), minOf(text.length, end + 120))))
         }

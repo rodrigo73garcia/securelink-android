@@ -14,6 +14,10 @@ Toque em **Quero receber avisos**. Leia e aceite apenas se desejar. O Android po
 
 O acesso fornecido pelo sistema é amplo e pode incluir dados sensíveis. O recurso seleciona prévias de WhatsApp, WhatsApp Business, Telegram e Signal para análise local. Não mantém arquivo de conversas ou envia mensagens para servidores. Não vê a conversa inteira, mensagens sem prévia ou todo anexo. Pode haver atraso, omissões e falsos alarmes. Não bloqueia o toque. O sistema pode registrar os avisos genéricos em seu histórico.
 
+## Se a mensagem não tiver link
+
+A análise procura combinações como número novo e pedido de dinheiro, falsa central pedindo acesso à tela ou pedido de transferência para “conta segura”. São indícios, não confirmação de fraude. Na tela inicial, toque em **Já paguei ou enviei um código. E agora?** para consultar os passos sem internet.
+
 ## Como interpretar o resultado
 
 - Se houver risco, não abra, não pague e não envie códigos. Ligue para um número que você já conhecia. Se pagou por engano, procure o banco imediatamente por canal independente.
@@ -23,7 +27,7 @@ O acesso fornecido pelo sistema é amplo e pode incluir dados sensíveis. O recu
 
 ## Compilação e testes
 
-A versão v0.6.0-beta.2 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
+A versão v0.6.0-beta.3 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
 
 Use JDK 17, Android SDK Platform 34 e Build Tools 34.0.0. Defina `ANDROID_HOME` ou configure `sdk.dir` em `android/local.properties`. O app tem API 34 como alvo e funciona a partir da API 24. Na raiz do repositório:
 

@@ -14,6 +14,10 @@ Tap **Get automatic alerts** and review the disclosure. Android may separately r
 
 System access is broad and may include sensitive data. The feature selects previews from WhatsApp, WhatsApp Business, Telegram and Signal for local checks. It does not archive conversations or upload messages. It cannot see entire chats, hidden messages or all attachments. Alerts may be delayed, missed or incorrect, and cannot stop a tap. Android may retain generic warnings in notification history.
 
+## Messages without links
+
+Local rules flag patterns such as a new number requesting money, supposed support asking for screen sharing, or transfers to a “safe account”. These are signals, not proof of fraud. Tap **Already paid or sent a code?** on the home screen for offline recovery guidance.
+
 ## Understanding results
 
 - When warned, do not open, pay or share codes. Verify through an independently known number. Contact your bank immediately after an unintended payment.
@@ -23,7 +27,7 @@ System access is broad and may include sensitive data. The feature selects previ
 
 ## Build and test
 
-The v0.6.0-beta.2 Android release uses Kotlin. The [Rust core](core/Cargo.toml) is separate; the Android bridge can load it if packaged, but the published v0.6.0-beta.2 APK doesn't include it. An ordinary Android build doesn't need Rust or the NDK.
+The v0.6.0-beta.3 Android release uses Kotlin. The [Rust core](core/Cargo.toml) is separate; the Android bridge can load it if packaged, but the published v0.6.0-beta.3 APK doesn't include it. An ordinary Android build doesn't need Rust or the NDK.
 
 Use JDK 17, Android SDK Platform 34 and Build Tools 34.0.0. Set `ANDROID_HOME` or configure `sdk.dir` in `android/local.properties`. The app targets API 34 and runs on API 24 or later. From the repository root:
 

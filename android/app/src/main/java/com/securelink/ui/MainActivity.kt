@@ -187,6 +187,13 @@ class MainActivity : AppCompatActivity() {
                 checkProvidedText(text)
             }
         }
+        findViewById<Button>(R.id.careHelp).setOnClickListener { button ->
+            val steps = findViewById<TextView>(R.id.careSteps)
+            val show = steps.visibility != View.VISIBLE
+            steps.visibility = if (show) View.VISIBLE else View.GONE
+            (button as Button).setText(if (show) R.string.care_close else R.string.care_help)
+            if (show) steps.post { steps.requestRectangleOnScreen(android.graphics.Rect(0, 0, steps.width, steps.lineHeight * 3)) }
+        }
         findViewById<Button>(R.id.btnClear).setOnClickListener {
             findViewById<EditText>(R.id.etTestUrl).text.clear()
             findViewById<TextView>(R.id.tvTestResult).text = ""

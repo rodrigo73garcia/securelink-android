@@ -13,9 +13,7 @@ import com.securelink.core.Verdict
  * Activity invisível (transparente, sem UI) que intercepta links http/https quando o
  * SecureLink está como navegador padrão.
  *
- * - Link SEGURO (score < 30): redireciona direto para o navegador real do usuário,
- *   sem mostrar nenhuma tela (o app não aparece).
- * - Link SUSPEITO/BLOQUEADO: abre a VerdictActivity em pop-up pedindo confirmação.
+ * Todos os destinos passam pela tela de confirmação. Uma pontuação baixa não é garantia.
  *
  * Segurança: só aceita esquemas http/https; qualquer outro esquema é recusado.
  * Logs NUNCA contêm a URL completa (só scheme+host redigido).
@@ -70,14 +68,7 @@ class LinkInterceptorActivity : android.app.Activity() {
             result.verdict == Verdict.SUSPICIOUS || result.verdict == Verdict.BLOCKED
         )
 
-        if (result.verdict == Verdict.SAFE) {
-            Log.d(TAG, "Link localmente sem sinais fortes (${Redact.url(url)}) -> navegador escolhido")
-            BrowserHelper.openInTargetBrowser(applicationContext, url)
-            finish()
-            overridePendingTransition(0, 0)
-            return
-        }
-        Log.d(TAG, "Link suspeito ou bloqueado (${Redact.url(url)}) -> aguardando escolha")
+        // Even a low score is not a guarantee: let the user confirm the destination.
         val intent = Intent(this, VerdictActivity::class.java).apply {
             putExtra(EXTRA_RESULT, toSerializable(result))
             putExtra("extra_original_url", url)
