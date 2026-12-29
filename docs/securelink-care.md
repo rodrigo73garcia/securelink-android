@@ -1,6 +1,6 @@
 # SecureLink • ciclo de proteção assistida
 
-## 0.6.0-beta.1 — o que testar
+## 0.6.0-beta.2 — o que testar
 
 1. Instalação limpa e atualização a partir do APK assinado 0.5.0 (código 143). Verificar o mesmo pacote, certificado e código crescente. O APK debug não substitui o de produção.
 2. Sem liberar acesso: colar e compartilhar texto verifica localmente; em modo avião, conferir caso de texto comum, U+200B repetido e URL com letras parecidas. Não abrir destino ao compartilhar. Limpar, girar a tela e conferir que o texto não reaparece. Testar QR, navegador escolhido, PT/EN e fontes a 200% com TalkBack.

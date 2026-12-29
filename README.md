@@ -23,7 +23,7 @@ System access is broad and may include sensitive data. The feature selects previ
 
 ## Build and test
 
-The v0.6.0-beta.1 Android release uses Kotlin. The [Rust core](core/Cargo.toml) is separate; the Android bridge can load it if packaged, but the published v0.6.0-beta.1 APK doesn't include it. An ordinary Android build doesn't need Rust or the NDK.
+The v0.6.0-beta.2 Android release uses Kotlin. The [Rust core](core/Cargo.toml) is separate; the Android bridge can load it if packaged, but the published v0.6.0-beta.2 APK doesn't include it. An ordinary Android build doesn't need Rust or the NDK.
 
 Use JDK 17, Android SDK Platform 34 and Build Tools 34.0.0. Set `ANDROID_HOME` or configure `sdk.dir` in `android/local.properties`. The app targets API 34 and runs on API 24 or later. From the repository root:
 

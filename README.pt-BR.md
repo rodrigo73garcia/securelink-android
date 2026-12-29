@@ -23,7 +23,7 @@ O acesso fornecido pelo sistema é amplo e pode incluir dados sensíveis. O recu
 
 ## Compilação e testes
 
-A versão v0.6.0-beta.1 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
+A versão v0.6.0-beta.2 do app Android usa Kotlin. O [núcleo Rust](core/Cargo.toml) é separado; o Android pode carregá-lo se estiver incluído no APK, mas ele não vem no APK publicado dessa versão. A compilação Android comum não exige Rust nem NDK.
 
 Use JDK 17, Android SDK Platform 34 e Build Tools 34.0.0. Defina `ANDROID_HOME` ou configure `sdk.dir` em `android/local.properties`. O app tem API 34 como alvo e funciona a partir da API 24. Na raiz do repositório:
 

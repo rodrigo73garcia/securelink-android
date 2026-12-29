@@ -86,7 +86,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.6.0-beta.1" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.2" >> $GITHUB_ENV
           fi
           echo "VERSION_CODE=$VERSION_CODE VERSION_NAME=$VERSION_NAME"
 
@@ -143,7 +143,7 @@ jobs:
           certificate=$("$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk)
           printf '%s\n' "$certificate"
           expected='0ae2afa16cfb1cebf54dbb6e142c37841d30d40002100771ccc1a4eca7274c92'
-          actual=$(printf '%s\n' "$certificate" | awk -F': ' '/certificate SHA-256 digest:/ {print $2}')
+          actual=$(printf '%s\n' "$certificate" | awk -F': ' '/certificate SHA-256 digest:/ {print $NF}')
           test "$actual" = "$expected" || { printf '%s\n' 'Unexpected release signer'; exit 1; }
           echo "--- APK info ---"
           ls -la android/app/build/outputs/apk/release/
@@ -177,7 +177,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.6.0-beta.1" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.2" >> $GITHUB_ENV
           fi
           echo "VERSION_NAME=$VERSION_NAME"
 
