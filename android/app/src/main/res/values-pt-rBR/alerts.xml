@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_alert_channel">Alertas locais de mensagens</string>
+    <string name="message_alert_title">Possível golpe</string>
+    <string name="message_alert_body">Confirme o pedido por outro canal antes de agir.</string>
+    <string name="pressure_notice">Pedido urgente de dinheiro ou código. Não envie nada. Ligue para um número que você já conhece.</string>
+    <string name="care_number">Número novo pedindo dinheiro. Não pague. Ligue para o número antigo da pessoa.</string>
+    <string name="care_screen">O suposto suporte quer ver sua tela. Pare o compartilhamento e desligue a chamada.</string>
+    <string name="care_account">Não transfira para uma “conta segura”. Fale com seu banco pelo aplicativo que você já usa.</string>
+    <string name="care_help">Já paguei ou enviei um código. E agora?</string>
+    <string name="care_close">Fechar orientações</string>
+    <string name="care_steps">Desligue a chamada e pare de compartilhar a tela. Não envie mais nada.\n\nPagou? Fale agora com o banco pelo app ou pelo número do cartão. Relate o golpe. Se foi Pix, peça a abertura do Mecanismo Especial de Devolução. Não há garantia de reembolso.\n\nPassou senha ou código? Em um aparelho de confiança, abra o app oficial. Troque a senha e desconecte as outras sessões.\n\nGuarde o comprovante e registre a ocorrência. Não use o contato que veio na mensagem.</string>
+</resources>

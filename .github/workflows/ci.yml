@@ -12,14 +12,71 @@ on:
 # (GitHub Actions nao tem operador '+' em expressoes; versionCode = 100 + run_number, sempre crescente)
 
 jobs:
+  android-verify:
+    name: Android checks (no release secrets)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Source-level regression tests
+        run: |
+          python3 -m unittest discover -s tests
+          python3 -m unittest discover -s tools/tests
+      - name: Build and test Android debug
+        working-directory: ./android
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
+
+      - name: Test message sharing on Android 34
+        timeout-minutes: 12
+        working-directory: ./android
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager "platform-tools" "emulator" "system-images;android-34;default;x86_64"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --force -n care -p "$ANDROID_AVD_HOME/care.avd" -k "system-images;android-34;default;x86_64" <<< no
+          test -s "$ANDROID_AVD_HOME/care.avd/config.ini"
+          if [[ ! -s "$ANDROID_AVD_HOME/care.ini" ]]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$ANDROID_AVD_HOME/care.avd" > "$ANDROID_AVD_HOME/care.ini"
+          fi
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          df -h "$HOME"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -avd care -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -no-metrics -partition-size 2048 -memory 2048 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            kill -0 "$pid" || { wait "$pid"; exit 1; }
+            if adb get-state 2>/dev/null | grep -q device; then break; fi
+            sleep 3
+          done
+          adb get-state
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          ./gradlew connectedDebugAndroidTest --no-daemon
+
   # ============================================
   # BUILD RELEASE ASSINADO (único build público)
   # ============================================
   android-release-build:
     name: Build Release APK (assinado)
     runs-on: ubuntu-latest
+    needs: android-verify
+    if: startsWith(github.ref, 'refs/tags/v')
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +86,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.5.0" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.3" >> $GITHUB_ENV
           fi
           echo "VERSION_CODE=$VERSION_CODE VERSION_NAME=$VERSION_NAME"
 
@@ -83,7 +140,11 @@ jobs:
         run: |
           APKSIGNER=$(ls /usr/local/lib/android/sdk/build-tools/*/apksigner | sort -V | tail -1)
           echo "Usando $APKSIGNER"
-          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+          certificate=$("$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk)
+          printf '%s\n' "$certificate"
+          expected='0ae2afa16cfb1cebf54dbb6e142c37841d30d40002100771ccc1a4eca7274c92'
+          actual=$(printf '%s\n' "$certificate" | awk -F': ' '/certificate SHA-256 digest:/ {print $NF}')
+          test "$actual" = "$expected" || { printf '%s\n' 'Unexpected release signer'; exit 1; }
           echo "--- APK info ---"
           ls -la android/app/build/outputs/apk/release/
           AAPT2=$(ls /usr/local/lib/android/sdk/build-tools/*/aapt2 | sort -V | tail -1)
@@ -116,7 +177,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "VERSION_NAME=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
           else
-            echo "VERSION_NAME=0.5.0" >> $GITHUB_ENV
+            echo "VERSION_NAME=0.6.0-beta.3" >> $GITHUB_ENV
           fi
           echo "VERSION_NAME=$VERSION_NAME"
 
@@ -130,43 +191,39 @@ jobs:
         run: |
           mkdir -p dist
           cp release/app-release.apk "dist/securelink-v${VERSION_NAME}.apk"
-          ls -la dist/
+          cd dist
+          sha256sum "securelink-v${VERSION_NAME}.apk" > SHA256SUMS.txt
 
       - name: Generate changelog
         run: |
           cat > CHANGELOG.md << EOF
           # SecureLink v${VERSION_NAME}
 
-          ## Download do APK
-          Baixe **securelink-v${VERSION_NAME}.apk** nesta página (Assets abaixo).
-          APK assinado com a release keystore permanente do projeto (mesma assinatura em todas as releases — update por cima funciona).
+          New: warnings about changed phone numbers, screen sharing and fake safe accounts. Offline help after payments or code disclosure.
 
-          ## O que o app faz
-          - Intercepta links clicados no WhatsApp, Telegram, SMS, Email antes de abrir o navegador
-          - Links seguros abrem direto no seu navegador (Firefox/Chrome/Brave) sem mostrar nada
-          - Links suspeitos/bloqueados mostram pop-up: Abrir site oficial / Abrir mesmo assim / Cancelar
-          - Detecta homógrafos (apple.com cirílico), typosquatting (cacaushowbr.com), blocklist offline
-          - 96 marcas brasileiras protegidas
-          - Avisa por notificação quando outro app vira o navegador padrão
+          Novidade: alertas sobre número novo, compartilhamento de tela e falsa conta segura. Ajuda offline para quem já pagou ou passou um código.
 
-          ## Como instalar
-          1. Baixe o APK abaixo
-          2. Permita fontes desconhecidas quando o Android pedir
-          3. Se o Play Protect bloquear: Play Store → perfil → Play Protect → engrenagem → desativar "Verificar apps" (ou use adb install -r)
-          4. Abra o app → "Ativar proteção (1 toque)" → OK no diálogo do Android
+          **Beta:** paste or share for automatic local inspection. Optional preview alerts need explicit Android access and cannot stop every tap. No active remote threat feed. [Details](https://github.com/rodrigo73garcia/securelink-android/blob/${GITHUB_SHA}/README.md).
 
-          ## Teste
-          - Seguro: https://g1.globo.com (abre direto no seu navegador)
-          - Golpe: https://cacaushowbr.com (pop-up de bloqueio)
+          **Beta:** cole ou compartilhe para verificar automaticamente. Os avisos opcionais exigem acesso do Android e não bloqueiam todos os toques. Sem lista remota ativa. [Detalhes](https://github.com/rodrigo73garcia/securelink-android/blob/${GITHUB_SHA}/README.pt-BR.md).
+
+          Download **securelink-v${VERSION_NAME}.apk** and its SHA-256 checksum in **Assets**.
+          Keep Google Play Protect enabled. If it blocks or flags the APK, stop and follow the [verification guide](https://github.com/rodrigo73garcia/securelink-android/blob/master/docs/security/play-protect.md).
+
+          Baixe **securelink-v${VERSION_NAME}.apk** e o checksum SHA-256 em **Assets**.
+          Mantenha o Play Protect ativado. Se houver bloqueio ou alerta de app nocivo, interrompa a instalação e consulte o [guia em português](https://github.com/rodrigo73garcia/securelink-android/blob/master/docs/security/play-protect.md#portugu%C3%AAs-brasil).
           EOF
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/securelink-v${{ env.VERSION_NAME }}.apk
+          files: |
+            dist/securelink-v${{ env.VERSION_NAME }}.apk
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
           body_path: CHANGELOG.md
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

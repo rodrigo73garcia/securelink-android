@@ -3,7 +3,6 @@ package com.securelink.core
 import android.content.Context
 import android.util.Log
 import org.json.JSONArray
-import java.net.IDN
 import java.net.URI
 
 /**
@@ -119,7 +118,9 @@ object KotlinUrlAnalyzer {
         Log.d(TAG, "Blocklist carregada: ${domains.size} domínios")
     }
 
-    fun analyze(rawUrl: String): Result {
+    fun analyze(rawUrl: String): Result = analyze(rawUrl, brands)
+
+    internal fun analyze(rawUrl: String, brands: List<BrandEntry>): Result {
         val url = BrowserHelper.normalizeUrl(rawUrl)
         val reasons = mutableListOf<Reason>()
         var riskScore = 0
@@ -127,29 +128,36 @@ object KotlinUrlAnalyzer {
         var officialDomain: String? = null
         var hasHomograph = false
 
+        // Invisible Unicode is checked offline by code point. Emoji and ordinary
+        // non-ASCII letters are intentionally ignored to avoid false alarms.
+        UnicodeSafetyDetector.inspect(rawUrl).groupBy { it.kind }.forEach { (kind, items) ->
+            val codePoints = items.distinctBy { it.codePoint }.take(8).joinToString(", ") { "U+%04X".format(it.codePoint) }
+            val code = when (kind) {
+                UnicodeSafetyDetector.Kind.CONTROL -> "unicode_control"
+                UnicodeSafetyDetector.Kind.TAG -> "unicode_tag"
+                UnicodeSafetyDetector.Kind.SELECTOR -> "unicode_selector"
+            }
+            val severity = if (kind == UnicodeSafetyDetector.Kind.CONTROL) Severity.CRITICAL else Severity.WARNING
+            riskScore += if (kind == UnicodeSafetyDetector.Kind.CONTROL) 55 else 25
+            reasons += Reason(code, "Caractere Unicode invisível detectado ($codePoints)", severity)
+        }
+
         try {
             val uri = URI(url)
-            val rawHost = uri.host?.lowercase()?.removePrefix("www.") ?: run {
-                // Tenta converter IDN unicode para checar host
-                val manualHost = url.substringAfter("://").substringBefore("/").substringBefore("?").substringBefore("#").substringBefore(":").lowercase().removePrefix("www.")
-                if (manualHost.isBlank()) {
-                    return Result(100, Verdict.BLOCKED, listOf(Reason("invalid_url", "URL inválida ou malformada", Severity.CRITICAL)), null, null, false, null)
-                }
-                manualHost
-            }
-
-            val host = rawHost
-            val unicodeHost = try {
-                IDN.toUnicode(host)
-            } catch (_: Exception) {
-                host
-            }
-
+            val authority = HostMatcher.authority(uri) ?: return Result(
+                100, Verdict.BLOCKED, listOf(Reason("invalid_url", "URL inválida ou malformada", Severity.CRITICAL)),
+                null, null, false, null
+            )
+            val host = authority.host
+            val unicodeHost = HostMatcher.decode(host)
             val domain = extractBaseDomain(host)
             val sld = domain.substringBefore(".")
 
+            val reference = isReferenceHost(host, brands)
+            val typoResult = if (reference) null else checkTyposquatting(domain, host, brands)
+
             // 1. Verifica homógrafos / IDN (checa tanto o host bruto quanto o decodificado)
-            val homographResult = checkHomograph(host, unicodeHost)
+            val homographResult = checkHomograph(host, unicodeHost, typoResult?.lookalike == true)
             if (homographResult != null) {
                 hasHomograph = true
                 riskScore += 60
@@ -162,21 +170,10 @@ object KotlinUrlAnalyzer {
                 reasons.add(Reason("blocklist", "Domínio presente em lista de phishing conhecida", Severity.CRITICAL))
             }
 
-            // 3. Se NÃO tem homógrafo nem está em blocklist e é domínio oficial conhecido -> SAFE imediato
-            if (!hasHomograph && riskScore == 0 && isKnownOfficialDomain(host, domain)) {
-                return Result(
-                    riskScore = 0,
-                    verdict = Verdict.SAFE,
-                    reasons = listOf(Reason("official_domain", "Site oficial verificado", Severity.INFO)),
-                    impersonatedBrand = null,
-                    officialDomain = null,
-                    hasHomograph = false,
-                    domainAgeDays = null
-                )
-            }
+            // A reference is not a verdict: continue with the URL checks.
+            if (reference) reasons.add(Reason("official_domain", "Referência local", Severity.INFO))
 
             // 4. Typosquatting / combosquatting contra marcas brasileiras e globais
-            val typoResult = checkTyposquatting(sld, domain, host)
             if (typoResult != null) {
                 riskScore += 55
                 impersonatedBrand = typoResult.brandName
@@ -219,7 +216,7 @@ object KotlinUrlAnalyzer {
             }
 
             // 9. Muitos subdomínios aninhados
-            val subdomainCount = host.split(".").size - 2
+            val subdomainCount = host.count { it == '.' } - domain.count { it == '.' }
             if (subdomainCount > 3) {
                 riskScore += 15
                 reasons.add(Reason("many_subdomains", "Muitos subdomínios aninhados ($subdomainCount níveis)", Severity.INFO))
@@ -232,7 +229,7 @@ object KotlinUrlAnalyzer {
             }
 
             // 11. Porta não padrão (ex.: :8080, :8443) — comum em páginas de golpe
-            val port = uri.port
+            val port = authority.port
             if (port != -1 && port != 80 && port != 443) {
                 riskScore += 15
                 reasons.add(Reason("non_standard_port", "Usa porta incomum (:$port)", Severity.WARNING))
@@ -259,7 +256,7 @@ object KotlinUrlAnalyzer {
             // 15. Termos de golpe no CAMINHO da URL em host que não é domínio oficial
             val pathAndQuery = (uri.path ?: "") + "?" + (uri.query ?: "")
             val pathKw = phishingKeywords.filter { kw -> kw.length >= 4 && pathAndQuery.lowercase().contains(kw) }
-            if (pathKw.isNotEmpty() && !isKnownOfficialDomain(host, domain)) {
+            if (pathKw.isNotEmpty()) {
                 riskScore += 20
                 reasons.add(
                     Reason(
@@ -278,11 +275,16 @@ object KotlinUrlAnalyzer {
             }
 
         } catch (e: Exception) {
-            Log.e(TAG, "Erro na análise de ${Redact.url(url)}: ${e.message}")
+            Log.e(TAG, "Falha na análise local")
             riskScore += 40
             reasons.add(Reason("parse_error", "Não foi possível validar o formato da URL", Severity.WARNING))
         }
 
+        // Hidden tag/selector characters are never treated as harmless just
+        // because their numeric contribution is below the suspicious threshold.
+        if (reasons.any { it.code == "unicode_tag" || it.code == "unicode_selector" }) {
+            riskScore = maxOf(riskScore, 30)
+        }
         riskScore = riskScore.coerceIn(0, 100)
         val verdict = when {
             riskScore >= 70 -> Verdict.BLOCKED
@@ -297,27 +299,10 @@ object KotlinUrlAnalyzer {
         return Result(riskScore, verdict, reasons, impersonatedBrand, officialDomain, hasHomograph, null)
     }
 
-    private fun isKnownOfficialDomain(host: String, baseDomain: String): Boolean {
-        if (TRUSTED_COMMON_DOMAINS.any { trusted ->
-                host == trusted || host.endsWith(".$trusted") || baseDomain == trusted
-            }
-        ) {
-            return true
-        }
+    internal fun hasLocalList() = blocklist.isNotEmpty()
 
-        for (brand in brands) {
-            if (host == brand.officialDomain || host.endsWith(".${brand.officialDomain}") || baseDomain == brand.officialDomain) {
-                return true
-            }
-            if (brand.altDomains.any { alt ->
-                    host == alt || host.endsWith(".$alt") || baseDomain == alt
-                }
-            ) {
-                return true
-            }
-        }
-        return false
-    }
+    private fun isReferenceHost(host: String, brands: List<BrandEntry>): Boolean = host in TRUSTED_COMMON_DOMAINS ||
+        brands.any { host == it.officialDomain || host in it.altDomains }
 
     private fun isInBlocklist(domain: String): Boolean {
         if (blocklist.isEmpty()) return false
@@ -329,7 +314,8 @@ object KotlinUrlAnalyzer {
         return blocklist.contains(d)
     }
 
-    private fun checkHomograph(host: String, unicodeHost: String): String? {
+    private fun checkHomograph(host: String, unicodeHost: String, brandLookalike: Boolean): String? {
+        if (!brandLookalike && !HostMatcher.mixedLookalike(unicodeHost)) return null
         if (host.contains("xn--")) {
             return "Domínio usa codificação internacional Punycode ($unicodeHost) — técnica clássica para falsificar endereços reais"
         }
@@ -355,71 +341,59 @@ object KotlinUrlAnalyzer {
     private data class TypoMatch(
         val brandName: String,
         val officialDomain: String,
-        val message: String
+        val message: String,
+        val lookalike: Boolean = false
     )
 
-    private fun checkTyposquatting(sld: String, domain: String, fullHost: String): TypoMatch? {
-        val cleanSld = sld.lowercase().replace("-", "")
-        val deLeetSld = normalizeLeet(cleanSld)
-        val strippedSld = stripSuspiciousSuffixes(deLeetSld)
-
+    private fun checkTyposquatting(domain: String, fullHost: String, brands: List<BrandEntry>): TypoMatch? {
+        if (brands.isEmpty() || ':' in fullHost) return null
+        // Only inspect the registrant and its subdomains, not the hosting provider.
+        val labels = fullHost.split('.').take(fullHost.count { it == '.' } - domain.count { it == '.' } + 1)
+        val candidates = labels.map { HostMatcher.decode(it) }.map { label ->
+            val clean = HostMatcher.skeleton(label)
+            val folded = normalizeLeet(clean)
+            Candidate(label, clean, folded, stripSuspiciousSuffixes(folded))
+        }
+        var fuzzy: TypoMatch? = null
         for (brand in brands) {
-            // Pula se for o próprio domínio oficial ou alternativo da marca
-            if (fullHost == brand.officialDomain ||
-                fullHost.endsWith(".${brand.officialDomain}") ||
-                brand.altDomains.any { fullHost == it || fullHost.endsWith(".$it") }
-            ) {
-                continue
-            }
-
-            // Subdomain trick: marca.com.br.sitefalso.com
-            if (fullHost.startsWith("${brand.officialDomain}.") || fullHost.contains(".${brand.officialDomain}.")) {
+            val roots = brand.altDomains + brand.officialDomain
+            if (roots.any { fullHost == it || fullHost.endsWith(".$it") }) continue
+            if (roots.any { ".$fullHost.".contains(".$it.") }) {
                 return TypoMatch(
                     brand.name,
                     brand.officialDomain,
                     "Usa '${brand.officialDomain}' como subdomínio de outro site — golpe comum"
                 )
             }
-
-            // Gera tokens representativos da marca (SLD oficial + nome normalizado da marca)
-            val brandSld = brand.officialDomain.substringBefore(".").lowercase().replace("-", "")
-            val brandSlug = brand.name.lowercase()
-                .replace(Regex("[^a-z0-9]"), "")
-
-            val brandTokens = listOf(brandSld, brandSlug)
-                .filter { it.length >= 4 }
-                .distinct()
-
-            for (token in brandTokens) {
-                // 1. Combosquatting exato: domínio contém o nome inteiro da marca (ex: nubank-seguro.com)
-                if (cleanSld.contains(token) && cleanSld != token) {
-                    return TypoMatch(
-                        brand.name,
-                        brand.officialDomain,
-                        "Domínio '$domain' usa o nome '${brand.name}', mas não é o site oficial (${brand.officialDomain})"
-                    )
+            val tokens = setOf(HostMatcher.skeleton(brand.officialDomain.substringBefore('.')),
+                HostMatcher.skeleton(brand.name))
+            for (token in tokens) {
+                if (token.length < 2) continue
+                for (candidate in candidates) {
+                    val (label, clean, folded, stripped) = candidate
+                    val match = when {
+                        token.length < 4 -> SUFFIXES_TO_STRIP.any { clean == token + it || clean == it + token }
+                        clean == token || stripped == token || folded == token -> true
+                        token.length >= 6 -> clean.contains(token) || folded.contains(token)
+                        else -> token in label.split('-')
+                    }
+                    if (match) {
+                        val message = if (folded == token && clean != token) {
+                            "Domínio '$domain' substitui letras por números/símbolos para imitar ${brand.name} (${brand.officialDomain})"
+                        } else {
+                            "Domínio '$domain' usa o nome '${brand.name}', mas não é o site oficial (${brand.officialDomain})"
+                        }
+                        return TypoMatch(brand.name, brand.officialDomain, message, HostMatcher.hasLookalike(label))
+                    }
                 }
-
-                // 2. Leet-speak ou sufixos extras: cacaoshowbr -> cacaoshow -> parecido com cacaushow
-                if (deLeetSld == token && cleanSld != token) {
-                    return TypoMatch(
-                        brand.name,
-                        brand.officialDomain,
-                        "Domínio '$domain' substitui letras por números/símbolos para imitar ${brand.name} (${brand.officialDomain})"
-                    )
-                }
-
-                // 3. Levenshtein direto e com sufixos removidos (ex: cacaoshowbr -> cacaoshow)
-                val maxDist = if (token.length <= 5) 1 else 2
-                val distDirect = levenshtein(deLeetSld, token)
-                val distStripped = if (strippedSld != deLeetSld && strippedSld.length >= 4) {
-                    levenshtein(strippedSld, token)
-                } else {
-                    Int.MAX_VALUE
-                }
-
-                if (distDirect in 1..maxDist || distStripped in 0..maxDist) {
-                    return TypoMatch(
+                // Avoid incidental edits in short words; prefer any exact match to a near match.
+                val root = candidates.last()
+                if (fuzzy != null || token.length < 6 || root.label.any { it.code > 127 }) continue
+                val maxDist = if (token.length >= 9) 2 else 1
+                if (setOf(root.folded, root.stripped).any {
+                        kotlin.math.abs(it.length - token.length) <= maxDist && levenshtein(it, token) <= maxDist
+                    }) {
+                    fuzzy = TypoMatch(
                         brand.name,
                         brand.officialDomain,
                         "Domínio '$domain' é visualmente muito parecido com '${brand.officialDomain}' — possível golpe imitando ${brand.name}"
@@ -427,8 +401,10 @@ object KotlinUrlAnalyzer {
                 }
             }
         }
-        return null
+        return fuzzy
     }
+
+    private data class Candidate(val label: String, val clean: String, val folded: String, val stripped: String)
 
     private fun stripSuspiciousSuffixes(sld: String): String {
         var current = sld
@@ -475,17 +451,5 @@ object KotlinUrlAnalyzer {
         return dp[a.length][b.length]
     }
 
-    private fun extractBaseDomain(host: String): String {
-        val parts = host.split(".").filter { it.isNotEmpty() }
-        if (parts.size <= 2) return host
-        val brTwoLevel = setOf(
-            "com", "org", "net", "gov", "edu", "mil", "art", "blog", "eco", "emp",
-            "etc", "inf", "jus", "leg", "med", "mus", "nom", "pro", "tur", "tv"
-        )
-        return if (parts.size >= 3 && parts[parts.size - 2] == "br" && brTwoLevel.contains(parts[parts.size - 3])) {
-            parts.takeLast(3).joinToString(".")
-        } else {
-            parts.takeLast(2).joinToString(".")
-        }
-    }
+    internal fun extractBaseDomain(host: String): String = HostMatcher.baseDomain(host)
 }

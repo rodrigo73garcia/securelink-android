@@ -26,15 +26,15 @@ object SecureLinkEngine {
 
     fun init(context: Context) {
         this.appContext = context.applicationContext
-        if (!nativeAvailable) {
-            KotlinUrlAnalyzer.init(context.applicationContext)
-        }
+        // Keep the Kotlin fallback warm: it contains the local Unicode guard
+        // that must run even when the optional Rust engine is present.
+        KotlinUrlAnalyzer.init(context.applicationContext)
     }
 
     fun ensureInitialized(context: Context) {
         if (appContext == null) {
             init(context)
-        } else if (!nativeAvailable) {
+        } else {
             KotlinUrlAnalyzer.init(context.applicationContext)
         }
     }
@@ -43,12 +43,15 @@ object SecureLinkEngine {
      * Analisa URL e retorna resultado unificado.
      */
     fun analyze(url: String): AnalysisResult {
+        if (UnicodeSafetyDetector.inspect(url).isNotEmpty()) {
+            return analyzeKotlin(url)
+        }
         return if (nativeAvailable) {
             try {
                 val json = analyzeUrlNative(url)
                 AnalysisResultParser.parse(json).copy(originalUrl = url)
             } catch (e: Exception) {
-                Log.e(TAG, "Erro no motor nativo, usando Kotlin: ${e.message}")
+                Log.e(TAG, "Erro no motor nativo, usando Kotlin")
                 analyzeKotlin(url)
             }
         } else {

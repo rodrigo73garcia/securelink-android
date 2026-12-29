@@ -1,4 +1,17 @@
+## 2026-12-29 — 0.6.0-beta.3
+- Triagem de pedido de dinheiro por número novo, falsa central e transferência para “conta segura”. Proteção por regras locais, não uma verificação da identidade do remetente.
+- O app diferencia alguns avisos preventivos em português e inglês de pedidos de ação, e inclui orientações após o incidente. Não inicia ligações, transferências nem denúncias.
+- O encaminhamento automático experimental de links de baixa pontuação foi retirado antes da distribuição. Interceptações exigem confirmação, inclusive quando não há indícios fortes.
+- Acesso às notificações continua opcional. Ver docs/roadmap-2030.md para os limites de cobertura.
+
 # Progress log
+
+## 2026-12-01 — Próxima fatia: seletor de navegador em debug
+
+- **Escopo:** confirmar que a lista do seletor continua visível com apenas um navegador instalado. Usar sessão nova `hermes -p nvidia-dev chat`, sem fallback GPT Plus.
+- **Aceite:** `python3 -B -m unittest discover -s tests -v` verde; `cd android && ./gradlew testDebugUnitTest assembleDebug --no-daemon` verde; em emulador, com um navegador elegível, confirmar que a opção aparece e pode ser selecionada. Registrar resultados do build e do emulador separadamente.
+- **Evidência atual:** suíte Python de contrato de fonte 5/5 em cópia limpa do HEAD. O Gradle configurou o projeto, mas `testDebugUnitTest assembleDebug` parou por falta da plataforma Android 34, inclusive ao apontar para `/usr/lib/android-sdk`; `adb devices -l` não listou dispositivo. Build Kotlin e interação com um único navegador continuam não verificados.
+- **Fora do escopo:** assinatura, keystore, workflow de release e publicação.
 
 ## 2026-11-30 — v0.5.0 (redesign visual + engine v1.1) — build em CI
 - **Redesign completo da UI (Design Tokens v1, docs/design-system.md)**: paleta teal petróleo/navy medida em WCAG AA (todos os pares ≥ 4.5:1), tema claro/escuro com `values-night/colors.xml`, splash nativa API 31+, ícone adaptativo novo + fallback vetorial `mipmap-anydpi` (corrige API 24/25), ícones vetoriais próprios (escudo check/alert/block, QR, link, globo...), sem emoji como indicador, cartões 20–24dp, botões ≥ 48–52dp.

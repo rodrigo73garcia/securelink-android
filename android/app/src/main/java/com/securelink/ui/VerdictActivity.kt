@@ -1,12 +1,9 @@
 package com.securelink.ui
 
-import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
@@ -98,15 +95,14 @@ class VerdictActivity : AppCompatActivity() {
         tvVerdict.text = label
         tvVerdict.setTextColor(mainColor)
         tvSource.text = if (source == "qr") getString(R.string.verdict_source_qr) else getString(R.string.verdict_source_link)
-        tvUrl.text = originalUrl
+        tvUrl.text = com.securelink.core.UnicodeSafetyDetector.displayUrl(originalUrl)
         tvScore.text = getString(R.string.verdict_risk, result.riskScore)
 
         val reasonsText = if (result.reasons.isEmpty()) {
             getString(R.string.verdict_no_reasons)
         } else {
             result.reasons.joinToString("\n") { line ->
-                val parts = line.split("|", limit = 3)
-                val msg = if (parts.size >= 3) parts[2] else line
+                val msg = AnalysisReasonText.get(this, line.substringBefore('|'), result.impersonatedBrand)
                 "• $msg"
             }
         }
@@ -115,7 +111,7 @@ class VerdictActivity : AppCompatActivity() {
         // Detalhes técnicos (modo Expert leve): códigos de evidência + versões
         val codes = result.reasons.joinToString("\n") { line ->
             val parts = line.split("|", limit = 3)
-            if (parts.size >= 3) "${parts[0]}  [${parts[1]}]" else line
+            if (parts.size >= 2) "${parts[0]}  [${parts[1]}]" else parts[0]
         }
         tvDetails.text = buildString {
             if (codes.isNotBlank()) append(codes).append("\n\n")
@@ -127,25 +123,16 @@ class VerdictActivity : AppCompatActivity() {
             btnToggleDetails.setText(if (show) R.string.verdict_details_hide else R.string.verdict_details_show)
         }
 
-        // Site oficial (se detectou marca personificada): CTA principal
-        val officialDomain = result.officialDomain
-        val hasOfficial = result.impersonatedBrand != null && !officialDomain.isNullOrBlank()
-        if (hasOfficial) {
-            banner.visibility = View.VISIBLE
-            tvBrandWarning.text = getString(R.string.verdict_brand_warning_fmt, result.impersonatedBrand)
-            btnOfficial.visibility = View.VISIBLE
-            btnOfficial.text = getString(R.string.verdict_open_official_fmt, officialDomain)
-            btnOfficial.setOnClickListener {
-                BrowserHelper.openInTargetBrowser(applicationContext, "https://$officialDomain")
-                finish()
-            }
-            // sem CTA oficial: "Cancelar" vira o botão principal (filled); com CTA oficial ele vira secundário
-            demoteToOutlined(btnCancel)
-        } else {
-            banner.visibility = View.GONE
-        }
+        // The provisional registry cannot authorize a button to an official site.
+        btnOfficial.visibility = View.GONE
+        banner.visibility = if (result.impersonatedBrand != null) View.VISIBLE else View.GONE
+        tvBrandWarning.text = getString(R.string.verdict_brand_warning_fmt, result.impersonatedBrand.orEmpty())
 
-        btnOpenAnyway.text = getString(R.string.verdict_open_anyway)
+        btnOpenAnyway.text = if (!blocked && !suspicious) {
+            getString(R.string.verdict_open_browser)
+        } else {
+            getString(R.string.verdict_open_anyway)
+        }
         btnOpenAnyway.setOnClickListener {
             BrowserHelper.openInTargetBrowser(applicationContext, originalUrl)
             finish()
@@ -155,12 +142,4 @@ class VerdictActivity : AppCompatActivity() {
         btnCancel.setOnClickListener { finish() }
     }
 
-    /** Rebaixa um botão filled para estilo outlined (contorno + fundo transparente). */
-    private fun demoteToOutlined(btn: MaterialButton) {
-        val primary = ContextCompat.getColor(this, R.color.primary)
-        btn.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-        btn.setTextColor(primary)
-        btn.strokeColor = ColorStateList.valueOf(primary)
-        btn.strokeWidth = (2 * resources.displayMetrics.density).toInt()
-    }
 }

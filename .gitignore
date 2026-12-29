@@ -44,7 +44,9 @@ android/app/keystore/
 *.swp
 *.swo
 
-# Coverage
+# Python / coverage
+__pycache__/
+*.py[cod]
 coverage/
 *.lcov
 
